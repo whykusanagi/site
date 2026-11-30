@@ -4,7 +4,6 @@ CLOUDFLARE_WORKER_SETUP.md
 
 # Node/npm
 node_modules/
-package-lock.json
 npm-debug.log
 
 # OS

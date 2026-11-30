@@ -158,7 +158,7 @@ export async function handleCountdownGenerate(request) {
 
   // Validate title (sanitize)
   if (body.title) {
-    const sanitized = String(body.title).replace(/<[^>]*>/g, '').substring(0, 200);
+    const sanitized = String(body.title).replace(/[<>]/g, '').substring(0, 200); // drop every angle bracket: linear, and no nested-tag bypass
     if (sanitized.length > 0) {
       params.title = sanitized;
     }

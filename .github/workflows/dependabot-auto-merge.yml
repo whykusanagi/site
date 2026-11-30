@@ -1,9 +1,11 @@
 name: Dependabot auto-merge
 
-# Auto-merges Dependabot PRs, but ONLY patch/minor updates and ONLY after all
-# required status checks (CodeQL) pass — `gh pr merge --auto` queues the merge and
-# GitHub holds it until branch protection is satisfied. Major-version bumps are
-# left for manual review. A PR that fails CodeQL never merges.
+# Auto-merges Dependabot PRs, but ONLY GitHub Actions patch/minor updates and
+# ONLY after all required status checks (CodeQL + SEO `check`) pass — `gh pr
+# merge --auto` queues the merge and GitHub holds it until branch protection is
+# satisfied. npm bumps are left for manual review: wrangler lands in the Worker
+# deploy, and a theme bump needs `npm run theme:sync` (#154 auto-merged without
+# it and broke main). Major-version bumps are always manual.
 
 on: pull_request
 
@@ -11,7 +13,7 @@ permissions: {}
 
 jobs:
   auto-merge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write        # gh pr merge --auto
@@ -23,10 +25,11 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Enable auto-merge for patch/minor updates
+      - name: Enable auto-merge for Actions patch/minor updates
         if: |
-          steps.meta.outputs.update-type == 'version-update:semver-patch' ||
-          steps.meta.outputs.update-type == 'version-update:semver-minor'
+          steps.meta.outputs.package-ecosystem == 'github_actions' &&
+          (steps.meta.outputs.update-type == 'version-update:semver-patch' ||
+           steps.meta.outputs.update-type == 'version-update:semver-minor')
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}

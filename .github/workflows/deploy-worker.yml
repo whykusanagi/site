@@ -9,8 +9,8 @@ name: Deploy Worker
 #   CLOUDFLARE_API_TOKEN  - token with "Workers Scripts:Edit" (+ the zone for routes)
 #   CLOUDFLARE_ACCOUNT_ID - the Cloudflare account id
 #
-# Neither has ever been set on this repo, so every run of this workflow since
-# at least 2026-07-10 failed with "it's necessary to set a CLOUDFLARE_API_TOKEN".
+# As of 2026-11-30 only CLOUDFLARE_ACCOUNT_ID is set. Before the token was
+# missing too, every run of this workflow since at least 2026-07-10 failed with "it's necessary to set a CLOUDFLARE_API_TOKEN".
 # A workflow that is always red is worse than no workflow: it trains everyone
 # to ignore CI, and hides the runs that fail for a real reason. So the deploy
 # step is now gated on the secrets actually being present, and the job reports
@@ -64,20 +64,19 @@ jobs:
         with:
           persist-credentials: false
 
-      # No `cache: npm` and no `npm ci`: both require a committed
-      # package-lock.json, which .gitignore deliberately excludes. That
-      # mismatch failed every run of this workflow with "Dependencies lock
-      # file is not found". If the lock file is ever tracked, switch back to
-      # `cache: npm` + `npm ci` for reproducible installs.
+      # package-lock.json is committed, so `npm ci` installs exactly the
+      # reviewed dependency tree. `npm install` here would float every
+      # transitive dependency at deploy time, with the Cloudflare token in env.
       - name: Setup Node
         if: steps.creds.outputs.configured == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
         if: steps.creds.outputs.configured == 'true'
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Deploy Worker
         if: steps.creds.outputs.configured == 'true'
