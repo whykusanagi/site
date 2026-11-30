@@ -16,15 +16,13 @@ name: SEO check
 # the diff is meaningful: it catches an author who edited HTML without
 # regenerating. Do not broaden this trigger back to push — it would
 # reintroduce a permanently red main.
+#
+# `check` is a required status check on main, so pull_request has NO paths
+# filter: a required check that never runs leaves the PR blocked forever, and
+# a filter is also how #154 (package.json-only) merged without being tested.
 
 on:
   pull_request:
-    paths:
-      - '**/*.html'
-      - 'scripts/**'
-      - 'sitemap.xml'
-      - 'feed.xml'
-      - 'robots.txt'
   push:
     branches: [main]
   workflow_dispatch:
@@ -44,7 +42,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Metadata invariants
         run: npm test
