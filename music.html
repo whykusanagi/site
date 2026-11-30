@@ -118,11 +118,11 @@
                 loading="lazy" title="CelesteAI on Apple Music"></iframe>
 
         <section id="on-my-word" style="text-align:center; margin-bottom:2.5rem;">
-          <h2>New album: ON MY WORD 合図</h2>
+          <h2>New album: ON MY WORD 合図 <span style="color: var(--text-muted); font-weight: 400;">(out now)</span></h2>
           <img src="https://s3.whykusanagi.xyz/optimized_assets/on_my_word_cover_web.jpg" alt="ON MY WORD 合図 album cover" width="400" height="400" loading="lazy" style="max-width:100%; height:auto; border-radius:12px; margin:1rem 0;">
-          <p>Ten new transmissions. Out Friday, November 27 at midnight.</p>
-          <p id="omw-countdown" style="font-size:2rem; font-weight:700; font-variant-numeric:tabular-nums; margin:1rem 0;" aria-live="off"></p>
-          <a id="omw-live" style="display:none" href="https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1" target="_blank" rel="noopener" class="btn"><i class="fab fa-spotify"></i> Out now: listen on Spotify</a>
+          <p>Ten new transmissions. Out now.</p>
+          <a href="https://open.spotify.com/album/4Nhb6FfHHig7wdQIbgqt3y" target="_blank" rel="noopener" class="btn"><i class="fab fa-spotify"></i> Listen on Spotify</a>
+          <iframe style="border-radius:12px; margin-top:1.5rem;" src="https://open.spotify.com/embed/album/4Nhb6FfHHig7wdQIbgqt3y?utm_source=generator&theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="ON MY WORD 合図 on Spotify"></iframe>
           <ol style="text-align:left; width:fit-content; line-height:1.9; margin:1rem auto 0;">
             <li>COUNT ME DOWN ✶ 数えて</li>
             <li>HEXBOUND 🕯 縛れ</li>
@@ -136,23 +136,6 @@
             <li>YORU DAKE ☾ 夜だけ</li>
           </ol>
         </section>
-        <script>
-          // Countdown to ON MY WORD release; on hit, swap to the Spotify link.
-          (function () {
-            var release = new Date('2026-11-27T00:00:00-07:00'); // midnight Mountain (Arizona) time
-            var out = document.getElementById('omw-countdown');
-            var live = document.getElementById('omw-live');
-            function tick() {
-              var ms = release - Date.now();
-              if (ms <= 0) { out.style.display = 'none'; live.style.display = ''; return; }
-              var s = Math.floor(ms / 1000);
-              var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-              out.textContent = d + 'd ' + h + 'h ' + m + 'm ' + (s % 60) + 's';
-              setTimeout(tick, 1000);
-            }
-            tick();
-          })();
-        </script>
 
         <h2>Abyssal Conquest <span style="color: var(--text-muted); font-weight: 400;">(2026)</span></h2>
         <p>The full-length descent — the original soundtrack to the <a href="blog/abyssal-conquest-demo">Abyssal Conquest</a> rails shooter, reborn as a standalone listen.</p>
