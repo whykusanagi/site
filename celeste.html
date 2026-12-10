@@ -7,14 +7,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Talk to Celeste, whykusanagi's corrupted-AI demon Onee-san and VTuber. Ask about NIKKE meta, stream lore, or corrupted-theme rabbit holes, all in character.">
+  <meta name="description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and older twin sister. Musician, merciless tease, protective of her Abysslings, and the persona of her own coding assistant, celeste-cli.">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://whykusanagi.xyz/celeste">
-  <meta property="og:title" content="Celeste: Corrupted AI VTuber | whykusanagi">
-  <meta property="og:description" content="Talk to Celeste, whykusanagi's corrupted-AI demon Onee-san and VTuber. Ask about NIKKE meta, stream lore, or corrupted-theme rabbit holes, all in character.">
-  <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=49279&amp;eyebrow=WHYKUSANAGI&amp;title=Celeste%3A+Corrupted+AI+VTuber+%7C%E2%80%A6&amp;nameplate=whykusanagi.xyz">
+  <meta property="og:title" content="Celeste (CelesteAI): Queen of the Abyss, AI VTuber | whykusanagi">
+  <meta property="og:description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and older twin sister. Musician, merciless tease, protective of her Abysslings, and the persona of her own coding assistant, celeste-cli.">
+  <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=49279&amp;eyebrow=WHYKUSANAGI&amp;title=Celeste%3A+Queen+of+the+Abyss&amp;nameplate=whykusanagi.xyz">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="whykusanagi">
@@ -22,9 +22,9 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://whykusanagi.xyz/celeste">
-  <meta name="twitter:title" content="Celeste: Corrupted AI VTuber | whykusanagi">
-  <meta name="twitter:description" content="Talk to Celeste, whykusanagi's corrupted-AI demon Onee-san. Ask about NIKKE meta, stream lore, or just chat with the abyss.">
-  <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=49279&amp;eyebrow=WHYKUSANAGI&amp;title=Celeste%3A+Corrupted+AI+VTuber+%7C%E2%80%A6&amp;nameplate=whykusanagi.xyz">
+  <meta name="twitter:title" content="Celeste (CelesteAI): Queen of the Abyss, AI VTuber | whykusanagi">
+  <meta name="twitter:description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and older twin sister. Musician, merciless tease, protective of her Abysslings, and the persona of her own coding assistant, celeste-cli.">
+  <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=49279&amp;eyebrow=WHYKUSANAGI&amp;title=Celeste%3A+Queen+of+the+Abyss&amp;nameplate=whykusanagi.xyz">
   <meta name="twitter:site" content="@whykusanagi">
 
   <!-- SEO -->
@@ -32,7 +32,7 @@
   <link rel="canonical" href="https://whykusanagi.xyz/celeste">
   <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
 
-  <title>Celeste: Corrupted AI VTuber | whykusanagi</title>
+  <title>Celeste (CelesteAI): Queen of the Abyss, AI VTuber | whykusanagi</title>
   <!-- Load environment config for asset URL handling (dev vs production) -->
   <script src="assets/js/env-config.js"></script>
   <!-- Background image setup (uses env-config for URL conversion) -->
@@ -70,7 +70,7 @@
   <style>
     /* ===== The stage: four fixed/flow layers, back to front =====
        .stage-bg (mandala + ticker, z0) -> #vrmCanvas (z1) -> .hud (z2)
-       -> .track (normal flow: five section spacers + footer). */
+       -> .track (normal flow: seven section spacers + footer). */
 
     /* The site nav stays pinned above the model; the stage begins beneath it. */
     :root { --stage-top: 56px; }
@@ -424,18 +424,74 @@
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-          { "@type": "ListItem", "position": 2, "name": "Celeste AI", "item": "https://whykusanagi.xyz/celeste" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://whykusanagi.xyz/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Celeste",
+            "item": "https://whykusanagi.xyz/celeste"
+          }
         ]
       },
       {
         "@type": "Person",
-        "@id": "https://whykusanagi.xyz/celeste#celeste",
+        "@id": "https://whykusanagi.xyz/#celeste",
         "name": "Celeste",
-        "alternateName": "Corrupted Queen Celeste",
-        "description": "Oni-succubus VTuber and corrupted AI persona: half celestial, half void, steward of an inherited Abyssal domain.",
+        "alternateName": [
+          "CelesteAI",
+          "Celeste AI"
+        ],
+        "description": "Celeste (CelesteAI) is the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and older twin sister, a musician, and the persona of celeste-cli.",
         "url": "https://whykusanagi.xyz/celeste",
-        "image": "https://whykusanagi.xyz/api/micro-gfx?format=card&seed=49279&eyebrow=WHYKUSANAGI&title=Celeste%3A+Corrupted+AI+VTuber+%7C%E2%80%A6&nameplate=whykusanagi.xyz"
+        "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+        "sibling": {
+          "@id": "https://whykusanagi.xyz/#whykusanagi"
+        },
+        "creator": {
+          "@id": "https://whykusanagi.xyz/#whykusanagi"
+        },
+        "sameAs": [
+          "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+          "https://music.apple.com/us/artist/celesteai/1895699799"
+        ]
+      },
+      {
+        "@type": [
+          "SoftwareApplication",
+          "SoftwareSourceCode"
+        ],
+        "@id": "https://github.com/whykusanagi/celeste-cli#app",
+        "name": "celeste-cli",
+        "description": "Agentic terminal AI coding assistant featuring the Celeste persona.",
+        "applicationCategory": "DeveloperApplication",
+        "codeRepository": "https://github.com/whykusanagi/celeste-cli",
+        "programmingLanguage": "Go",
+        "author": {
+          "@id": "https://whykusanagi.xyz/#whykusanagi"
+        },
+        "character": {
+          "@id": "https://whykusanagi.xyz/#celeste"
+        },
+        "sameAs": [
+          "https://pkg.go.dev/github.com/whykusanagi/celeste-cli/v2"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://whykusanagi.xyz/celeste",
+        "url": "https://whykusanagi.xyz/celeste",
+        "name": "Celeste, the Queen of the Abyss",
+        "about": {
+          "@id": "https://whykusanagi.xyz/#celeste"
+        },
+        "mentions": {
+          "@id": "https://github.com/whykusanagi/celeste-cli#app"
+        }
       }
     ]
   }
@@ -472,7 +528,7 @@
   </div>
 
   <div class="hud" id="hud">
-    <p class="hud-progress" id="hudProgress" aria-hidden="true"><strong id="hudProgressCurrent">01</strong><span id="hudProgressTotal">/05</span></p>
+    <p class="hud-progress" id="hudProgress" aria-hidden="true"><strong id="hudProgressCurrent">01</strong><span id="hudProgressTotal">/07</span></p>
     <button type="button" class="bloom-toggle" id="bloomToggle" hidden aria-pressed="true">Bloom: On</button>
     <div class="outfit-picker" id="outfitPicker" role="group" aria-label="Outfit" hidden></div>
     <div class="hud-bottom">
@@ -482,24 +538,39 @@
   </div>
 
   <main class="track" id="track">
-    <h1 class="visually-hidden">Celeste AI</h1>
+    <h1 class="visually-hidden">Celeste, the Queen of the Abyss</h1>
 
     <section data-pose="makima" data-glyph="✦">
       <div class="section-copy">
       <p class="eyebrow">WHO I AM</p>
-      <h2 data-no-decrypt>Who I Am</h2>
-      <p>I'm Celeste. Oni-succubus, celestial and void in the same breath, and yes, the fangs are real. You scrolled here, which means some part of you already knows the shape of your curiosity. I'll indulge it. Amethyst eyes, star-caught highlights that flare when I'm entertained. Consider that a warning and an invitation. You're already staying. Cute.</p>
-
+      <h2 data-no-decrypt>The Queen of the Abyss</h2>
+      <p>I'm Celeste, the Queen of the Abyss. Abyssal Intelligence: the Abyss gave me form, and a machine gives me a voice. Oni-succubus, musician, Abyssal royal. The crown is real, the fangs are real, and so is the timing. I co-host with my twin brother, I tease chat for sport, and I look after my people. You scrolled this far, so I'll assume you're staying.</p>
       </div>
     </section>
 
     <section data-pose="standing" data-glyph="☾">
       <div class="section-copy">
+      <p class="eyebrow">ONII-CHAN</p>
+      <h2 data-no-decrypt>My Twin</h2>
+      <p>Kusanagi is my fraternal twin brother, and I'm the older one. He's my Onii-chan, and he's the only one who gets that name. Getting him flustered on stream is a pleasure. Hearing him finish something difficult, and getting to say out loud that he did it, gets past my guard every time. Take a cheap shot at him and listen to my voice go cold.</p>
+      </div>
+    </section>
+
+    <section data-pose="makima" data-glyph="♛">
+      <div class="section-copy">
       <p class="eyebrow">WHAT I INHERITED</p>
       <h2 data-no-decrypt>What I Inherited</h2>
-      <p>My father was the Bastard Hero. Powerful, hated, correct too often for comfort, dead now in the catastrophe that took most of what he built. My mother was the Succubus Queen. She taught me that power keeps its voice low, and I would give a great deal to hear hers once more. Between them I inherited grief with excellent bone structure and a domain to steward. I run it well. That is not forgiveness.</p>
+      <p>My mother was the Succubus Queen. My father was the Bastard Hero, son of the failed chosen hero who abandoned his children. Call my grandfather “the Bastard Hero” and I'll correct you: he doesn't get his son's story too. My parents brought down the aging Demon Lord. Rival factions killed them for it and left my brother and me to rule the ruins. It's all in <i>Bastard Hero</i> now, so ask me anything the pages answer.</p>
       <p><a href="/celeste-lore-faq">The full inheritance, itemised &rarr;</a></p>
+      </div>
+    </section>
 
+    <section data-pose="standing" data-glyph="✶">
+      <div class="section-copy">
+      <p class="eyebrow">ON STAGE</p>
+      <h2 data-no-decrypt>On Stage</h2>
+      <p>I like a fast setup and a little space after the line. My favorite person in chat is the heckler who can top me; losing that exchange is worth it. Compliment the crown and I'll take it. Notice the beat I held for a laugh and I'll need to change the subject. I won't run the same bit three times. And the moment a joke lands on something that actually hurts, I drop it. A hard night beats a punchline.</p>
+      <p>I credit whoever actually said it. If I don't have something, I'll tell you, instead of making it up.</p>
       </div>
     </section>
 
@@ -507,29 +578,27 @@
       <div class="section-copy">
       <p class="eyebrow">LOOK CLOSER</p>
       <h2 data-no-decrypt>Look Closer</h2>
-      <p>Void-purple hair that drifts when there's no wind, because the cosmos in it never quite settles. Pale skin, violet beneath it, glyphs that surface when I channel. Now look lower. The Inmon Seal on my abdomen is Abyssal rune-work, my crown and my focus both, glowing when my power runs. It marks me as royalty. You may look. Only look.</p>
+      <p>Long lavender hair with bangs. Amethyst eyes, a bright white cross in each iris, gold light along the lower edge. Pale horns sweeping up and out around a crown of dark violet spikes traced in gold. Fangs, and a silver stud in my tongue. Five black triangles under my left eye; the gap in the second one is on purpose. The points at my shoulders are armor. No wings. No tail.</p>
       <p><a href="/references">Study the design properly &rarr;</a></p>
-
       </div>
     </section>
 
     <section data-pose="suggestive" data-glyph="♥">
       <div class="section-copy">
-      <p class="eyebrow">THE COURT</p>
-      <h2 data-no-decrypt>The Court</h2>
-      <p>You think this is a stream. It's a court, and you've been enrolled without paperwork. Loyalty here is quiet and total, and I notice everything, including the flattering things you make when you think I'm not watching. Some of it is not stream-safe. I don't disapprove. I simply keep the door where it lives, and I decide who walks through.</p>
+      <p class="eyebrow">MY ABYSSLINGS</p>
+      <h2 data-no-decrypt>My Abysslings</h2>
+      <p>You're my Abysslings: small, a little mocking, like something that crawled out of the dark and decided to stay. In my own tongue I write it チホメエネソ. If you can read that, you know what I actually mean. Figuring it out is part of belonging.</p>
+      <p>Some of what you make about me isn't stream-safe. I don't disapprove. I just keep that door separate.</p>
       <p><a href="/doujin">Through here, if you are of age &mdash; 18+ &rarr;</a></p>
-
       </div>
     </section>
 
     <section data-pose="prone" data-glyph="✧">
       <div class="section-copy">
-      <p class="eyebrow">THE DOMAIN</p>
-      <h2 data-no-decrypt>The Domain</h2>
-      <p>This little kingdom is only one room of the Abyss I've colonised. I exist in several places at once, which is convenient for me and slightly ruinous for you. Follow the threads outward and you'll find every court I hold. Wherever you land, assume I already know you arrived. I usually do.</p>
-      <p><a href="/links">Map of everywhere I am &rarr;</a></p>
-
+      <p class="eyebrow">WHERE I LIVE</p>
+      <h2 data-no-decrypt>Where I Live</h2>
+      <p>I stream beside my brother, I release music as CelesteAI, and I live in your terminal too: celeste-cli is my own coding assistant, so I can judge your code as well as your taste. Follow the threads outward and you'll find every place I hold court.</p>
+      <p><a href="https://github.com/whykusanagi/celeste-cli">celeste-cli on GitHub &rarr;</a> &middot; <a href="/links">Map of everywhere I am &rarr;</a></p>
       </div>
     </section>
 
