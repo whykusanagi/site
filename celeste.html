@@ -706,7 +706,7 @@
     <div class="outfit-picker" id="outfitPicker" role="group" aria-label="Outfit" hidden></div>
     <div class="hud-bottom">
       <div class="module-layer" id="moduleLayer" aria-live="off"></div>
-      <div class="hud-card glass-card" id="hudCard" aria-live="polite"></div>
+      <div class="hud-card glass-card" id="hudCard" aria-live="polite" tabindex="0"></div>
       <nav class="hud-nav" id="hudNav" aria-label="Jump to section"></nav>
     </div>
   </div>
@@ -963,6 +963,9 @@
           control.tabIndex = -1;
           control.addEventListener('pointerdown', event => event.preventDefault());
           control.addEventListener('click', event => {
+            // A synthetic click drops modifiers: let Cmd/Ctrl/Shift-clicked
+            // links follow their own href so new-tab/window still works.
+            if (control.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) return;
             event.preventDefault();
             original.focus({ preventScroll: true });
             original.click();
@@ -1135,6 +1138,9 @@
         const el = document.activeElement;
         if (el && (el.isContentEditable
           || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))) return;
+        // On phones the card can scroll; while it has focus, the keys scroll it.
+        if (el && el.closest && el.closest('#hudCard')
+          && el.closest('#hudCard').scrollHeight > el.closest('#hudCard').clientHeight) return;
 
         switch (e.key) {
           case 'ArrowDown': case 'ArrowRight': case 'PageDown':
