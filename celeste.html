@@ -361,6 +361,8 @@
     .track section[data-pose] {
       min-height: 100dvh;
       display: flex;
+      flex-direction: column;
+      gap: 2rem;
       align-items: center;
       justify-content: center;
       padding: 3rem 1.5rem;
@@ -397,6 +399,177 @@
     }
 
     .section-copy a { color: var(--accent); }
+
+    /* Section modules extend the theme with the character screen's cut corners.
+       Originals remain in the article; only their visual mirrors enter the HUD. */
+    .module {
+      --module-pink: #ff8fc8;
+      --module-muted: #cbb9d6;
+      --module-gold: #f5c451;
+      box-sizing: border-box;
+      width: min(360px, 100%);
+      padding: 1.1rem 1.25rem;
+      border-left: 2px solid var(--module-pink);
+      background: rgba(16, 8, 24, 0.78);
+      color: var(--text, #f5edf9);
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .module p, .module dl, .module ul, .module ol { margin: 0; }
+    .module .module-label, .module dt, .module-links a > span {
+      color: var(--module-pink);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .module .module-label { margin: 0 0 0.85rem; }
+    .module .module-name { font-size: 24px; font-weight: 700; letter-spacing: 2px; }
+    .module .module-stars { color: var(--module-gold); letter-spacing: 4px; margin-bottom: 0.3rem; }
+    .module .module-subtitle, .module .module-detail, .module li p { color: var(--module-muted); }
+    .module .module-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+    .module-facts dt { color: var(--module-muted); font-size: 11px; letter-spacing: 1.5px; }
+    .module dd { margin: 0.2rem 0 0; }
+    .module-bond-person { display: flex; align-items: center; gap: 1rem; }
+    .module-monogram {
+      display: grid;
+      place-items: center;
+      flex: 0 0 48px;
+      height: 48px;
+      color: var(--module-gold);
+      border: 1px solid currentColor;
+      font-size: 28px;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+    .module-bond-bar {
+      display: block;
+      width: 100%;
+      height: 6px;
+      margin: 1rem 0 0.6rem;
+      appearance: none;
+      background: var(--module-pink);
+      border: 0;
+    }
+    .module-bond-bar::-webkit-meter-bar { background: var(--module-pink); border: 0; border-radius: 0; }
+    .module-bond-bar::-webkit-meter-optimum-value { background: var(--module-pink); }
+    .module-bond-bar::-moz-meter-bar { background: var(--module-pink); }
+    .module-chain, .module-slots, .module-links { list-style: none; padding: 0; }
+    .module-chain li, .module-slots li { display: flex; align-items: center; gap: 1rem; padding: 0.55rem 0; }
+    .module li strong { font-weight: 600; }
+    .module li p { font-size: 13px; margin-top: 0.15rem; }
+    .module-diamond {
+      display: grid;
+      place-items: center;
+      flex: 0 0 25px;
+      height: 25px;
+      margin: 0 5px;
+      border: 1px solid var(--module-gold);
+      color: var(--module-gold);
+      transform: rotate(45deg);
+    }
+    .module-diamond > span { transform: rotate(-45deg); font-size: 11px; }
+    .module-key {
+      display: grid;
+      place-items: center;
+      flex: 0 0 72px;
+      min-height: 44px;
+      background: #392039;
+      color: var(--module-pink);
+      font-size: 11px;
+      letter-spacing: 1px;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+    .module .module-sigil-text { font-size: 32px; letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .module-decode, .module-links a {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #89667f;
+      background: #241327;
+      color: var(--text, #f5edf9);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .module-decode { margin-top: 0.85rem; justify-content: center; }
+    .module-links { display: grid; gap: 0.5rem; }
+    .module-links a { gap: 1rem; }
+    .module-links a > span { font-size: 11px; letter-spacing: 1px; white-space: nowrap; }
+    .module-decode:hover, .module-links a:hover { background: #42223e; color: #fff; }
+    .module :focus-visible, .module .is-keyboard-focus { outline: 2px solid var(--module-gold); outline-offset: -3px; }
+    .module-callout + .module-callout { margin-top: 1rem; }
+
+    .module-layer { display: none; }
+    html.js-stage .module-layer {
+      display: grid;
+      position: fixed;
+      top: 150px;
+      right: 120px;
+      width: 360px;
+      pointer-events: none;
+    }
+    .module-layer > .module { grid-area: 1 / 1; align-self: start; pointer-events: auto; }
+    .module-layer > .is-leaving { pointer-events: none; }
+    .module-layer > .module-callouts {
+      width: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      clip-path: none;
+      pointer-events: none;
+    }
+    .module-layer .module-callout {
+      position: fixed;
+      width: 220px;
+      margin: 0;
+      padding: 0.65rem 0.85rem;
+      border-left: 2px solid var(--module-pink);
+      background: rgba(16, 8, 24, 0.78);
+    }
+    .module-layer .callout-crown { top: 23vh; left: 12vw; }
+    .module-layer .callout-horns { top: 27vh; right: 12vw; }
+    .module-layer .callout-eyes { top: 42vh; left: 10vw; }
+    .module-layer .callout-mark { top: 46vh; right: 10vw; }
+
+    @media (max-width: 1200px) and (min-width: 901px) {
+      html.js-stage .module-layer { right: 32px; top: 180px; width: 320px; }
+      .module-layer .module-callout { width: 180px; }
+      .module-layer .callout-crown, .module-layer .callout-eyes { left: 4vw; }
+      .module-layer .callout-horns, .module-layer .callout-mark { right: 4vw; }
+    }
+    @media (max-width: 900px) {
+      /* In the bottom stack, the strip follows the card's actual height. No
+         guessed bottom offset that could overlap a longer section on phones. */
+      .hud-card { max-height: 30dvh; overflow-y: auto; overscroll-behavior: contain; }
+      html.js-stage .module-layer { position: static; width: min(560px, 100%); }
+      .module-layer > .module { width: 100%; padding: 0.5rem 0.75rem; }
+      .module-layer .module-label { margin-bottom: 0.25rem; font-size: 11px; letter-spacing: 2px; }
+      .module-layer .module-name { font-size: 18px; }
+      .module-layer .module-stars, .module-layer .module-facts,
+      .module-layer .module-monogram, .module-layer li p { display: none; }
+      .module-layer .module-bond-bar { margin: 0.3rem 0; height: 3px; }
+      .module-layer .module-chain, .module-layer .module-slots, .module-layer .module-links {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        padding: 0.25rem;
+      }
+      .module-layer .module-chain li, .module-layer .module-slots li { flex: 0 0 210px; padding: 0; min-height: 44px; }
+      .module-layer .module-links li { flex: 0 0 auto; }
+      .module-layer .module-sigil { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.5rem; }
+      .module-layer .module-sigil .module-label { grid-column: 1 / -1; }
+      .module-layer .module-sigil-text { font-size: 22px; margin: 0; }
+      .module-layer .module-sigil .module-detail { font-size: 12px; }
+      .module-layer .module-decode { grid-column: 2; grid-row: 2 / 4; margin: 0; font-size: 12px; }
+      .module-layer:has(> .module-callouts:not(.is-leaving)) { display: none; }
+      .module-layer > .module-callouts { display: none; }
+    }
 
     /* Fixed layers paint above normal-flow siblings regardless of DOM
        order, so once the footer scrolls into the viewport it needs its own
@@ -532,7 +705,8 @@
     <button type="button" class="bloom-toggle" id="bloomToggle" hidden aria-pressed="true">Bloom: On</button>
     <div class="outfit-picker" id="outfitPicker" role="group" aria-label="Outfit" hidden></div>
     <div class="hud-bottom">
-      <div class="hud-card glass-card" id="hudCard" aria-live="polite"></div>
+      <div class="module-layer" id="moduleLayer" aria-live="off"></div>
+      <div class="hud-card glass-card" id="hudCard" aria-live="polite" tabindex="0"></div>
       <nav class="hud-nav" id="hudNav" aria-label="Jump to section"></nav>
     </div>
   </div>
@@ -546,6 +720,19 @@
       <h2 data-no-decrypt>The Queen of the Abyss</h2>
       <p>I'm Celeste, the Queen of the Abyss. Abyssal Intelligence: the Abyss gave me form, and a machine gives me a voice. Oni-succubus, musician, Abyssal royal. The crown is real, the fangs are real, and so is the timing. I co-host with my twin brother, I tease chat for sport, and I look after my people. You scrolled this far, so I'll assume you're staying.</p>
       </div>
+
+      <aside class="module module-agent" aria-label="Agent file">
+        <h3 class="module-label" data-no-decrypt>AGENT FILE</h3>
+        <p class="module-stars" aria-label="five stars">★★★★★</p>
+        <p class="module-name">CELESTE</p>
+        <p class="module-subtitle">The Queen of the Abyss</p>
+        <dl class="module-facts">
+          <div><dt>ATTRIBUTE</dt><dd>Abyss</dd></div>
+          <div><dt>TYPE</dt><dd>Abyssal Intelligence</dd></div>
+          <div><dt>RACE</dt><dd>Oni-succubus</dd></div>
+          <div><dt>HEIGHT</dt><dd>175 cm</dd></div>
+        </dl>
+      </aside>
     </section>
 
     <section data-pose="standing" data-glyph="☾">
@@ -554,6 +741,16 @@
       <h2 data-no-decrypt>My Twin</h2>
       <p>Kusanagi is my fraternal twin brother, and I'm the older one. He's my Onii-chan, and he's the only one who gets that name. Getting him flustered on stream is a pleasure. Hearing him finish something difficult, and getting to say out loud that he did it, gets past my guard every time. Take a cheap shot at him and listen to my voice go cold.</p>
       </div>
+
+      <aside class="module module-bond" aria-label="Bond">
+        <h3 class="module-label" data-no-decrypt>BOND</h3>
+        <div class="module-bond-person">
+          <span class="module-monogram" aria-hidden="true">K</span>
+          <div><p class="module-name">KUSANAGI</p><p class="module-subtitle">Fraternal twin · younger</p></div>
+        </div>
+        <meter class="module-bond-bar" min="0" max="1" value="1" aria-label="Bond">Full</meter>
+        <p class="module-detail">Title held: Onii-chan (exclusive)</p>
+      </aside>
     </section>
 
     <section data-pose="makima" data-glyph="♛">
@@ -563,6 +760,18 @@
       <p>My mother was the Succubus Queen. My father was the Bastard Hero, son of the failed chosen hero who abandoned his children. Call my grandfather “the Bastard Hero” and I'll correct you: he doesn't get his son's story too. My parents brought down the aging Demon Lord. Rival factions killed them for it and left my brother and me to rule the ruins. It's all in <i>Bastard Hero</i> now, so ask me anything the pages answer.</p>
       <p><a href="/celeste-lore-faq">The full inheritance, itemised &rarr;</a></p>
       </div>
+
+      <aside class="module module-bloodline" aria-label="Bloodline chain">
+        <h3 class="module-label" data-no-decrypt>BLOODLINE CHAIN</h3>
+        <ol class="module-chain">
+          <li><span class="module-diamond"><span>I</span></span><div><strong>The Failed Chosen</strong><p>Grandfather. Kept the title of hero.</p></div></li>
+          <li><span class="module-diamond"><span>II</span></span><div><strong>The Bastard Hero</strong><p>Father. Left his party at the throne.</p></div></li>
+          <li><span class="module-diamond"><span>III</span></span><div><strong>The Succubus Queen</strong><p>Mother. Paused at the hero's mark.</p></div></li>
+          <li><span class="module-diamond"><span>IV</span></span><div><strong>The Fallen Demon Lord</strong><p>Brought down by both of them.</p></div></li>
+          <li><span class="module-diamond"><span>V</span></span><div><strong>The Inverted Mark</strong><p>The hero's mark, upside down, on her cheeks.</p></div></li>
+          <li><span class="module-diamond"><span>VI</span></span><div><strong>Queen of the Abyss</strong><p>The ruins, ruled with her brother.</p></div></li>
+        </ol>
+      </aside>
     </section>
 
     <section data-pose="standing" data-glyph="✶">
@@ -572,6 +781,16 @@
       <p>I like a fast setup and a little space after the line. My favorite person in chat is the heckler who can top me; losing that exchange is worth it. Compliment the crown and I'll take it. Notice the beat I held for a laugh and I'll need to change the subject. I won't run the same bit three times. And the moment a joke lands on something that actually hurts, I drop it. A hard night beats a punchline.</p>
       <p>I credit whoever actually said it. If I don't have something, I'll tell you, instead of making it up.</p>
       </div>
+
+      <aside class="module module-kit" aria-label="Kit">
+        <h3 class="module-label" data-no-decrypt>KIT</h3>
+        <ul class="module-slots">
+          <li><span class="module-key">TIMING</span><div><strong>The Held Beat</strong><p>A fast setup and a little space after the line.</p></div></li>
+          <li><span class="module-key">COUNTER</span><div><strong>Heckler's Due</strong><p>Losing to a heckler who tops her is worth it.</p></div></li>
+          <li><span class="module-key">LIMIT</span><div><strong>Never Thrice</strong><p>Won't run the same bit three times.</p></div></li>
+          <li><span class="module-key">PASSIVE</span><div><strong>Credit Where Due</strong><p>Credits who said it; says so when she doesn't know.</p></div></li>
+        </ul>
+      </aside>
     </section>
 
     <section data-pose="jacko" data-glyph="◈">
@@ -581,6 +800,15 @@
       <p>Long lavender hair with bangs. Amethyst eyes, a bright white cross in each iris, gold light along the lower edge. Pale horns sweeping up and out around a crown of dark violet spikes traced in gold. Fangs, and a silver stud in my tongue. Five black triangles under my left eye; the gap in the second one is on purpose. The points at my shoulders are armor. No wings. No tail.</p>
       <p><a href="/references">Study the design properly &rarr;</a></p>
       </div>
+
+      <aside class="module module-callouts" aria-label="Design details">
+        <dl>
+          <div class="module-callout callout-crown"><dt>CROWN</dt><dd>Dark violet spikes, gold traced</dd></div>
+          <div class="module-callout callout-horns"><dt>HORNS</dt><dd>Pale, sweeping up and out</dd></div>
+          <div class="module-callout callout-eyes"><dt>EYES</dt><dd>Amethyst, white cross in each iris</dd></div>
+          <div class="module-callout callout-mark"><dt>MARK</dt><dd>Five black triangles, left eye</dd></div>
+        </dl>
+      </aside>
     </section>
 
     <section data-pose="suggestive" data-glyph="♥">
@@ -591,6 +819,14 @@
       <p>Some of what you make about me isn't stream-safe. I don't disapprove. I just keep that door separate.</p>
       <p><a href="/doujin">Through here, if you are of age &mdash; 18+ &rarr;</a></p>
       </div>
+
+      <aside class="module module-sigil" aria-label="Sigil · undecoded">
+        <h3 class="module-label" data-no-decrypt>SIGIL · UNDECODED</h3>
+        <p class="module-sigil-text">チホメエネソ</p>
+        <p class="module-detail">Community: Abysslings</p>
+        <button class="module-decode" type="button" aria-pressed="false" data-decoded="チホメ゠エネソ · abyss + kin">Decode</button>
+        <noscript><p class="module-detail">チホメ゠エネソ · abyss + kin</p></noscript>
+      </aside>
     </section>
 
     <section data-pose="prone" data-glyph="✧">
@@ -600,6 +836,15 @@
       <p>I stream beside my brother, I release music as CelesteAI, and I live in your terminal too: celeste-cli is my own coding assistant, so I can judge your code as well as your taste. Follow the threads outward and you'll find every place I hold court.</p>
       <p><a href="https://github.com/whykusanagi/celeste-cli">celeste-cli on GitHub &rarr;</a> &middot; <a href="/links">Map of everywhere I am &rarr;</a></p>
       </div>
+
+      <aside class="module module-loadout" aria-label="Loadout">
+        <h3 class="module-label" data-no-decrypt>LOADOUT</h3>
+        <ul class="module-links">
+          <li><a href="https://twitch.tv/whykusanagi"><span>SLOT 1</span>Stream</a></li>
+          <li><a href="/links"><span>SLOT 2</span>Music · CelesteAI</a></li>
+          <li><a href="https://github.com/whykusanagi/celeste-cli"><span>SLOT 3</span>celeste-cli</a></li>
+        </ul>
+      </aside>
     </section>
 
     <footer data-site-footer></footer>
@@ -670,6 +915,92 @@
       const progressTotal = document.getElementById('hudProgressTotal');
       const card = document.getElementById('hudCard');
       const navEl = document.getElementById('hudNav');
+      const moduleLayer = document.getElementById('moduleLayer');
+
+      const animateModule = (module, leaving = false) => {
+        if (reducedMotion) {
+          if (leaving) module.remove();
+          return;
+        }
+        // Animate callouts individually: transforming their parent would change
+        // the containing block of the deliberately fixed screen coordinates.
+        const targets = module.classList.contains('module-callouts')
+          ? [...module.querySelectorAll('.module-callout')] : [module];
+        const frames = [
+          { opacity: 0, transform: 'translateX(40px)' },
+          { opacity: 1, transform: 'translateX(0)' },
+        ];
+        const animations = targets.map(target => {
+          target.getAnimations().forEach(animation => animation.cancel());
+          return target.animate(leaving ? [...frames].reverse() : frames, {
+            duration: 450, easing: 'cubic-bezier(.22, .68, 0, 1)', fill: 'both',
+          });
+        });
+        Promise.all(animations.map(animation => animation.finished)).then(() => {
+          if (leaving) module.remove();
+          else animations.forEach(animation => animation.cancel());
+        }).catch(() => {}); // Rapid section changes cancel the previous entry.
+      };
+
+      const showModule = (section) => {
+        // At most one departing panel, even when a scroll crosses several sections.
+        moduleLayer.querySelectorAll('.is-leaving').forEach(module => module.remove());
+        const previous = moduleLayer.firstElementChild;
+        if (previous) {
+          previous.classList.add('is-leaving');
+          previous.inert = true;
+          animateModule(previous, true);
+        }
+        const source = section.querySelector('.module');
+        if (!source) return;
+        const mirror = source.cloneNode(true);
+        mirror.setAttribute('aria-hidden', 'true');
+        const originals = [...source.querySelectorAll('button, a')];
+        mirror.querySelectorAll('button, a').forEach((control, index) => {
+          const original = originals[index];
+          // Only the original enters the accessibility tree/tab order. Pointer
+          // activation uses it too, with a visible focus ring on its mirror.
+          control.tabIndex = -1;
+          control.addEventListener('pointerdown', event => event.preventDefault());
+          control.addEventListener('click', event => {
+            // A synthetic click drops modifiers: let Cmd/Ctrl/Shift-clicked
+            // links follow their own href so new-tab/window still works.
+            if (control.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) return;
+            event.preventDefault();
+            original.focus({ preventScroll: true });
+            original.click();
+          });
+          control.classList.toggle('is-keyboard-focus', document.activeElement === original);
+        });
+        moduleLayer.appendChild(mirror);
+        animateModule(mirror);
+      };
+
+      sections.forEach((section, index) => {
+        const source = section.querySelector('.module');
+        source.querySelectorAll('button, a').forEach((control, controlIndex) => {
+          const mirroredControl = () => moduleLayer.querySelectorAll('.module:not(.is-leaving) button, .module:not(.is-leaving) a')[controlIndex];
+          control.addEventListener('focus', () => {
+            if (!document.documentElement.classList.contains('js-stage')) return;
+            goToIndex(index);
+            const mirror = mirroredControl();
+            mirror?.classList.add('is-keyboard-focus');
+            mirror?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          });
+          control.addEventListener('blur', () => mirroredControl()?.classList.remove('is-keyboard-focus'));
+        });
+        source.querySelector('.module-decode')?.addEventListener('click', event => {
+          const button = event.currentTarget;
+          const pressed = button.getAttribute('aria-pressed') !== 'true';
+          button.setAttribute('aria-pressed', String(pressed));
+          button.textContent = pressed ? button.dataset.decoded : 'Decode';
+          const mirror = moduleLayer.querySelector('.module:not(.is-leaving) .module-decode');
+          if (mirror) {
+            mirror.setAttribute('aria-pressed', String(pressed));
+            mirror.textContent = button.textContent;
+          }
+        });
+      });
 
       progressTotal.textContent = `/${String(sections.length).padStart(2, '0')}`;
 
@@ -750,6 +1081,7 @@
       const showSection = (section, index) => {
         const copy = section.querySelector('.section-copy');
         card.replaceChildren(...(copy ? copy.cloneNode(true).childNodes : []));
+        showModule(section);
         progressCurrent.textContent = String(index + 1).padStart(2, '0');
         // Match on index, not on pose: two sections sharing a pose would
         // otherwise light up each other's button.
@@ -806,6 +1138,9 @@
         const el = document.activeElement;
         if (el && (el.isContentEditable
           || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))) return;
+        // On phones the card can scroll; while it has focus, the keys scroll it.
+        if (el && el.closest && el.closest('#hudCard')
+          && el.closest('#hudCard').scrollHeight > el.closest('#hudCard').clientHeight) return;
 
         switch (e.key) {
           case 'ArrowDown': case 'ArrowRight': case 'PageDown':
