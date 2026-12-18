@@ -123,11 +123,22 @@ body.has-video-bg { background: #0c0916; }
 .identity,.voice,.wardrobe { position: relative; }
 .identity { grid-area: 2 / 1; }
 .rarity {
+  display: flex;
+  align-items: center;
+  gap: .5em;
   font: 1.36rem/1.25 Georgia, serif;
   color: var(--gold);
   letter-spacing: .14em;
   text-shadow: 0 0 14px #ffb65b69;
 }
+.rarity .ct-game-tier {
+  padding-inline-start: .85em;
+  border-left: 1px solid #ffe1a380;
+  font-size: .68em;
+  line-height: 1;
+  letter-spacing: .1em;
+}
+#affinity .ct-game-element { vertical-align: middle; }
 .celeste h1 {
   font: 400 clamp(5.6rem, 7.55vw, 8rem)/1.05 Georgia, 'Times New Roman', serif;
   letter-spacing: -.045em;
@@ -284,7 +295,7 @@ body.has-video-bg { background: #0c0916; }
 .glowing #vrmCanvas { filter: brightness(1.07) drop-shadow(0 0 14px #ceacffb8); }
 .full .model-view { bottom: 125px; mask-image: none; }
 #stories { max-width: 48rem; margin: auto; padding: 2rem; }
-#stories section { padding: 1.5rem 0; }
+#stories > section { padding: 1.5rem 0; }
 #stories h2 { font: 2.2rem/1.1 Georgia,serif; margin-block: .5rem 1.3rem; }
 #stories p:not(.eyebrow) { line-height: 1.6; margin-bottom: .8rem; color: var(--silver); }
 #stories a { color: #ffd5a8; }
@@ -292,7 +303,32 @@ body.has-video-bg { background: #0c0916; }
 .celeste .module-label { font-size: .8rem; color: var(--gold); margin-bottom: .6rem; }
 .module li,.module dl div { display: flex; gap: 1rem; }
 .module-key,.module-diamond,.module-links span { color: var(--gold); font-size: .8rem; min-width: 4rem; display: inline-block; }
-.module-bond-bar { width: 100%; }
+.module-agent .ct-game-profile {
+  background: linear-gradient(115deg,#302046,#19142b 75%);
+  border: 1px solid #bb94fd52;
+  border-left: 2px solid var(--ct-first);
+  border-radius: 0;
+  height: auto;
+}
+.module-agent .ct-profile-info { padding: 1rem; }
+.module-agent .ct-game-portrait { min-height: 10rem; }
+.module-agent .ct-game-portrait img { object-fit: cover; object-position: 50% 15%; }
+.module-agent .ct-profile-info h3 { font: 1.85rem/1.15 Georgia,serif; margin-bottom: .35rem; }
+.module-agent .ct-game-meta { color: var(--silver); }
+.module-agent .ct-profile-compact .ct-game-tier { margin: 0; flex-basis: auto; }
+#stories .module-agent .ct-profile-info p { margin: .55rem 0 0; font-size: .9rem; color: var(--gold); }
+.module-bond-bar { width: 100%; accent-color: var(--gold); }
+.module-kit .ct-skills { grid-template-columns: 1fr; gap: .45rem; list-style: none; }
+.module-kit .ct-skill {
+  background: linear-gradient(105deg,#38294d88,#231b3a44);
+  padding: .8rem;
+  gap: .6rem;
+  border: 0;
+  border-left: 2px solid #bc98ff99;
+  border-radius: 0;
+}
+.module-kit .module-key { font: 600 .7rem/2 system-ui,sans-serif; letter-spacing: .06em; }
+#stories .ct-skill p { font-size: .92rem; margin-bottom: 0; }
 .module-monogram { display: none; }
 .celeste .module-decode { border: 1px solid var(--gold); color: var(--gold); padding-inline: 1.4rem; }
 .reading #stories {
@@ -331,12 +367,14 @@ body.has-video-bg { background: #0c0916; }
 @media (max-width:850px) {
   .celeste { --side: 5vw; --center: 40%; }
   .showcase { display: block; height: calc(100svh - var(--nav-height)); min-height: 598px; padding-top: 14px; }
+  #loading { max-width: 64%; padding: .55rem .8rem; font-size: .9rem; }
   .biography { display: none; }
   .nameplate { display: inline-block; }
   .celeste h1 { font-size: clamp(3rem,10vw,4rem); }
   .epithet,.celeste .wardrobe h2 { font-size: .67rem; letter-spacing: .16em; }
   .epithet::after { display: none; }
   .rarity { font-size: .92rem; }
+  .rarity .ct-game-tier { font-size: .75rem; }
   .celeste .story-link { position: absolute; top: 0; right: 0; font-size: .88rem; gap: .45em; }
   .story-link span { display: none; }
   .wardrobe { position: absolute; right: var(--side); width: clamp(78px,21vw,122px); top: calc(50% - 40px); transform: translateY(-50%); }

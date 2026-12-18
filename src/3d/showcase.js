@@ -28,6 +28,36 @@ function updatePortrait(key = outfit) {
 }
 updatePortrait();
 
+// The static profile stays readable if the optional theme module is offline.
+let renderProfile;
+import('https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/lib/game-guide.js').then(({ GameProfile, createGamePalette }) => {
+  const affinity = $('#affinity');
+  const element = affinity.textContent;
+  const palette = createGamePalette({
+    rarity: 'gacha', colors: { [element]: createGamePalette().element('Void') },
+  });
+  const tier = 'SSR';
+  const type = $('#race').textContent;
+  const height = $('#height').textContent.replace(' ', '\u00a0');
+  const host = $('.module-agent');
+  let profile;
+  renderProfile = () => {
+    profile?.destroy();
+    profile = new GameProfile(host, {
+      preset: 'rpg', compact: true, palette,
+      record: {
+        id: 'celeste', name: 'Celeste', type, elements: [element], tier,
+        image: portraitUrl(outfit, 'thumbnail'),
+        description: MODELS[outfit].label + ' · ' + height,
+      },
+    }).init();
+  };
+  renderProfile();
+  palette.rarityBadge($('.rarity'), tier);
+  affinity.replaceChildren();
+  palette.elementBadge(affinity, element);
+}).catch(error => console.warn('Character profile unavailable', error));
+
 const nav = $('.navbar');
 new ResizeObserver(() => {
   $('.celeste').style.setProperty('--nav-height', nav.offsetHeight + 'px');
@@ -164,7 +194,7 @@ canvas.onkeydown = e => {
 
 // Keep the seven authored chapters readable even without WebGL or scripts.
 const stories = $('#stories');
-const sections = [...stories.querySelectorAll('section')];
+const sections = [...stories.querySelectorAll(':scope > section[data-pose]')];
 let chapter = 0, priorPose;
 stories.hidden = true;
 $('.story-tools').hidden = false;
@@ -243,7 +273,10 @@ function ready(key) {
     updatePortrait();
     status('3D unavailable · Portrait view');
   }
-  if (switched) selectLine(0);
+  if (switched) {
+    selectLine(0);
+    renderProfile?.();
+  }
 }
 
 for (const [key, model] of Object.entries(MODELS)) {
