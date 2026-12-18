@@ -199,12 +199,27 @@ let chapter = 0, priorPose;
 stories.hidden = true;
 $('.story-tools').hidden = false;
 $('.story-link').setAttribute('aria-expanded', 'false');
+// Keep the side ticks in the sticky header so they stay put while text moves.
+function updateStoryTicks() {
+  const range = stories.scrollHeight - stories.clientHeight;
+  stories.classList.toggle('has-scroll', range > 1);
+  if (range <= 1) return;
+  const progress = Math.max(0, Math.min(1, stories.scrollTop / range));
+  const tick = Math.round(progress * 12);
+  stories.style.setProperty('--story-tick', String(tick));
+}
+const storySize = new ResizeObserver(updateStoryTicks);
+storySize.observe(stories);
+sections.forEach(section => storySize.observe(section));
+stories.addEventListener('scroll', updateStoryTicks, { passive: true });
+
 function readChapter(index) {
   chapter = (index + sections.length) % sections.length;
   sections.forEach((section, i) => { section.hidden = i !== chapter; });
   $('#chapter').textContent = pad(chapter + 1) + ' / ' + pad(sections.length);
   showPose(poses.indexOf(sections[chapter].dataset.pose));
   stories.scrollTop = 0;
+  updateStoryTicks();
 }
 $('.story-link').onclick = e => {
   e.preventDefault();

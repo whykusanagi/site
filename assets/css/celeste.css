@@ -340,8 +340,25 @@ body.has-video-bg { background: #0c0916; }
   border-block: 1px solid #edd6a99c;
   overflow: auto;
   scrollbar-width: thin;
+  container-type: size;
+  scroll-padding-top: 4rem;
 }
 .story-tools { position: sticky; top: 0; z-index: 1; background: #100d21; color: var(--gold); padding-top: .6rem; }
+/* Thirteen ticks. The full-width gold mark follows the chapter scroll position. */
+#stories.has-scroll .story-tools::after {
+  content: "";
+  --step: min(14px, 5cqh);
+  position: absolute;
+  right: -1rem;
+  top: 50cqh;
+  transform: translateY(-50%);
+  width: .85rem;
+  height: calc(12 * var(--step) + 2px);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) right calc(var(--story-tick) * var(--step)) / 100% 2px no-repeat,
+    repeating-linear-gradient(#c3abd78c 0 2px, transparent 2px var(--step)) right top / 46% 100% no-repeat;
+}
 #close { margin-left: auto; }
 @media (max-width:1100px) {
   .celeste { --side: 3vw; --width: 17rem; --center: 55%; }
