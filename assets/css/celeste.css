@@ -47,17 +47,16 @@ body.has-video-bg { background: #0c0916; }
   pointer-events: none;
 }
 .halo {
-  top: 43%;
+  top: 45%;
   left: var(--center);
-  width: min(60vw, 88svh);
+  width: min(52vw, 96svh - var(--nav-height));
   aspect-ratio: 1;
   transform: translate(-50%,-50%);
   pointer-events: none;
   opacity: .52;
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(black 27%,#0008 59%,#0001 71%);
 }
 .model-view {
+  container-type: size;
   left: var(--center);
   width: 64%;
   transform: translateX(-50%);
@@ -65,6 +64,10 @@ body.has-video-bg { background: #0c0916; }
   mask-image: linear-gradient(black 72%,#000d 81%,transparent 100%);
 }
 .model-view > :is(canvas,img) { inset: 0; height: 100%; width: 100%; object-fit: contain; }
+@container (aspect-ratio < 1) {
+  #portrait { object-fit: cover; }
+}
+#portrait:not([hidden]) + #vrmCanvas { visibility: hidden; }
 #vrmCanvas { cursor: grab; touch-action: pan-y pinch-zoom; }
 #vrmCanvas:active { cursor: grabbing; }
 #vrmCanvas:focus-visible { outline-offset: -4px; }

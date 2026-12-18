@@ -68,58 +68,6 @@ const IDLE_ANIMATION_URL = ANIMATION_BASE + 'celeste_idle.vrma';
 const POSE_FADE_SECONDS = 0.35;
 
 /**
- * Extra root rotation per pose, in degrees, composed ONTO the model's baseline
- * orientation - never replacing it. VRMUtils.rotateVRM0() bakes a 180-degree Y
- * rotation into vrm.scene for VRM 0.x exports so the model faces the camera;
- * writing an absolute rotation here would silently undo that and spin her away.
- *
- * z is a roll in screen space: the camera looks down -Z, so positive z reads
- * counter-clockwise. `prone` is authored head-up, which leaves her standing on
- * end; +90 lays her across the frame instead.
- */
-/**
- * Blendshapes to switch on per pose. The model ships a "Skirt OFF" group (plus
- * "Hide Stockings", "Hide Horns", "Hide Crown/Glove acc" if ever wanted), and a
- * floor pose puts the skirt through the ground otherwise.
- *
- * Names are matched case- and separator-insensitively, because three-vrm
- * normalises VRM 0.x blendshape group names on import and the exact casing it
- * lands on is not worth depending on.
- */
-/**
- * Per-pose blendshape weights: face AND wardrobe.
- *
- * This model carries 97 expressions - the 52 ARKit shapes, the VRM presets
- * (happy/angry/sad/relaxed/Surprised), and 27 shapes authored for Celeste
- * specifically. The custom ones cover both mood (Smug, Teasing, Menace,
- * Blush, Heart Pupils, Dark Circles) and wardrobe (Skirt OFF, Hide Horns,
- * Hide Stockings, Elf Ears, Short Hair). Both go through the same channel, so
- * an outfit is just another entry here - no second system needed.
- *
- * Names are matched case- and punctuation-insensitively against the model
- * (see _buildExpressionIndex), so 'Skirt OFF' and 'skirtoff' both resolve,
- * and anything the model does not have warns once instead of failing.
- *
- * Do NOT set blink / blinkLeft / blinkRight here: idle-life.js drives those
- * every frame and would overwrite whatever this set, which reads as the
- * expression silently not working.
- *
- * TUNING NOTE, learned the hard way against the live model: some shapes carry
- * an eyelid component, so weights interact rather than compose independently.
- *
- *   Blush  - closes the eyes. At 0.9 alone it squeezes them shut into >_< arcs;
- *            by ~0.45 they are already gone. Keep it at or below ~0.2 unless
- *            you actually want them shut.
- *   Smug   - narrows the lids. Fine to ~0.5; past that she is squinting.
- *   Menace - opens/widens, so a little counterweights Smug. Above ~0.4 it
- *            blanks the iris to solid white, which reads as possessed.
- *
- * Every value below was checked on a face-filling camera with idle blinking
- * frozen - a blink caught mid-frame looks exactly like a bad weight, so tune
- * with idleLife.reducedMotion = true or you will chase your own tail.
- */
-
-/**
  * Per-pose spring-bone wind, as a direction and strength.
  *
  * Hair is NOT carried by a .vrma - VRM Animation 1.0 only stores humanoid
@@ -290,7 +238,7 @@ export class CelesteStage {
     // catch meant an early throw silently skipped the rest.
     //
     // The first two are genuine optimisations - losing one costs memory and
-    // nothing else. combineMorphs is different: this model carries 1603 morph
+    // nothing else. combineMorphs is different: the Unity exports carry many morph
     // targets, and without the combine three.js allocates a morph texture per
     // mesh sized for every target. Skipping it silently is how you get a tab
     // that dies on a memory spike instead of an error you can read.
@@ -582,8 +530,8 @@ export class CelesteStage {
   }
 
   /**
-   * Builds a lookup from a loose name ("skirtoff") to whatever the expression
-   * is actually called, so POSE_EXPRESSIONS can be written the way the model
+   * Builds a lookup from a loose name ("hearteyes") to whatever the expression
+   * is actually called, so pose expressions can be written the way the model
    * spells it regardless of how three-vrm normalised it.
    */
   _buildExpressionIndex() {
@@ -625,9 +573,6 @@ export class CelesteStage {
       const key = wanted.toLowerCase().replace(/[^a-z0-9]/g, '');
       const actual = this._expressionIndex.get(key);
       if (!actual) {
-        // Once per shape per model, not once per pose change. Three poses set
-        // "Skirt OFF" and the alternate models have no skirt, so browsing five
-        // sections would otherwise print the same warning three times.
         this._warnedShapes ??= new Set();
         if (!this._warnedShapes.has(wanted)) {
           this._warnedShapes.add(wanted);
@@ -791,7 +736,7 @@ export class CelesteStage {
    * Swaps the model, keeping the current pose and framing.
    *
    * Sequenced tear-down-then-load rather than load-then-swap: holding two
-   * ~36 MiB models in GPU memory at once is exactly the spike this page cannot
+   * models in GPU memory at once is exactly the spike this page cannot
    * absorb, and it is already near the VRAM ceiling with one.
    *
    * @param {string} key a MODELS key

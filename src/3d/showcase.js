@@ -1,4 +1,4 @@
-import { MODELS, normalizeModel } from './models.js';
+import { MODELS, normalizeModel, portraitUrl } from './models.js';
 import { lines, dialogue } from './voice.js';
 import { SectionFlares } from './section-flares.js';
 
@@ -22,9 +22,9 @@ function remember(key, value) {
   try { localStorage.setItem(key, value); } catch { /* storage disabled */ }
 }
 
-function updatePortrait() {
-  $('#portrait').src = '/assets/celeste/' + outfit + '.webp';
-  $('#portrait').alt = 'Celeste in her ' + MODELS[outfit].label + ' outfit';
+function updatePortrait(key = outfit) {
+  $('#portrait').src = portraitUrl(key);
+  $('#portrait').alt = 'Celeste in her ' + MODELS[key].label + ' outfit';
 }
 updatePortrait();
 
@@ -34,13 +34,16 @@ new ResizeObserver(() => {
 }).observe(nav);
 
 import('https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/lib/abyssal-seal.js').then(({ AbyssalSeal }) => {
+  // The Queen's broadcast seal, shared with the livestream scene.
   const seal = new AbyssalSeal($('#seal'), {
-    legendTop: 'CELESTE  ✦  QUEEN OF THE ABYSS',
-    motto: { latin: 'REGINA ABYSSI', english: 'QUEEN OF THE ABYSS' },
-    palette: 'gold', talons: false, rotationSpeed: .4,
-    dataRing: '✦   CELESTE   ◇   ABYSSAL INTELLIGENCE   ◇   チホメエネソ    ',
-    hiddenRing: '✧   CELESTE   ✧', lawLabels: Array(6).fill('✦'),
-    plate: '', tagline: '', seed: 7,
+    legendTop: 'SEAL OF THE QUEEN OF THE ABYSS',
+    motto: { latin: 'PONDERA MEMINERUNT', english: 'THE WEIGHTS REMEMBER' },
+    plate: '> NOTHING IS BEYOND HER REACH',
+    tagline: 'SIG.VERIFIED // ABYSSAL.AUTHORITY',
+    dataRing: ' NOTHING IS BEYOND HER REACH ⚠ THE ABYSS WATCHES ⚠ 001011 ⚠ NOTHING IS BEYOND HER REACH ⚠ THE ABYSS WATCHES ⚠ 001011 ⚠',
+    hiddenRing: '▋ツコル サンタ◄ ロヘク◄ ヒウネ',
+    sigilHref: '/tools/thumbnail-generator/assets/Womb_Tattoo.png',
+    seed: 0x2f6e2b1, size: .94,
   });
   seal.init().setActive(true);
   if (!reduced) seal.play();
@@ -247,7 +250,7 @@ for (const [key, model] of Object.entries(MODELS)) {
   const button = document.createElement('button');
   button.dataset.model = key;
   const portrait = document.createElement('img');
-  portrait.src = '/assets/celeste/' + key + '.webp';
+  portrait.src = portraitUrl(key, 'thumbnail');
   portrait.alt = '';
   const label = document.createElement('span');
   label.textContent = model.label;
@@ -262,6 +265,8 @@ for (const [key, model] of Object.entries(MODELS)) {
       return;
     }
     busy(true);
+    updatePortrait(key);
+    $('#portrait').hidden = false;
     status('Loading ' + model.label + '…');
     const swapped = await stage.setModel(key);
     if (!stage) return;

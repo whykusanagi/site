@@ -69,7 +69,7 @@ export const POSES = {
     clip: 'makima_pose.vrma',
     // Delighted you came. Heart pupils read through the gap in her hands,
     // which is what the root yaw below exists to open up.
-    expressions: { Blush: 0.2, 'Heart Pupils': 1, happy: 1 },
+    expressions: { Blush: 0.2, 'Heart Eyes': 1, happy: 1 },
     // A few degrees of yaw so her eye reads between the hands rather than
     // being covered by them.
     root: { y: -4 },
@@ -96,7 +96,7 @@ export const POSES = {
     clip: 'jacko_pose.vrma',
     // "You may look. Only look." Teasing at full weight closes the eyes into
     // arcs, which is the intent here rather than a mis-tune.
-    expressions: { 'Skirt OFF': 1, Teasing: 1 },
+    expressions: { Teasing: 1 },
     root: { x: -15 },
     camera: { lookY: 0.54, dist: 3.50, elevation: 5 },
     wind: { dir: [0.00, 0.00, -0.55], power: 1.00 },
@@ -110,7 +110,7 @@ export const POSES = {
     clip: 'suggestive_pose.vrma',
     // No Smug and Blush held low: both narrow the lids, and the heart pupils
     // are the point here so the eyes want to stay open.
-    expressions: { 'Skirt OFF': 1, 'Heart Pupils': 1, Blush: 0.2, Surprised: 0.55 },
+    expressions: { 'Heart Eyes': 1, Blush: 0.2, Surprised: 0.55 },
     root: { x: -70, y: 15 },
     // The floor poses cannot share a frame with the standing ones: this wants
     // the camera low and pitched down, which would crop a standing pose.
@@ -125,7 +125,7 @@ export const POSES = {
   prone: {
     clip: 'laying_side_wind.vrma',
     // Holding her own domain, unbothered. Smug at full weight is deliberate.
-    expressions: { 'Skirt OFF': 1, Smug: 1, relaxed: 0.1 },
+    expressions: { Smug: 1, relaxed: 0.1 },
     // Authored head-up, which leaves her standing on end; this lays her
     // across the frame instead.
     root: { y: 40 },
@@ -163,7 +163,7 @@ export function poseConfig(name, field) {
 
 // Wardrobe and facial controls share VRM's expression channel. A neutral
 // talking face must leave clothing, hair and other model options untouched.
-export const WARDROBE = /skirt|nipple|hide|stocking|tan skin|elf ears|cow ears|short hair|bangs|corrupted body|pubic/i;
+export const WARDROBE = /^(?:Outfit\s*\/|Bodycon\s*\/|Nude on$)/i;
 
 export function expressionEntries(spec, speaking) {
   const controls = Object.entries(spec);

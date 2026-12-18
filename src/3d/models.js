@@ -1,41 +1,7 @@
 /**
- * models.js — the outfits you can swap between on the stage.
- *
- * ## Why these load lazily
- *
- * Each model is ~36 MiB. Fetching all three up front would be 108 MiB before
- * the page draws anything, which would undo the entire point of deduping them
- * in the first place. So only the default is fetched on load; the others are
- * fetched the first time someone picks them, and the previous model is
- * disposed on the way out.
- *
- * That last part is why CelesteStage.dispose() had to become real. Before this
- * feature the page was a single full-page load with exactly one model, and
- * teardown was dead code worth deleting. Swapping creates the lifecycle that
- * makes it load-bearing: without disposal each swap strands a full model's
- * geometry, materials and textures on the GPU, on a page that was already at
- * the VRAM limit.
- *
- * ## Wardrobe blendshapes are NOT portable between these
- *
- * The face half of POSE_EXPRESSIONS travels fine - Smug, Teasing, Blush,
- * Heart Pupils, Sparkle and Surprised exist on all three, and happy/relaxed
- * are VRM 0.x presets (joy/fun) all three carry.
- *
- * The wardrobe half does not. `Skirt OFF` exists only on the default model;
- * bodycon and bunny have their own shapes (Nude, Hide Thong, Hide Heels,
- * Tanlines...). Three poses set `Skirt OFF`, so on the other two models it
- * simply does not apply - which is correct, not a bug. There is no skirt on a
- * bunny suit. _setPoseExpressions warns once per missing shape rather than
- * once per pose change, so browsing five sections does not print five warnings
- * about the same absent shape.
- */
-
-/**
- * Resolved lazily rather than at module load, so this file can be imported in
- * Node and its logic tested for real. A top-level `window.location` read would
- * make the whole module unimportable outside a browser and push its tests back
- * to asserting on source text, which is what the audit criticised elsewhere.
+ * Unity VRMs are large, so only fetch the selected outfit. The stage releases
+ * the previous model before loading a replacement. The hash in each filename
+ * keeps the CDN and local preview on the same revision.
  */
 function base() {
   const host = typeof window === 'undefined' ? '' : window.location.hostname;
@@ -51,15 +17,15 @@ function base() {
 export const MODELS = {
   queen: {
     label: 'Corrupted Queen',
-    file: 'CorruptedQueenCelestePhairWetB.vrm',
+    file: 'CelesteQueen-8a89c177970b.vrm',
   },
   bodycon: {
     label: 'Bodycon',
-    file: 'CelesteBodyconPhairWetB.vrm',
+    file: 'CelesteBodycon-adffafa91fed.vrm',
   },
   bunny: {
     label: 'Bunny',
-    file: 'CelesteBunnyGirlPhairWetB.vrm',
+    file: 'CelesteBunny-645906f37d5b.vrm',
   },
 };
 
@@ -86,3 +52,8 @@ export function modelUrl(key) {
 }
 
 export const modelLabel = (key) => MODELS[normalizeModel(key)].label;
+
+export function portraitUrl(key, view = 'stage') {
+  const suffix = view === 'stage' ? '-stage.webp' : '.webp';
+  return '/assets/celeste/' + MODELS[normalizeModel(key)].file.replace(/\.vrm$/, suffix);
+}

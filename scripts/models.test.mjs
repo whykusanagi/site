@@ -75,7 +75,7 @@ test('the page ships the model the registry defaults to', () => {
 });
 
 test('the swap tears the old model down before loading the next', () => {
-  // Two ~36 MiB models resident at once is the spike this page cannot absorb.
+  // Keep only one outfit resident during a swap.
   // Pinning the ORDER, because load-then-swap would still pass a naive test.
   const stage = readFileSync('src/3d/celeste-stage.js', 'utf8');
   const body = stage.slice(stage.indexOf('async setModel('));
