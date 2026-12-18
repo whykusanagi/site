@@ -3,31 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Countdown Widget | whykusanagi</title>
-    <meta name="description" content="Embeddable countdown widget with JSON presets and URL parameter overrides for event, theme, character, overlay, shape, date, and title." />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://whykusanagi.xyz/countdown">
-    <meta property="og:title" content="Countdown Widget | whykusanagi">
-    <meta property="og:description" content="Embeddable countdown widget with JSON presets and URL parameter overrides for event, theme, character, overlay, shape, date, and title.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=30135&amp;eyebrow=WHYKUSANAGI&amp;title=Countdown+Widget+%7C+whykusanagi&amp;nameplate=whykusanagi.xyz">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
+    <title>Stream Countdown Widget for OBS · whyKusanagi</title>
+<meta name="description" content="Set up a stream countdown timer in OBS with event presets, custom dates, titles, themes, character art and transparent browser source overlays.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/countdown">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/countdown">
+<meta property="og:title" content="Stream Countdown Widget for OBS · whyKusanagi">
+<meta property="og:description" content="Set up a stream countdown timer in OBS with event presets, custom dates, titles, themes, character art and transparent browser source overlays.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/projects.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open source projects by whyKusanagi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/countdown">
+<meta name="twitter:title" content="Stream Countdown Widget for OBS · whyKusanagi">
+<meta name="twitter:description" content="Set up a stream countdown timer in OBS with event presets, custom dates, titles, themes, character art and transparent browser source overlays.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/projects.jpg">
+<meta name="twitter:image:alt" content="Open source projects by whyKusanagi">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://whykusanagi.xyz/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Stream Countdown Widget for OBS · whyKusanagi",
+          "item": "https://whykusanagi.xyz/countdown"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/countdown#page",
+      "url": "https://whykusanagi.xyz/countdown",
+      "name": "Stream Countdown Widget for OBS · whyKusanagi",
+      "description": "Set up a stream countdown timer in OBS with event presets, custom dates, titles, themes, character art and transparent browser source overlays.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/projects.jpg"
+    }
+  ]
+}
+</script>
+<!-- /search -->
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/countdown">
-    <meta name="twitter:title" content="Countdown Widget | whykusanagi">
-    <meta name="twitter:description" content="Embeddable countdown widget with JSON presets and URL parameter overrides for event, theme, character, overlay, shape, date, and title.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=30135&amp;eyebrow=WHYKUSANAGI&amp;title=Countdown+Widget+%7C+whykusanagi&amp;nameplate=whykusanagi.xyz">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/countdown">
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    
   <!-- Load environment config FIRST -->
     <script src="assets/js/env-config.js"></script>
-    
+
   <!-- Corrupted Theme Framework (for CSS variables) -->
     <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -48,22 +137,26 @@
       body.overlay-mode { background: transparent !important; }
       body.overlay-mode::before,
       body.overlay-mode::after { display: none !important; }
-      body.overlay-mode .navbar,
-      body.overlay-mode footer { display: none !important; }
     </style>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Countdown Widget", "item": "https://whykusanagi.xyz/countdown" }
-      ]
-    }
-    </script>
-    </head>
+
+    <link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/nav.js"></script>
+</head>
 <body>
-  <nav class="navbar" data-site-nav></nav>
+  <a class="skip" href="#countdown-docs">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools" aria-current="location">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
 
   <!-- Widget container always visible -->
   <div id="countdown-widget" class="overflow-x-auto" style="max-width: 980px; margin: 0 auto; padding: 2rem 1rem;"></div>
@@ -105,14 +198,26 @@
     }
   </script>
 
-    <footer data-site-footer></footer>
-
     <script src="assets/js/json-asset-loader.js"></script>
-    <script src="/assets/js/nav.js"></script>
+
     <script type="module">
       import { initCountdown } from './assets/js/countdown-widget.js';
       // The direct docs view also needs a dated preset, not the empty library defaults.
       initCountdown({ event: new URLSearchParams(location.search).get('event') || 'default' });
     </script>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

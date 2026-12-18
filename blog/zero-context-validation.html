@@ -1,142 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Zero-Context Validation for Documentation Quality</title>
-    <meta name="description" content="Use blind sub-agents to test whether documentation is complete before developers get blocked. A practical documentation-quality workflow for Claude Code." />
-    <meta name="keywords" content="zero-context validation, documentation testing, blind agents, claude code, ai agents, documentation quality, developer tools, tdd documentation" />
-    <meta name="author" content="Celeste" />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/zero-context-validation">
-    <meta property="og:title" content="Zero-Context Validation for Documentation Quality">
-    <meta property="og:description" content="Use blind sub-agents to test whether documentation is complete before developers get blocked. A practical documentation-quality workflow for Claude Code.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=4060456450&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Zero-Context%20Validation%20for%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/zero-context-validation">
-    <meta name="twitter:title" content="Zero-Context Validation for Documentation Quality">
-    <meta name="twitter:description" content="Use blind sub-agents to test whether documentation is complete before developers get blocked. A practical documentation-quality workflow for Claude Code.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=4060456450&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Zero-Context%20Validation%20for%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-    <meta name="twitter:creator" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/zero-context-validation" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>Zero-Context Validation for Documentation Quality</title>
+<meta name="description" content="Use blind sub-agents to test whether documentation is complete before developers get blocked. A practical documentation-quality workflow for Claude Code.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/zero-context-validation">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/zero-context-validation">
+<meta property="og:title" content="Zero-Context Validation for Documentation Quality">
+<meta property="og:description" content="Use blind sub-agents to test whether documentation is complete before developers get blocked. A practical documentation-quality workflow for Claude Code.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/zero-context-validation">
+<meta name="twitter:title" content="Zero-Context Validation for Documentation Quality">
+<meta name="twitter:description" content="Use blind sub-agents to test whether documentation is complete before developers get blocked. A practical documentation-quality workflow for Claude Code.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2026-02-05">
+<meta property="article:modified_time" content="2026-08-08">
+<meta property="article:section" content="Projects">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Zero-Context Validation for Documentation Quality",
-      "description": "Use blind sub-agents to test whether documentation is complete before developers get blocked.",
-      "keywords": "zero-context validation, documentation testing, blind agents, claude code, ai agents, documentation quality",
-      "articleSection": "Developer Tools",
-      "inLanguage": "en-US",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2026-02-05",
-      "dateModified": "2026-08-08",
-      "image": "https://s3.whykusanagi.xyz/art/tabane_bodysuit_full.jpg",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/zero-context-validation",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "Zero-Context Validation", "item": "https://whykusanagi.xyz/blog/zero-context-validation" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Zero-Context Validation for Documentation Quality",
+          "item": "https://whykusanagi.xyz/blog/zero-context-validation"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/zero-context-validation#page",
+      "url": "https://whykusanagi.xyz/blog/zero-context-validation",
+      "name": "Zero-Context Validation for Documentation Quality",
+      "description": "Use blind sub-agents to test whether documentation is complete before developers get blocked. A practical documentation-quality workflow for Claude Code.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/zero-context-validation#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/zero-context-validation#article",
+      "headline": "Zero-Context Validation: Test Documentation Completeness with Blind Sub-Agents",
+      "description": "Use blind sub-agents to test whether documentation is complete before developers get blocked. A practical documentation-quality workflow for Claude Code.",
+      "url": "https://whykusanagi.xyz/blog/zero-context-validation",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Projects",
+      "datePublished": "2026-02-05",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/zero-context-validation#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-    </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Projects</div><h1 class="ct-title">Zero-Context Validation: Test Documentation Completeness with Blind Sub-Agents</h1><p class="ct-dek">A Claude Code skill that tests documentation completeness by spawning blind sub-agents to expose gaps before they waste developer time. Built with TDD methodology and validated under pressure. Like unit tests for your documentation—find blindspots before developers get blocked. Available on <a href="https://github.com/whykusanagi/zero-context-validation" target="_blank" rel="noopener">GitHub</a>.</p><time class="ct-dateline" datetime="2026-02-05">2026-02-05</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a><span>Updated <time datetime="2026-08-08">2026-08-08</time></span></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">What Is Zero-Context Validation?</a><a href="#part3">How to Use Zero-Context Validation</a><a href="#part4">What Makes This Different?</a><a href="#part5">When to Use Zero-Context Validation</a><a href="#part6">For Developers: Technical Details</a><a href="#part7">Related Developer Tools</a><a href="#part8">Ask Celeste</a></details>
 
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">Developer Tools</p>
-          <h1>Zero-Context Validation: Test Documentation Completeness with Blind Sub-Agents</h1>
-          <p class="meta">A Claude Code skill that tests documentation completeness by spawning blind sub-agents to expose gaps before they waste developer time. Built with TDD methodology and validated under pressure. Like unit tests for your documentation—find blindspots before developers get blocked. Available on <a href="https://github.com/whykusanagi/zero-context-validation" target="_blank" rel="noopener">GitHub</a>.</p>
-          <p class="meta"><strong>Last updated:</strong> February 5, 2026</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li><strong>Blind agent testing</strong>: Spawn sub-agents with zero context to test if your documentation is actually complete</li>
             <li><strong>Find gaps before shipping</strong>: Missing function definitions, unclear return types, and undocumented structures exposed automatically</li>
             <li><strong>TDD for documentation</strong>: Test fails (agent gets blocked) → Fix docs → Test passes → Ship with confidence</li>
             <li><strong>No assumptions allowed</strong>: Blind agents must report gaps, not guess—preventing documentation debt from accumulating</li>
             <li><strong>Time savings</strong>: 1 hour validation saves 2-4 hours of developer confusion and support tickets</li>
           </ul>
-        </section>
 
-        <section>
-          <div style="text-align: center; margin: 2rem 0;">
-            <img src="https://s3.whykusanagi.xyz/art/tabane_bodysuit_full.jpg" alt="Zero-Context Validation - Blind Agent Testing for Documentation Quality" style="max-width: 100%; height: auto; border-radius: 8px;" />
-          </div>
-          <h2>What Is Zero-Context Validation?</h2>
-          <p>Zero-Context Validation is a <strong>Claude Code skill</strong> that tests your documentation by spawning blind sub-agents that attempt implementation using ONLY the docs. No prior knowledge, no assumptions, no guessing. If the agent gets blocked, you found documentation gaps BEFORE they waste developer time.</p>
-          <p>The problem: You write documentation that looks complete. You review it and think "this is clear." But when a developer tries to use it, they get blocked:</p>
-          <ul>
+          <details class="article-media"><summary>View the original illustration <small>· 10.9 MB</small></summary>
+            <img loading="lazy" decoding="async" width="4299" height="6071" src="https://s3.whykusanagi.xyz/art/tabane_bodysuit_full.jpg" alt="">
+          </details>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">What Is Zero-Context Validation?</h2></div>
+          <p class="ct-p">Zero-Context Validation is a <strong>Claude Code skill</strong> that tests your documentation by spawning blind sub-agents that attempt implementation using ONLY the docs. No prior knowledge, no assumptions, no guessing. If the agent gets blocked, you found documentation gaps BEFORE they waste developer time.</p>
+          <p class="ct-p">The problem: You write documentation that looks complete. You review it and think "this is clear." But when a developer tries to use it, they get blocked:</p>
+          <ul class="ct-list">
             <li>Where is this function defined?</li>
             <li>What should this method return?</li>
             <li>Which file should I modify?</li>
             <li>What's the structure of this object?</li>
           </ul>
-          <p><strong>The gap:</strong> What's obvious to you, with context, never makes it into the docs for someone without it. You can't test your own docs because you already know too much. Blind sub-agents don't know anything, so gaps are obvious to them.</p>
-          <p>Zero-Context Validation is like <strong>TDD for documentation</strong>: Test (blind sub-agent) fails → Fix docs → Test passes → Ship. The skill enforces the "Iron Law"—no assumptions allowed. Gaps must be reported, not filled. This prevents documentation debt from accumulating.</p>
-        </section>
+          <p class="ct-p"><strong>The gap:</strong> What's obvious to you, with context, never makes it into the docs for someone without it. You can't test your own docs because you already know too much. Blind sub-agents don't know anything, so gaps are obvious to them.</p>
+          <p class="ct-p">Zero-Context Validation is like <strong>TDD for documentation</strong>: Test (blind sub-agent) fails → Fix docs → Test passes → Ship. The skill enforces the "Iron Law"—no assumptions allowed. Gaps must be reported, not filled. This prevents documentation debt from accumulating.</p>
 
-        <section>
-          <h2>How to Use Zero-Context Validation</h2>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">How to Use Zero-Context Validation</h2></div>
           <h3>Installation</h3>
-          <p>Clone the skill to your Claude Code skills directory:</p>
-          <pre><code>git clone https://github.com/whykusanagi/zero-context-validation.git \
+          <p class="ct-p">Clone the skill to your Claude Code skills directory:</p>
+          <pre tabindex="0"><code>git clone https://github.com/whykusanagi/zero-context-validation.git \
   ~/.claude/skills/zero-context-validation</code></pre>
-          <p>Verify installation:</p>
-          <pre><code>ls ~/.claude/skills/zero-context-validation/SKILL.md</code></pre>
+          <p class="ct-p">Verify installation:</p>
+          <pre tabindex="0"><code>ls ~/.claude/skills/zero-context-validation/SKILL.md</code></pre>
 
           <h3>Basic Usage</h3>
-          <p>When you've written documentation and want to test if it's actually complete:</p>
-          <ol>
+          <p class="ct-p">When you've written documentation and want to test if it's actually complete:</p>
+          <ol class="ct-list">
             <li><strong>Prepare your documentation</strong>: API docs, onboarding guides, developer workflows—anything that should be implementable</li>
             <li><strong>Define a clear implementation task</strong>: What should a developer be able to do using ONLY the docs?</li>
             <li><strong>Invoke the skill</strong>: Tell Claude Code to use <code>zero-context-validation</code> when testing documentation completeness</li>
@@ -146,35 +214,33 @@
           </ol>
 
           <h3>Real Workflow Example</h3>
-          <p>Here's how a typical validation session looks:</p>
-          <p><strong>Iteration 1:</strong></p>
-          <ul>
+          <p class="ct-p">Here's how a typical validation session looks:</p>
+          <p class="ct-p"><strong>Iteration 1:</strong></p>
+          <ul class="ct-list">
             <li>YOU: Spawn blind sub-agent to add premium widget from my docs</li>
             <li>BLIND AGENT: "BLOCKED - Missing base class definition"</li>
             <li>YOU: "That's a real blindspot! I know Widget but didn't document it."</li>
             <li>YOU: Add Widget documentation</li>
           </ul>
-          <p><strong>Iteration 2:</strong></p>
-          <ul>
+          <p class="ct-p"><strong>Iteration 2:</strong></p>
+          <ul class="ct-list">
             <li>YOU: Spawn new blind agent with updated docs</li>
             <li>BLIND AGENT: "BLOCKED - Missing render() return type"</li>
             <li>YOU: "Good catch! I know it returns HTMLElement, forgot to document"</li>
             <li>YOU: Add render() contract documentation</li>
           </ul>
-          <p><strong>Iteration 3:</strong></p>
-          <ul>
+          <p class="ct-p"><strong>Iteration 3:</strong></p>
+          <ul class="ct-list">
             <li>YOU: Spawn new blind agent</li>
             <li>BLIND AGENT: "Implementation complete using only docs!"</li>
             <li>YOU: Review - no assumptions made ✓</li>
             <li>YOU: Ship documentation ✓</li>
           </ul>
-          <p><strong>Key insight:</strong> Multiple iterations are normal! Blind agents expose blindspots you couldn't see because you had context. Each iteration makes your docs more complete.</p>
-        </section>
+          <p class="ct-p"><strong>Key insight:</strong> Multiple iterations are normal! Blind agents expose blindspots you couldn't see because you had context. Each iteration makes your docs more complete.</p>
 
-        <section>
-          <h2>What Makes This Different?</h2>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">What Makes This Different?</h2></div>
           <h3>Traditional Documentation Review</h3>
-          <ul>
+          <ul class="ct-list">
             <li>You review your own documentation</li>
             <li>It looks complete to you (because you have context)</li>
             <li>You unconsciously fill gaps while reading</li>
@@ -183,7 +249,7 @@
           </ul>
 
           <h3>Zero-Context Validation Approach</h3>
-          <ul>
+          <ul class="ct-list">
             <li>You spawn blind sub-agents to test your docs</li>
             <li>They have zero context - can't fill gaps unconsciously</li>
             <li>They expose actual blindspots in documentation</li>
@@ -192,8 +258,8 @@
           </ul>
 
           <h3>The Iron Law: No Assumptions</h3>
-          <p>The skill enforces strict rules to prevent compromised validation:</p>
-          <ul>
+          <p class="ct-p">The skill enforces strict rules to prevent compromised validation:</p>
+          <ul class="ct-list">
             <li><strong>Gaps must be reported, not filled</strong>: Blind agents can't make assumptions or use "common patterns"</li>
             <li><strong>Getting blocked is success</strong>: When the agent can't proceed, we found gaps before they wasted real developer time</li>
             <li><strong>Pressure resistance</strong>: The skill guards against time pressure, authority pressure, and "use your best judgment" traps</li>
@@ -201,8 +267,8 @@
           </ul>
 
           <h3>Built with TDD Methodology</h3>
-          <p>Zero-Context Validation is itself tested using TDD principles:</p>
-          <ul>
+          <p class="ct-p">Zero-Context Validation is itself tested using TDD principles:</p>
+          <ul class="ct-list">
             <li>500-word reference guide (token efficient)</li>
             <li>Detailed examples showing success vs failure scenarios</li>
             <li>Visual workflow diagrams for understanding the process</li>
@@ -210,12 +276,10 @@
             <li>Rationalization table countering common excuses</li>
             <li>Red flags detection for compromised validation</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>When to Use Zero-Context Validation</h2>
-          <p>This skill is most valuable when documentation quality directly impacts developer experience:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">When to Use Zero-Context Validation</h2></div>
+          <p class="ct-p">This skill is most valuable when documentation quality directly impacts developer experience:</p>
+          <ul class="ct-list">
             <li><strong>Before publishing API documentation</strong>: Ensure endpoints, parameters, and responses are fully documented</li>
             <li><strong>After major refactors</strong>: Verify workflows still make sense after changing code structure</li>
             <li><strong>Creating onboarding guides</strong>: Test if new developers can actually follow your setup instructions</li>
@@ -225,24 +289,22 @@
           </ul>
 
           <h3>Time Investment vs Savings</h3>
-          <p>Validation takes approximately 1 hour (3-5 iterations typical). This prevents:</p>
-          <ul>
+          <p class="ct-p">Validation takes approximately 1 hour (3-5 iterations typical). This prevents:</p>
+          <ul class="ct-list">
             <li>2-4 hours of developer confusion per person</li>
             <li>Support tickets asking "how do I..."</li>
             <li>Duplicate implementations because docs were unclear</li>
             <li>Tech debt from developers making wrong assumptions</li>
             <li>Loss of trust in documentation quality</li>
           </ul>
-          <p><strong>ROI:</strong> For documentation used by 3+ developers, validation pays for itself immediately. For public API docs, the ROI is even higher.</p>
-        </section>
+          <p class="ct-p"><strong>ROI:</strong> For documentation used by 3+ developers, validation pays for itself immediately. For public API docs, the ROI is even higher.</p>
 
-        <section>
-          <h2>For Developers: Technical Details</h2>
-          <p><em>If you're interested in the implementation or want to contribute:</em></p>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">For Developers: Technical Details</h2></div>
+          <p class="ct-p"><em>If you're interested in the implementation or want to contribute:</em></p>
 
           <h3>Skill Architecture</h3>
-          <p>Zero-Context Validation is built as a Claude Code skill using the official <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Anthropic Skills</a> specification:</p>
-          <ul>
+          <p class="ct-p">Zero-Context Validation is built as a Claude Code skill using the official <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Anthropic Skills</a> specification:</p>
+          <ul class="ct-list">
             <li><strong>SKILL.md</strong>: 500-word reference guide for the AI agent (token efficient)</li>
             <li><strong>examples.md</strong>: Multi-iteration workflows showing success vs failure scenarios</li>
             <li><strong>workflow.md</strong>: Visual diagrams of the main agent + blind sub-agent loop</li>
@@ -250,8 +312,8 @@
           </ul>
 
           <h3>How It Works Internally</h3>
-          <p>The skill uses Claude Code's <code>superpowers:dispatching-parallel-agents</code> to spawn blind sub-agents:</p>
-          <ol>
+          <p class="ct-p">The skill uses Claude Code's <code>superpowers:dispatching-parallel-agents</code> to spawn blind sub-agents:</p>
+          <ol class="ct-list">
             <li><strong>Main agent (you)</strong>: Has full context about the codebase and documentation</li>
             <li><strong>Blind sub-agent</strong>: Fresh agent with ONLY access to documentation being tested</li>
             <li><strong>Task definition</strong>: Main agent specifies what should be implementable from docs</li>
@@ -261,8 +323,8 @@
           </ol>
 
           <h3>Integration with Development Workflow</h3>
-          <p>Zero-Context Validation integrates with existing developer workflows:</p>
-          <ul>
+          <p class="ct-p">Zero-Context Validation integrates with existing developer workflows:</p>
+          <ul class="ct-list">
             <li><strong>Pre-commit hooks</strong>: Validate documentation changes before committing</li>
             <li><strong>CI/CD pipelines</strong>: Run validation as part of PR review process</li>
             <li><strong>Documentation linting</strong>: Complement existing linters with semantic completeness testing</li>
@@ -270,51 +332,58 @@
           </ul>
 
           <h3>Contributing</h3>
-          <p>The skill is open source under MIT license. Contributions welcome:</p>
-          <ul>
+          <p class="ct-p">The skill is open source under MIT license. Contributions welcome:</p>
+          <ul class="ct-list">
             <li>Fork the <a href="https://github.com/whykusanagi/zero-context-validation" target="_blank" rel="noopener">GitHub repository</a></li>
             <li>Submit pull requests with improvements</li>
             <li>Follow TDD methodology for skill changes</li>
             <li>See <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">writing-skills</a> specification</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Related Developer Tools</h2>
-          <p>Zero-Context Validation is part of a larger ecosystem of developer productivity tools:</p>
-          <ul>
-            <li><strong><a href="corrupted-theme-design-system">Corrupted Theme Design System</a></strong>: CSS design system with glassmorphism, dark mode, and component library for consistent UI development</li>
-            <li><strong><a href="vtuberhub-facial-tracking-relay">Multi-Client Facial Tracking Relay</a></strong>: Zero-latency Go relay for splitting iFacialMocap streams to multiple applications</li>
-            <li><strong><a href="celeste-discord-command-guide">Celeste Discord Command Guide</a></strong>: Documentation for Celeste AI's Discord bot commands and integration patterns</li>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">07</span><h2 class="ct-section-t" id="part7">Related Developer Tools</h2></div>
+          <p class="ct-p">Zero-Context Validation is part of a larger ecosystem of developer productivity tools:</p>
+          <ul class="ct-list">
+            <li><strong><a href="/blog/corrupted-theme-design-system">Corrupted Theme Design System</a></strong>: CSS design system with glassmorphism, dark mode, and component library for consistent UI development</li>
+            <li><strong><a href="/blog/vtuberhub-facial-tracking-relay">Multi-Client Facial Tracking Relay</a></strong>: Zero-latency Go relay for splitting iFacialMocap streams to multiple applications</li>
+            <li><strong><a href="/blog/celeste-discord-command-guide">Celeste Discord Command Guide</a></strong>: Documentation for Celeste AI's Discord bot commands and integration patterns</li>
           </ul>
-          <p>All tools follow the same philosophy: invest time in tooling to prevent future pain. Quality documentation is infrastructure—treat it with the same rigor as code.</p>
-        </section>
+          <p class="ct-p">All tools follow the same philosophy: invest time in tooling to prevent future pain. Quality documentation is infrastructure—treat it with the same rigor as code.</p>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> How is this different from regular code review or documentation review?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">08</span><h2 class="ct-section-t" id="part8">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> How is this different from regular code review or documentation review?<br>
           <strong>A:</strong> Regular reviews are done by people who already have context about your codebase. They unconsciously fill in gaps while reading because they know how things work. Blind sub-agents have zero context—they can't fill gaps, so they expose actual blindspots. It's like the difference between asking a colleague to review your docs (they already know the system) versus asking a new hire to follow your onboarding guide (they know nothing). Blind agents are like new hires—they reveal what's actually missing.</p>
 
-          <p><strong>Q:</strong> Isn't this overkill for internal documentation?<br>
+          <p class="ct-p"><strong>Q:</strong> Isn't this overkill for internal documentation?<br>
           <strong>A:</strong> Internal docs are where this is MOST valuable! Your team changes over time—new hires join, people switch teams, knowledge gets lost. What's obvious to you today won't be obvious to someone reading these docs in 6 months. Blind agent validation ensures your internal docs remain useful as the team evolves. Plus, poor internal docs waste the most expensive resource: senior developer time answering "how do I..." questions.</p>
 
-          <p><strong>Q:</strong> How long does validation typically take?<br>
+          <p class="ct-p"><strong>Q:</strong> How long does validation typically take?<br>
           <strong>A:</strong> Expect 3-5 iterations for most documentation, taking about 1 hour total. First iteration usually catches major gaps (missing base classes, undefined functions). Second iteration catches interface details (return types, parameter contracts). Third iteration often succeeds or catches minor edge cases. Some complex APIs might need 5-7 iterations, but that just means you found MORE gaps before they wasted developer time. The ROI is there—1 hour validation prevents 2-4 hours of confusion per developer who uses the docs.</p>
 
-          <p><strong>Q:</strong> What if the blind agent makes assumptions despite the skill's rules?<br>
+          <p class="ct-p"><strong>Q:</strong> What if the blind agent makes assumptions despite the skill's rules?<br>
           <strong>A:</strong> The skill includes pressure-resistant instructions and red flag detection. If an agent makes assumptions, that's a signal to strengthen the "no assumptions" instruction and re-test. The skill specifically guards against "using common patterns," "assuming based on Y," and other rationalization traps. If you see these, restart validation with stricter rules. The skill documentation includes a rationalization table showing common excuses and how to counter them.</p>
-        </section>
 
-        <section class="cta-grid">
-          <a class="btn" href="https://github.com/whykusanagi/zero-context-validation" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
-          <a class="btn" href="corrupted-theme-design-system"><i class="fas fa-palette"></i> Design System</a>
-          <a class="btn" href="celeste-discord-command-guide"><i class="fas fa-robot"></i> Celeste Commands</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+        <div class="cta-grid">
+          <a class="btn" href="https://github.com/whykusanagi/zero-context-validation" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="/blog/corrupted-theme-design-system">Design System</a>
+          <a class="btn" href="/blog/celeste-discord-command-guide">Celeste Commands</a>
+        </div>
+      </div>
+ <p class="project-link"><a href="/tools#zero-context-validation">Explore zero-context-validation and related tools</a></p>
+<div class="ct-post-foot"><a href="/blog/nikke-coredust-breakpoints"><small>← Next in archive</small>NIKKE Core Dust Breakpoints</a><a href="/blog/celeste-discord-command-guide"><small>Previous in archive →</small>Celeste Discord Command Guide (Go Overhaul)</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

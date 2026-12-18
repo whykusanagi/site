@@ -5,7 +5,6 @@
    ============================================================ */
 
 /* ========== DEFAULT BACKGROUND ========== */
-/* Background image will be set via JavaScript to allow env-config URL conversion */
 body {
   background: linear-gradient(180deg, rgba(5, 0, 16, 0.8), rgba(10, 10, 10, 0.8) 50%, rgba(15, 10, 25, 0.9));
   background-size: cover;
@@ -13,12 +12,12 @@ body {
 }
 
 /* Background image layer - behind overlay */
-body::after {
+body:not(.legacy-glass)::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -3;
-  background-image: url('https://s3.whykusanagi.xyz/hero_image.png');
+  background-image: var(--capital-scene);
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -27,7 +26,7 @@ body::after {
 }
 
 /* Overlay should be ABOVE the background image but BELOW content */
-body::before {
+body:not(.legacy-glass)::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -346,6 +345,7 @@ html:has(.intro-controls[open]) { overflow: hidden; }
 }
 
 .reference-item img {
+  height: auto;
   width: 100%;
   border-radius: var(--radius-lg);
   border: 2px solid var(--accent);

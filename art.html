@@ -23,31 +23,43 @@
   <meta name="twitter:site" content="@whykusanagi">
 
   <!-- SEO -->
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://whykusanagi.xyz/art">
 
   <!-- Load environment config for asset URL handling (dev vs production) -->
   <script src="assets/js/env-config.js"></script>
-  <!-- Background image setup (uses env-config for URL conversion) -->
-  <script src="assets/js/background-setup.js"></script>
   <!-- JSON asset loader for converting URLs in art.json -->
   <script src="assets/js/json-asset-loader.js"></script>
-  
+
   <!-- Corrupted Theme Framework -->
   <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-  
+
   <!-- Site-Specific Overrides -->
   <link rel="stylesheet" href="assets/css/site-overrides.css">
   <script type="module" src="assets/js/site-bootstrap.js"></script>
-  
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="/assets/css/navigation.css">
 </head>
 <body>
   <script src="assets/js/loading.js"></script>
 
-  <nav class="navbar" data-site-nav></nav>
+  <a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
 
-  <main class="app-shell">
+  <main id="main" class="app-shell">
     <section class="gallery-section">
       <h1 class="gallery-title">Commissioned Art Showcase</h1>
 
@@ -62,7 +74,20 @@
     </section>
 
 
-    <footer data-site-footer></footer>
+    <footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
   </main>
 
   <script type="module">
@@ -114,6 +139,6 @@
     });
   </script>
 
-  <script src="/assets/js/nav.js"></script>
+  <script type="module" src="/assets/js/nav.js"></script>
 </body>
 </html>

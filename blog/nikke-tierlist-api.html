@@ -1,129 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>NIKKE Endgame Tierlist & Investment Guide</title>
-    <meta name="description" content="Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning." />
-    <meta name="keywords" content="nikke tierlist api, nikke recommendation api, cloudflare workers, nikke units, nikke tier list, nikkers.cc, goddess of victory nikke api" />
-    <meta name="author" content="Celeste" />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/nikke-tierlist-api">
-    <meta property="og:title" content="NIKKE Endgame Tierlist &amp; Investment Guide">
-    <meta property="og:description" content="Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=3201988285&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=NIKKE%20Endgame%20Tierlist%20%26%20Investment%20Guide&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/nikke-tierlist-api">
-    <meta name="twitter:title" content="NIKKE Endgame Tierlist &amp; Investment Guide">
-    <meta name="twitter:description" content="Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=3201988285&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=NIKKE%20Endgame%20Tierlist%20%26%20Investment%20Guide&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-    <meta name="twitter:creator" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/nikke-tierlist-api" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>NIKKE Endgame Tierlist &amp; Investment Guide</title>
+<meta name="description" content="Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/nikke-tierlist-api">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/nikke-tierlist-api">
+<meta property="og:title" content="NIKKE Endgame Tierlist &amp; Investment Guide">
+<meta property="og:description" content="Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/nikke-tierlist-api">
+<meta name="twitter:title" content="NIKKE Endgame Tierlist &amp; Investment Guide">
+<meta name="twitter:description" content="Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2025-01-27">
+<meta property="article:modified_time" content="2026-08-08">
+<meta property="article:section" content="Games">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "NIKKE Endgame Tierlist & Investment Guide",
-      "description": "Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning.",
-      "keywords": "nikke tierlist api, nikke recommendation api, cloudflare workers, nikke units, nikke tier list, nikkers.cc",
-      "articleSection": "Gaming Guides",
-      "inLanguage": "en-US",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2025-01-27",
-      "dateModified": "2026-08-08",
-      "image": "https://s3.whykusanagi.xyz/art/shimiko_cosplay_fullbd.png",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/nikke-tierlist-api",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "NIKKE Tierlist Guide", "item": "https://whykusanagi.xyz/blog/nikke-tierlist-api" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NIKKE Endgame Tierlist & Investment Guide",
+          "item": "https://whykusanagi.xyz/blog/nikke-tierlist-api"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/nikke-tierlist-api#page",
+      "url": "https://whykusanagi.xyz/blog/nikke-tierlist-api",
+      "name": "NIKKE Endgame Tierlist & Investment Guide",
+      "description": "Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/nikke-tierlist-api#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/nikke-tierlist-api#article",
+      "headline": "NIKKE Endgame Tierlist: Top 50 Union Leader's Guide to Union Raid & Solo Raid Investment",
+      "description": "Endgame NIKKE tierlist built from top 50 union and top 200 solo raid data, with practical investment guidance for union raid and solo raid planning.",
+      "url": "https://whykusanagi.xyz/blog/nikke-tierlist-api",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Games",
+      "datePublished": "2025-01-27",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/nikke-tierlist-api#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-    </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Games</div><h1 class="ct-title">NIKKE Endgame Tierlist: Top 50 Union Leader's Guide to Union Raid & Solo Raid Investment</h1><p class="ct-dek">An endgame-focused tierlist for competitive NIKKE players planning union raid investments and solo raid rankings. Created by the leader of <a href="https://enikk.app/unions/NA/26017" target="_blank" rel="noopener">Corelust (Union 26017)</a>, a top 50 NA union, with five top 100 solo raid finishes. Built with real data from top 50 unions and top 200 solo raid players. Available on <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a>.</p><time class="ct-dateline" datetime="2025-01-27">2025-01-27</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a><span>Updated <time datetime="2026-08-08">2026-08-08</time></span></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">What Is the NIKKE Endgame Tierlist?</a><a href="#part3">How to Use the NIKKE Endgame Tierlist</a><a href="#part4">What Makes This Tierlist Different?</a><a href="#part5">Using the Tierlist on nikkers.cc</a><a href="#part6">For Developers: Technical Details</a><a href="#part7">Related NIKKE Projects</a><a href="#part8">Sources</a><a href="#part9">Ask Celeste</a></details>
 
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">Gamer-Tech Lifestyle</p>
-          <h1>NIKKE Endgame Tierlist: Top 50 Union Leader's Guide to Union Raid & Solo Raid Investment</h1>
-          <p class="meta">An endgame-focused tierlist for competitive NIKKE players planning union raid investments and solo raid rankings. Created by the leader of <a href="https://enikk.app/unions/NA/26017" target="_blank" rel="noopener">Corelust (Union 26017)</a>, a top 50 NA union, with five top 100 solo raid finishes. Built with real data from top 50 unions and top 200 solo raid players. Available on <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a>.</p>
-          <p class="meta"><strong>Last updated:</strong> January 27, 2025</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li><strong>Endgame-focused tierlist</strong>: Designed for union raid planning and solo raid rankings, not early game progression</li>
             <li><strong>Real investment data</strong>: Uses actual stats from top 50 unions and top 200 solo raid players to show which units are worth investing in</li>
             <li><strong>164 NIKKE units</strong>: Complete tierlist with tier rankings, element matchups, and investment recommendations</li>
             <li><strong>AI-powered squad builder</strong>: Get recommendations for specific boss elements, roles, and burst level needs</li>
             <li><strong>Hard campaign optimization</strong>: Plan your investments to maximize performance in hard campaign stages and competitive rankings</li>
           </ul>
-        </section>
 
-        <section>
-          <div style="text-align: center; margin: 2rem 0;">
-            <img src="https://s3.whykusanagi.xyz/art/shimiko_cosplay_fullbd.png" alt="NIKKE Tierlist & Recommendation API - Production-Ready Cloudflare Workers Backend" style="max-width: 100%; height: auto; border-radius: 8px;" />
-          </div>
-          <h2>What Is the NIKKE Endgame Tierlist?</h2>
-          <p>The NIKKE Endgame Tierlist is a comprehensive, data-driven ranking system designed specifically for <strong>endgame competitive players</strong> focused on maximizing their returns in Union Raids and Solo Raids. This tierlist is built for endgame players who need to make smart investment decisions.</p>
-          <p>The tierlist includes all 164 NIKKE units with real investment data from top 50 unions and top 200 solo raid players. This means you're seeing which units competitive players actually invest in, not just theoretical rankings. The data includes average skill levels, burst investments, and detailed stats—all based on what top-performing unions and solo raid players are actually using.</p>
-          <p><strong>Built by a Top 50 NA Union:</strong> This tierlist is created by the leader of <a href="https://enikk.app/unions/NA/26017" target="_blank" rel="noopener">Corelust (Union 26017)</a>, a top 50 NA union that has maintained top 50 status during both the speed run and hard mode versions of union raid. The guild leader (kusangi) has also achieved top 100 solo raid rankings five times, bringing real competitive experience to this tierlist. It's data and strategies from top-tier competitive play.</p>
-          <p>Available on <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a>, this tierlist helps you answer critical endgame questions: Which units should I invest in for union raids? What's the best squad composition for solo raid rankings? How do I optimize my team for hard campaign progression?</p>
-        </section>
+          <details class="article-media"><summary>View the original illustration <small>· 1.2 MB</small></summary>
+            <img loading="lazy" decoding="async" width="1056" height="1526" src="https://s3.whykusanagi.xyz/art/shimiko_cosplay_fullbd.png" alt="">
+          </details>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">What Is the NIKKE Endgame Tierlist?</h2></div>
+          <p class="ct-p">The NIKKE Endgame Tierlist is a comprehensive, data-driven ranking system designed specifically for <strong>endgame competitive players</strong> focused on maximizing their returns in Union Raids and Solo Raids. This tierlist is built for endgame players who need to make smart investment decisions.</p>
+          <p class="ct-p">The tierlist includes all 164 NIKKE units with real investment data from top 50 unions and top 200 solo raid players. This means you're seeing which units competitive players actually invest in, not just theoretical rankings. The data includes average skill levels, burst investments, and detailed stats—all based on what top-performing unions and solo raid players are actually using.</p>
+          <p class="ct-p"><strong>Built by a Top 50 NA Union:</strong> This tierlist is created by the leader of <a href="https://enikk.app/unions/NA/26017" target="_blank" rel="noopener">Corelust (Union 26017)</a>, a top 50 NA union that has maintained top 50 status during both the speed run and hard mode versions of union raid. The guild leader (kusangi) has also achieved top 100 solo raid rankings five times, bringing real competitive experience to this tierlist. It's data and strategies from top-tier competitive play.</p>
+          <p class="ct-p">Available on <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a>, this tierlist helps you answer critical endgame questions: Which units should I invest in for union raids? What's the best squad composition for solo raid rankings? How do I optimize my team for hard campaign progression?</p>
 
-        <section>
-          <h2>How to Use the NIKKE Endgame Tierlist</h2>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">How to Use the NIKKE Endgame Tierlist</h2></div>
           <h3>For Union Raid Planning</h3>
-          <p>Union raids require careful squad composition and investment planning. The tierlist shows you which units top 50 unions are actually investing in, helping you make informed decisions about where to allocate your resources. Use the tierlist to:</p>
-          <ul>
+          <p class="ct-p">Union raids require careful squad composition and investment planning. The tierlist shows you which units top 50 unions are actually investing in, helping you make informed decisions about where to allocate your resources. Use the tierlist to:</p>
+          <ul class="ct-list">
             <li><strong>Identify investment priorities</strong>: See which T0 and T1 units are worth maxing out for union raid performance</li>
             <li><strong>Plan element coverage</strong>: Check which units excel against specific boss elements to ensure you have coverage for all union raid bosses</li>
             <li><strong>Optimize burst timing</strong>: Find units with the right burst levels for your union raid team compositions</li>
@@ -131,8 +199,8 @@
           </ul>
 
           <h3>For Solo Raid Rankings</h3>
-          <p>Competing in solo raid rankings requires maximizing damage output and optimizing team compositions for specific bosses. The tierlist uses data from top 200 solo raid players to show you which units deliver the best results:</p>
-          <ul>
+          <p class="ct-p">Competing in solo raid rankings requires maximizing damage output and optimizing team compositions for specific bosses. The tierlist uses data from top 200 solo raid players to show you which units deliver the best results:</p>
+          <ul class="ct-list">
             <li><strong>Boss-specific recommendations</strong>: Get AI-powered squad suggestions based on boss element weaknesses</li>
             <li><strong>Role optimization</strong>: Find the best attackers, defenders, supporters, and tanks for solo raid compositions</li>
             <li><strong>Stat comparisons</strong>: Compare ATK, DEF, Elemental damage, Crit Rate, and Crit Damage across units to find the best damage dealers</li>
@@ -140,103 +208,101 @@
           </ul>
 
           <h3>For Hard Campaign Progression</h3>
-          <p>Hard campaign stages become increasingly difficult, requiring optimized teams and smart investment choices. The tierlist helps you:</p>
-          <ul>
+          <p class="ct-p">Hard campaign stages become increasingly difficult, requiring optimized teams and smart investment choices. The tierlist helps you:</p>
+          <ul class="ct-list">
             <li><strong>Build versatile squads</strong>: Find units that perform well across multiple hard campaign stages</li>
             <li><strong>Plan resource allocation</strong>: Invest in units that will help you progress further in hard campaign, not just early game content</li>
             <li><strong>Element coverage</strong>: Ensure you have strong units for each element to handle different hard campaign stage requirements</li>
             <li><strong>Long-term value</strong>: Focus on units that remain useful in endgame content, not just early game powerhouses</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>What Makes This Tierlist Different?</h2>
-          <p>Most NIKKE tierlists are general-purpose guides that cover all stages of the game. This tierlist is different—it's <strong>endgame-focused</strong>, meaning it's designed for players who are already at max level and competing in union raids or solo raid rankings.</p>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">What Makes This Tierlist Different?</h2></div>
+          <p class="ct-p">Most NIKKE tierlists are general-purpose guides that cover all stages of the game. This tierlist is different—it's <strong>endgame-focused</strong>, meaning it's designed for players who are already at max level and competing in union raids or solo raid rankings.</p>
           <h3>Real Investment Data, Not Theory</h3>
-          <p>Instead of theoretical rankings, this tierlist uses actual investment data from top 50 unions and top 200 solo raid players. You're seeing which units competitive players actually invest their resources in, including:</p>
-          <ul>
+          <p class="ct-p">Instead of theoretical rankings, this tierlist uses actual investment data from top 50 unions and top 200 solo raid players. You're seeing which units competitive players actually invest their resources in, including:</p>
+          <ul class="ct-list">
             <li><strong>Average skill levels</strong>: How much top players invest in each unit's skills</li>
             <li><strong>Burst investments</strong>: Which units get maxed burst levels in competitive play</li>
             <li><strong>Stat priorities</strong>: What stats matter most for endgame content</li>
             <li><strong>Usage patterns</strong>: Which units appear most frequently in top-performing teams</li>
           </ul>
           <h3>AI-Powered Squad Recommendations</h3>
-          <p>The tierlist includes an AI-powered recommendation system that helps you build optimal squads for specific scenarios. Tell it what boss element you're facing, what role you need, and your burst level preferences, and it will suggest the best units with explanations for why each unit was recommended.</p>
-          <p>This is especially useful for union raid planning, where you need to build multiple teams for different bosses, or solo raid rankings, where you need to optimize your squad for maximum damage output.</p>
-        </section>
+          <p class="ct-p">The tierlist includes an AI-powered recommendation system that helps you build optimal squads for specific scenarios. Tell it what boss element you're facing, what role you need, and your burst level preferences, and it will suggest the best units with explanations for why each unit was recommended.</p>
+          <p class="ct-p">This is especially useful for union raid planning, where you need to build multiple teams for different bosses, or solo raid rankings, where you need to optimize your squad for maximum damage output.</p>
 
-        <section>
-          <h2>Using the Tierlist on nikkers.cc</h2>
-          <p>The NIKKE Endgame Tierlist is available on <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a>, where you can:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">Using the Tierlist on nikkers.cc</h2></div>
+          <p class="ct-p">The NIKKE Endgame Tierlist is available on <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a>, where you can:</p>
+          <ul class="ct-list">
             <li><strong>Browse all 164 units</strong>: Search by name, filter by tier, element, role, or burst level</li>
             <li><strong>View detailed stats</strong>: See investment levels, skill averages, and stat breakdowns for each unit</li>
             <li><strong>Get squad recommendations</strong>: Use the AI-powered recommendation engine to build optimal teams for specific bosses</li>
             <li><strong>Compare units</strong>: See side-by-side comparisons of units to make informed investment decisions</li>
           </ul>
-          <p>The tierlist is designed to be easy to use—just select what you're looking for (union raid planning, solo raid optimization, hard campaign progression) and the tierlist will help you find the best units for your needs.</p>
-          
+          <p class="ct-p">The tierlist is designed to be easy to use—just select what you're looking for (union raid planning, solo raid optimization, hard campaign progression) and the tierlist will help you find the best units for your needs.</p>
+
           <h3>Combining Tierlist Strategy with Core Dust Optimization</h3>
-          <p>To maximize your endgame performance, combine this tierlist with <a href="nikke-coredust-breakpoints">core dust breakpoint optimization</a>. Core dust is the bottleneck resource for character development, and knowing when to push campaign stages to reach breakpoint levels directly supports your union raid and solo raid investment strategy.</p>
-          <p>Here's how they work together:</p>
-          <ul>
+          <p class="ct-p">To maximize your endgame performance, combine this tierlist with <a href="/blog/nikke-coredust-breakpoints">core dust breakpoint optimization</a>. Core dust is the bottleneck resource for character development, and knowing when to push campaign stages to reach breakpoint levels directly supports your union raid and solo raid investment strategy.</p>
+          <p class="ct-p">Here's how they work together:</p>
+          <ul class="ct-list">
             <li><strong>Use the tierlist</strong> to identify which units to invest in for union raids and solo raids</li>
             <li><strong>Use core dust breakpoints</strong> to optimize your resource generation, ensuring you have enough core dust to level those priority units</li>
             <li><strong>Plan your campaign pushes</strong> around breakpoint levels to maximize core dust per hour, which accelerates your ability to invest in tierlist-recommended units</li>
             <li><strong>Time your investments</strong> to coincide with union raid seasons and solo raid events, using breakpoint data to ensure you have resources ready when you need them</li>
           </ul>
-          <p>As a top 50 union leader, I've used this combination of tierlist strategy and core dust optimization to maintain competitive rankings. The tierlist tells you <em>what</em> to invest in, and the breakpoint guide tells you <em>when</em> to push for maximum resource efficiency.</p>
-        </section>
+          <p class="ct-p">As a top 50 union leader, I've used this combination of tierlist strategy and core dust optimization to maintain competitive rankings. The tierlist tells you <em>what</em> to invest in, and the breakpoint guide tells you <em>when</em> to push for maximum resource efficiency.</p>
 
-        <section>
-          <h2>For Developers: Technical Details</h2>
-          <p><em>If you're interested in using the API, here are the technical details:</em></p>
-          <p>The tierlist is built on a production-ready Cloudflare Workers API with an interactive frontend. The backend uses Hono, Chanfana, and D1 database, with full OpenAPI documentation and comprehensive test coverage. The frontend is a self-contained vanilla HTML/CSS/JS application that works on all devices.</p>
-          <p>For developers who want to use the API, the APIs are available for use on <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a>. The codebase is private, but the APIs are fully functional and documented for integration into your own projects or tools.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">For Developers: Technical Details</h2></div>
+          <p class="ct-p"><em>If you're interested in using the API, here are the technical details:</em></p>
+          <p class="ct-p">The tierlist is built on a production-ready Cloudflare Workers API with an interactive frontend. The backend uses Hono, Chanfana, and D1 database, with full OpenAPI documentation and comprehensive test coverage. The frontend is a self-contained vanilla HTML/CSS/JS application that works on all devices.</p>
+          <p class="ct-p">For developers who want to use the API, the APIs are available for use on <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a>. The codebase is private, but the APIs are fully functional and documented for integration into your own projects or tools.</p>
 
-        <section>
-          <h2>Related NIKKE Projects</h2>
-          <p>This API is part of a larger ecosystem of NIKKE community tools:</p>
-          <ul>
-            <li><strong><a href="nikke-coredust-breakpoints">NIKKE Core Dust Breakpoints</a></strong>: Data-driven analysis tool for identifying optimal outpost levels for maximum core dust production</li>
-            <li><strong><a href="nikke-deficit-calculator">NIKKE CP Deficit Calculator</a></strong>: Self-contained calculator for determining Combat Power deficit and stat penalties with 99.5% accuracy</li>
-            <li><strong><a href="nikke-sr-doll-calculator">NIKKE SR Doll Leveling Calculator</a></strong>: Interactive calculator for estimating resources needed to level SR dolls to Phase 15, including luck tracking</li>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">07</span><h2 class="ct-section-t" id="part7">Related NIKKE Projects</h2></div>
+          <p class="ct-p">This API is part of a larger ecosystem of NIKKE community tools:</p>
+          <ul class="ct-list">
+            <li><strong><a href="/blog/nikke-coredust-breakpoints">NIKKE Core Dust Breakpoints</a></strong>: Data-driven analysis tool for identifying optimal outpost levels for maximum core dust production</li>
+            <li><strong><a href="/blog/nikke-deficit-calculator">NIKKE CP Deficit Calculator</a></strong>: Self-contained calculator for determining Combat Power deficit and stat penalties with 99.5% accuracy</li>
+            <li><strong><a href="/blog/nikke-sr-doll-calculator">NIKKE SR Doll Leveling Calculator</a></strong>: Interactive calculator for estimating resources needed to level SR dolls to Phase 15, including luck tracking</li>
           </ul>
-          <p>All of these tools are designed to work together, providing NIKKE players with comprehensive resources for optimizing their progression, resource management, and squad building strategies.</p>
-        </section>
+          <p class="ct-p">All of these tools are designed to work together, providing NIKKE players with comprehensive resources for optimizing their progression, resource management, and squad building strategies.</p>
 
-        <section>
-          <h2>Sources</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">08</span><h2 class="ct-section-t" id="part8">Sources</h2></div>
+          <ul class="ct-list">
             <li><a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a> (tierlist and recommendation API usage)</li>
             <li><a href="https://enikk.app/unions/NA/26017" target="_blank" rel="noopener">Corelust union profile</a> (union reference used in this guide)</li>
-            <li><a href="nikke-coredust-breakpoints">NIKKE Core Dust Breakpoints</a> (companion optimization guide)</li>
+            <li><a href="/blog/nikke-coredust-breakpoints">NIKKE Core Dust Breakpoints</a> (companion optimization guide)</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> Is this tierlist useful for early game players?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">09</span><h2 class="ct-section-t" id="part9">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> Is this tierlist useful for early game players?<br>
           <strong>A:</strong> This tierlist is specifically designed for endgame players—those who are already at max level and competing in union raids or solo raid rankings. If you're still progressing through the main campaign or early game content, you might find general tierlists more helpful. This tierlist focuses on investment decisions for competitive endgame content, using data from top 50 unions and top 200 solo raid players.</p>
-          
-          <p><strong>Q:</strong> How often is the tierlist updated with new units?<br>
+
+          <p class="ct-p"><strong>Q:</strong> How often is the tierlist updated with new units?<br>
           <strong>A:</strong> The tierlist includes all 164 NIKKE units currently in the game, and new units are added as they're released. The data is based on real investment patterns from top-performing unions and solo raid players, so it reflects the current meta for endgame competitive play. You can check <a href="https://nikkers.cc" target="_blank" rel="noopener">nikkers.cc</a> for the latest updates.</p>
-          
-          <p><strong>Q:</strong> How do I know which units to invest in for union raids vs solo raids?<br>
+
+          <p class="ct-p"><strong>Q:</strong> How do I know which units to invest in for union raids vs solo raids?<br>
           <strong>A:</strong> The tierlist shows investment data from both top 50 unions and top 200 solo raid players, so you can see which units excel in each mode. Generally, union raids favor units with strong element coverage and burst timing, while solo raids prioritize maximum damage output. Use the recommendation engine to get specific suggestions based on the boss element and your team composition needs. The tierlist also shows average skill levels and burst investments, helping you understand how much top players invest in each unit.</p>
-        </section>
 
-        <section class="cta-grid">
-          <a class="btn" href="nikke-coredust-breakpoints"><i class="fas fa-chart-line"></i> Core Dust Breakpoints</a>
-          <a class="btn" href="https://nikkers.cc" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Use on nikkers.cc</a>
-          <a class="btn" href="nikke-deficit-calculator"><i class="fas fa-calculator"></i> CP Deficit Calculator</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+        <div class="cta-grid">
+          <a class="btn" href="/blog/nikke-coredust-breakpoints">Core Dust Breakpoints</a>
+          <a class="btn" href="https://nikkers.cc" target="_blank" rel="noopener">Use on nikkers.cc</a>
+          <a class="btn" href="/blog/nikke-deficit-calculator">CP Deficit Calculator</a>
+        </div>
+      </div>
+ <div class="ct-post-foot"><a href="/blog/nikke-sr-doll-calculator"><small>← Next in archive</small>NIKKE SR Doll Leveling Calculator</a><a href="/blog/nikke-deficit-calculator"><small>Previous in archive →</small>NIKKE CP Deficit Calculator</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

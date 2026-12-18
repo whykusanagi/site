@@ -1,117 +1,190 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>VTuber Character Measurement Tool with MediaPipe</title>
-    <meta name="description" content="Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling." />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool">
-    <meta property="og:title" content="VTuber Character Measurement Tool with MediaPipe">
-    <meta property="og:description" content="Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=4222513258&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=VTuber%20Character%20Measurement%20Tool%20with%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool">
-    <meta name="twitter:title" content="VTuber Character Measurement Tool with MediaPipe">
-    <meta name="twitter:description" content="Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=4222513258&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=VTuber%20Character%20Measurement%20Tool%20with%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-    <meta name="twitter:creator" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>VTuber Character Measurement Tool with MediaPipe</title>
+<meta name="description" content="Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool">
+<meta property="og:title" content="VTuber Character Measurement Tool with MediaPipe">
+<meta property="og:description" content="Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool">
+<meta name="twitter:title" content="VTuber Character Measurement Tool with MediaPipe">
+<meta name="twitter:description" content="Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2025-01-26">
+<meta property="article:modified_time" content="2026-08-08">
+<meta property="article:section" content="Projects">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "VTuber Character Measurement Tool with MediaPipe",
-      "description": "Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling.",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2025-01-26",
-      "dateModified": "2026-08-08",
-      "image": "https://s3.whykusanagi.xyz/art/MousePad/full-body.png",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "VTuber Measurement Tool", "item": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "VTuber Character Measurement Tool with MediaPipe",
+          "item": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool#page",
+      "url": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool",
+      "name": "VTuber Character Measurement Tool with MediaPipe",
+      "description": "Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool#article",
+      "headline": "Automated VTuber Character Measurement Tool with MediaPipe",
+      "description": "Build accurate 3-size measurements for VTuber characters using Google MediaPipe Pose detection. Open-source Python tool for character design and 3D modeling.",
+      "url": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Projects",
+      "datePublished": "2025-01-26",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-    </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Projects</div><h1 class="ct-title">Automated VTuber Character Measurement Tool with MediaPipe</h1><p class="ct-dek">Extract accurate body measurements from anime character images using Google's MediaPipe Pose detection for character design, costume creation, and 3D modeling.</p><time class="ct-dateline" datetime="2025-01-26">2025-01-26</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a><span>Updated <time datetime="2026-08-08">2026-08-08</time></span></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">The Problem: Manual Measurement is Error-Prone</a><a href="#part3">The Solution: MediaPipe Pose Detection</a><a href="#part4">Architecture & Code Quality</a><a href="#part5">Key Features</a><a href="#part6">Technical Implementation</a><a href="#part7">Limitations & Future Improvements</a><a href="#part8">Sources</a><a href="#part9">Ask Celeste</a></details>
 
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">Gamer-Tech Lifestyle</p>
-          <h1>Automated VTuber Character Measurement Tool with MediaPipe</h1>
-          <p class="meta">Extract accurate body measurements from anime character images using Google's MediaPipe Pose detection for character design, costume creation, and 3D modeling.</p>
-          <p class="meta"><strong>Last updated:</strong> January 26, 2025</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li>vThree_Sizes uses Google MediaPipe Pose to automatically extract height, bust, waist, underbust, and hip measurements from character images.</li>
             <li>Modular Python architecture with unit tests, configurable reference heights, and batch processing for multiple outfit variations.</li>
             <li>Open-source Jupyter notebook ready for Google Colab—no local setup required. Perfect for VTuber creators and 3D artists.</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>The Problem: Manual Measurement is Error-Prone</h2>
-          <p>When designing VTuber characters or creating 3D models, accurate body measurements are crucial. Traditional methods involve manual pixel counting, guesswork, or expensive 3D scanning equipment. For anime-style characters with multiple outfit variations, this becomes tedious and inconsistent.</p>
-          <p>I needed a way to extract precise measurements from promotional art and character renders automatically—something that could handle batch processing and produce consistent results across different images.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">The Problem: Manual Measurement is Error-Prone</h2></div>
+          <p class="ct-p">When designing VTuber characters or creating 3D models, accurate body measurements are crucial. Traditional methods involve manual pixel counting, guesswork, or expensive 3D scanning equipment. For anime-style characters with multiple outfit variations, this becomes tedious and inconsistent.</p>
+          <p class="ct-p">I needed a way to extract precise measurements from promotional art and character renders automatically—something that could handle batch processing and produce consistent results across different images.</p>
 
-        <section>
-          <h2>The Solution: MediaPipe Pose Detection</h2>
-          <p>Google's MediaPipe Pose provides 33 body keypoints that can detect human (and humanoid) poses in 2D images. By leveraging these keypoints, we can calculate horizontal distances between anatomical landmarks and convert them to real-world measurements.</p>
-          <p>The tool processes images through a pipeline:</p>
-          <ol>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">The Solution: MediaPipe Pose Detection</h2></div>
+          <p class="ct-p">Google's MediaPipe Pose provides 33 body keypoints that can detect human (and humanoid) poses in 2D images. By leveraging these keypoints, we can calculate horizontal distances between anatomical landmarks and convert them to real-world measurements.</p>
+          <p class="ct-p">The tool processes images through a pipeline:</p>
+          <ol class="ct-list">
             <li><strong>Pose Detection</strong>: MediaPipe identifies 33 body keypoints (shoulders, hips, nose, ankles, etc.)</li>
             <li><strong>Keypoint Extraction</strong>: Extract pixel coordinates for specific landmarks</li>
             <li><strong>Width Calculation</strong>: Measure horizontal distances between keypoints (bust, waist, hip widths)</li>
@@ -119,79 +192,78 @@
             <li><strong>Unit Conversion</strong>: Scale pixel measurements to centimeters using a reference height</li>
             <li><strong>Cup Size Estimation</strong>: Calculate cup size from bust-underbust difference using standard thresholds</li>
           </ol>
-        </section>
 
-        <section>
-          <h2>Architecture & Code Quality</h2>
-          <p>After initial development, I refactored the notebook into a modular architecture:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">Architecture & Code Quality</h2></div>
+          <p class="ct-p">After initial development, I refactored the notebook into a modular architecture:</p>
+          <ul class="ct-list">
             <li><strong>measurements.py</strong>: Core measurement logic extracted into a reusable Python module with proper error handling</li>
             <li><strong>Unit Tests</strong>: Comprehensive pytest suite validating circumference calculations, cup size estimation, and reference height conversion</li>
             <li><strong>Configuration</strong>: Configurable reference heights via <code>MeasurementConfig</code> class—no more hard-coded magic numbers</li>
             <li><strong>Dependency Management</strong>: Pinned versions in <code>requirements.txt</code> ensuring reproducible builds</li>
           </ul>
-          <p>The notebook now imports these helpers, making it easier to maintain and extend. Each measurement calculation is validated against known inputs, and the code follows Python best practices with docstrings and type hints.</p>
-        </section>
+          <p class="ct-p">The notebook now imports these helpers, making it easier to maintain and extend. Each measurement calculation is validated against known inputs, and the code follows Python best practices with docstrings and type hints.</p>
 
-        <section>
-          <h2>Key Features</h2>
-          <p><strong>Batch Processing</strong>: Process entire folders of character images in one run. Perfect for comparing measurements across different outfit variations or promotional art.</p>
-          <p><strong>Configurable Reference Height</strong>: The tool uses a reference character height (default 175 cm) to scale pixel measurements. You can adjust this for different character proportions—the conversion ratio is calculated per image, so scaled or cropped art still produces accurate results.</p>
-          <p><strong>Cup Size Calculation</strong>: Automatically estimates cup size from bust-underbust difference using standard thresholds (AA through O). The calculation follows established sizing guidelines and handles edge cases gracefully.</p>
-          <p><strong>Google Colab Ready</strong>: No local setup required. Click the "Open in Colab" badge, upload your images, and run. MediaPipe and all dependencies are pre-installed in the Colab environment.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">Key Features</h2></div>
+          <p class="ct-p"><strong>Batch Processing</strong>: Process entire folders of character images in one run. Perfect for comparing measurements across different outfit variations or promotional art.</p>
+          <p class="ct-p"><strong>Configurable Reference Height</strong>: The tool uses a reference character height (default 175 cm) to scale pixel measurements. You can adjust this for different character proportions—the conversion ratio is calculated per image, so scaled or cropped art still produces accurate results.</p>
+          <p class="ct-p"><strong>Cup Size Calculation</strong>: Automatically estimates cup size from bust-underbust difference using standard thresholds (AA through O). The calculation follows established sizing guidelines and handles edge cases gracefully.</p>
+          <p class="ct-p"><strong>Google Colab Ready</strong>: No local setup required. Click the "Open in Colab" badge, upload your images, and run. MediaPipe and all dependencies are pre-installed in the Colab environment.</p>
 
-        <section>
-          <h2>Technical Implementation</h2>
-          <p>The measurement engine uses MediaPipe's <code>PoseLandmark</code> enum to identify key anatomical points:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">Technical Implementation</h2></div>
+          <p class="ct-p">The measurement engine uses MediaPipe's <code>PoseLandmark</code> enum to identify key anatomical points:</p>
+          <ul class="ct-list">
             <li><strong>Height</strong>: Nose to ankle distance (vertical pixel difference)</li>
             <li><strong>Bust Width</strong>: Left shoulder to right shoulder (horizontal distance)</li>
             <li><strong>Waist Width</strong>: Left hip to right hip (horizontal distance)</li>
             <li><strong>Underbust Width</strong>: Estimated from waist width with a small offset (MediaPipe doesn't have rib landmarks)</li>
             <li><strong>Hip Width</strong>: Left hip to right hip (same as waist, but can be adjusted for different poses)</li>
           </ul>
-          <p>Circumferences are calculated using the formula: <code>circumference = width × π / 2</code>, which assumes an elliptical cross-section. This is a standard approximation for body measurements from 2D images.</p>
-        </section>
+          <p class="ct-p">Circumferences are calculated using the formula: <code>circumference = width × π / 2</code>, which assumes an elliptical cross-section. This is a standard approximation for body measurements from 2D images.</p>
 
-        <section>
-          <h2>Limitations & Future Improvements</h2>
-          <p>The tool works best with clear full-body views in standard poses. Unusual angles, heavy clothing, or obscured landmarks can affect accuracy. The current implementation assumes elliptical cross-sections—future versions could incorporate more sophisticated 3D estimation models.</p>
-          <p>Potential enhancements include:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">07</span><h2 class="ct-section-t" id="part7">Limitations & Future Improvements</h2></div>
+          <p class="ct-p">The tool works best with clear full-body views in standard poses. Unusual angles, heavy clothing, or obscured landmarks can affect accuracy. The current implementation assumes elliptical cross-sections—future versions could incorporate more sophisticated 3D estimation models.</p>
+          <p class="ct-p">Potential enhancements include:</p>
+          <ul class="ct-list">
             <li>Support for additional measurement types (thigh, arm circumference, etc.)</li>
             <li>3D pose estimation using multiple camera angles</li>
             <li>Machine learning models trained on anime character proportions</li>
             <li>Export to CSV/JSON for integration with 3D modeling software</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Sources</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">08</span><h2 class="ct-section-t" id="part8">Sources</h2></div>
+          <ul class="ct-list">
             <li><a href="https://github.com/whykusanagi/vThree_Sizes" target="_blank" rel="noopener">vThree_Sizes repository</a></li>
             <li><a href="https://colab.research.google.com/github/whykusanagi/vThree_Sizes/blob/main/Vtuber_3_Sizes_Estimator.ipynb" target="_blank" rel="noopener">Google Colab notebook</a></li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> How accurate are these measurements compared to real-world sizing?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">09</span><h2 class="ct-section-t" id="part9">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> How accurate are these measurements compared to real-world sizing?<br>
           <strong>A:</strong> The tool provides estimates based on 2D images and standard anthropometric formulas. Accuracy depends on image quality, pose clarity, and correct reference height calibration. For costume design and 3D modeling, these measurements are typically sufficient—but always verify critical measurements manually for production work.</p>
-          <p><strong>Q:</strong> Can I use this for non-anime characters?<br>
+          <p class="ct-p"><strong>Q:</strong> Can I use this for non-anime characters?<br>
           <strong>A:</strong> Yes! MediaPipe Pose works on any humanoid figure, including realistic characters, stylized designs, or even cosplay photos. Just adjust the reference height to match your character's proportions.</p>
-        </section>
 
-        <section class="cta-grid">
+        <div class="cta-grid">
           <a class="btn" href="https://github.com/whykusanagi/vThree_Sizes" target="_blank" rel="noopener">View on GitHub</a>
           <a class="btn" href="https://colab.research.google.com/github/whykusanagi/vThree_Sizes/blob/main/Vtuber_3_Sizes_Estimator.ipynb" target="_blank" rel="noopener">Open in Colab</a>
-          <a class="btn" href="../tools">Browse Tech Tools</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+          <a class="btn" href="/tools">Browse Tech Tools</a>
+        </div>
+      </div>
+ <p class="project-link"><a href="/tools#vThree_Sizes">Explore vThree_Sizes and related tools</a></p>
+<div class="ct-post-foot"><a href="/blog/corrupted-theme-design-system"><small>← Next in archive</small>Building a Production-Ready Glassmorphic Design System</a><a href="/blog/vtuberhub-facial-tracking-relay"><small>Previous in archive →</small>Multi-Client Facial Tracking Relay for VTubers</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

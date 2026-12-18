@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Regenerates feed.xml from the blog posts. Run: npm run feed */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { ORIGIN, allPages, lastmod, xmlEscape } from './lib/pages.mjs';
+import { ORIGIN, indexablePages, isPost, articleDates, xmlEscape } from './lib/pages.mjs';
 
 /**
  * Values are scraped from HTML attributes, where they are already
@@ -16,8 +16,8 @@ const htmlDecode = (s) =>
     num !== undefined ? String.fromCharCode(num) : NAMED[name],
   );
 
-const posts = allPages()
-  .filter((f) => f.startsWith('blog/') && !/(_template|index)\.html$/.test(f))
+const posts = indexablePages()
+  .filter(isPost)
   .map((file) => {
     const html = readFileSync(file, 'utf8');
     const pick = (re) => (html.match(re) || [, ''])[1];
@@ -25,7 +25,7 @@ const posts = allPages()
       url: `${ORIGIN}/blog/${file.slice('blog/'.length).replace(/\.html$/, '')}`,
       title: htmlDecode(pick(/<meta property="og:title" content="([^"]*)"/) || pick(/<title>([^<]*)<\/title>/)),
       description: htmlDecode(pick(/<meta name="description" content="([^"]*)"/)),
-      published: pick(/"datePublished":\s*"([0-9-]+)"/) || lastmod(file),
+      published: articleDates(html).datePublished,
     };
   })
   .sort((a, b) => b.published.localeCompare(a.published));
@@ -37,9 +37,9 @@ const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
   '  <channel>',
-  '    <title>whykusanagi blog</title>',
+  '    <title>Corrupted Dispatch · whyKusanagi</title>',
   `    <link>${ORIGIN}/blog/</link>`,
-  '    <description>Streams, digital art, NIKKE tools, the corrupted-theme design system, and Celeste.</description>',
+  '    <description>Open-source releases, streaming tools, game guides and security research by Celeste.</description>',
   '    <language>en</language>',
   `    <atom:link href="${ORIGIN}/feed.xml" rel="self" type="application/rss+xml"/>`,
   ...posts.map((p) =>

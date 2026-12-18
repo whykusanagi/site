@@ -1,124 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Production-Ready Glassmorphic Design System</title>
-    <meta name="description" content="How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution." />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/corrupted-theme-design-system">
-    <meta property="og:title" content="Production-Ready Glassmorphic Design System">
-    <meta property="og:description" content="How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=4063224618&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Production-Ready%20Glassmorphic%20Design%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/corrupted-theme-design-system">
-    <meta name="twitter:title" content="Production-Ready Glassmorphic Design System">
-    <meta name="twitter:description" content="How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=4063224618&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Production-Ready%20Glassmorphic%20Design%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-    <meta name="twitter:creator" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/corrupted-theme-design-system" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>Production-Ready Glassmorphic Design System</title>
+<meta name="description" content="How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/corrupted-theme-design-system">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/corrupted-theme-design-system">
+<meta property="og:title" content="Production-Ready Glassmorphic Design System">
+<meta property="og:description" content="How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/corrupted-theme-design-system">
+<meta name="twitter:title" content="Production-Ready Glassmorphic Design System">
+<meta name="twitter:description" content="How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2025-01-26">
+<meta property="article:modified_time" content="2026-08-08">
+<meta property="article:section" content="Design">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Production-Ready Glassmorphic Design System",
-      "description": "How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2025-01-26",
-      "dateModified": "2026-08-08",
-      "image": "https://s3.whykusanagi.xyz/art/MousePad/full-body.png",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/corrupted-theme-design-system",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "Corrupted Theme Design", "item": "https://whykusanagi.xyz/blog/corrupted-theme-design-system" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Production-Ready Glassmorphic Design System",
+          "item": "https://whykusanagi.xyz/blog/corrupted-theme-design-system"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/corrupted-theme-design-system#page",
+      "url": "https://whykusanagi.xyz/blog/corrupted-theme-design-system",
+      "name": "Production-Ready Glassmorphic Design System",
+      "description": "How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/corrupted-theme-design-system#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/corrupted-theme-design-system#article",
+      "headline": "Building a Production-Ready Glassmorphic Design System",
+      "description": "How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.",
+      "url": "https://whykusanagi.xyz/blog/corrupted-theme-design-system",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Design",
+      "datePublished": "2025-01-26",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/corrupted-theme-design-system#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-    </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Design</div><h1 class="ct-title">Building a Production-Ready Glassmorphic Design System</h1><p class="ct-dek">How I built Corrupted Theme—a dark, cyberpunk-inspired CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.</p><time class="ct-dateline" datetime="2025-01-26">2025-01-26</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a><span>Updated <time datetime="2026-08-08">2026-08-08</time></span></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">Why Build a Design System?</a><a href="#part3">Architecture & Structure</a><a href="#part4">Key Features</a><a href="#part5">Development Workflow</a><a href="#part6">Sources</a><a href="#part7">Ask Celeste</a></details>
 
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">AI Corruption Aesthetics</p>
-          <h1>Building a Production-Ready Glassmorphic Design System</h1>
-          <p class="meta">How I built Corrupted Theme—a dark, cyberpunk-inspired CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.</p>
-          <p class="meta"><strong>Last updated:</strong> January 26, 2025</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li>Corrupted Theme is a production-ready glassmorphic design system built to production-grade standards.</li>
             <li>Includes 50+ components, WCAG AA compliance, Docker showcase, and secure Celeste AI widget integration.</li>
             <li>Available on npm as <code>@whykusanagi/corrupted-theme</code> with modular imports and full documentation.</li>
           </ul>
-        </section>
 
-        <section>
-          <div style="text-align: center; margin: 2rem 0;">
-            <img src="https://s3.whykusanagi.xyz/art/cyber_sailor_moon_trans.png" alt="Corrupted Theme glassmorphic design system showcase" style="max-width: 100%; height: auto; border-radius: 8px;" />
-          </div>
-          <h2>Why Build a Design System?</h2>
-          <p>After building whykusanagi.xyz, I realized the glassmorphic aesthetic I'd created could be reused across multiple projects. Instead of copying CSS files, I wanted a proper design system with:</p>
-          <ul>
+          <details class="article-media"><summary>View the original illustration <small>· 3.5 MB</small></summary>
+            <img loading="lazy" decoding="async" width="3907" height="6066" src="https://s3.whykusanagi.xyz/art/cyber_sailor_moon_trans.png" alt="">
+          </details>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">Why Build a Design System?</h2></div>
+          <p class="ct-p">After building whykusanagi.xyz, I realized the glassmorphic aesthetic I'd created could be reused across multiple projects. Instead of copying CSS files, I wanted a proper design system with:</p>
+          <ul class="ct-list">
             <li><strong>Systemized tokens</strong>: CSS variables for colors, typography, spacing, and motion</li>
             <li><strong>Component library</strong>: 50+ reusable UI components (buttons, forms, navigation, galleries, countdowns)</li>
             <li><strong>Production standards</strong>: the coding guidelines I'd hold production work to</li>
             <li><strong>Developer experience</strong>: npm distribution, Docker showcase, comprehensive documentation</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Architecture & Structure</h2>
-          <p>The theme follows a modular CSS architecture with clear separation of concerns:</p>
-          <ol>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">Architecture & Structure</h2></div>
+          <p class="ct-p">The theme follows a modular CSS architecture with clear separation of concerns:</p>
+          <ol class="ct-list">
             <li><strong>Variables</strong>: Design tokens (colors, spacing, z-index scale)</li>
             <li><strong>Typography</strong>: Font stack and text hierarchy</li>
             <li><strong>Glassmorphism</strong>: Shared glass effect utilities</li>
@@ -126,49 +199,52 @@
             <li><strong>Components</strong>: UI primitives (buttons, cards, forms, navigation)</li>
             <li><strong>Utilities</strong>: Spacing, layout, and helper classes</li>
           </ol>
-          <p>Import order matters! Components depend on animations, so the build system enforces correct loading sequence.</p>
-        </section>
+          <p class="ct-p">Import order matters! Components depend on animations, so the build system enforces correct loading sequence.</p>
 
-        <section>
-          <h2>Key Features</h2>
-          <p><strong>Glassmorphism-First Design</strong>: Layered depth, gradients, and scanlines create a cinematic cyberpunk aesthetic. The glass backdrop system supports both static images and video backgrounds with proper z-index stacking.</p>
-          <p><strong>Extension Components</strong>: Production-tested components from whykusanagi.xyz including galleries with filtering/lightbox, social link-in-bio layouts, countdown widgets with configurable shapes, and NSFW content blur overlays.</p>
-          <p><strong>Celeste AI Widget Integration</strong>: Secure proxy-based integration that never exposes credentials to the browser. All API calls route through a hardened proxy server, ready for Cloudflare Workers deployment.</p>
-          <p><strong>Nikke Game Utilities</strong>: Specialized components for Goddess of Victory: NIKKE including element pills, team position cards, and unit displays that match the game's visual language.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">Key Features</h2></div>
+          <p class="ct-p"><strong>Glassmorphism-First Design</strong>: Layered depth, gradients, and scanlines create a cinematic cyberpunk aesthetic. The glass backdrop system supports both static images and video backgrounds with proper z-index stacking.</p>
+          <p class="ct-p"><strong>Extension Components</strong>: Production-tested components from whykusanagi.xyz including galleries with filtering/lightbox, social link-in-bio layouts, countdown widgets with configurable shapes, and NSFW content blur overlays.</p>
+          <p class="ct-p"><strong>Celeste AI Widget Integration</strong>: Secure proxy-based integration that never exposes credentials to the browser. All API calls route through a hardened proxy server, ready for Cloudflare Workers deployment.</p>
+          <p class="ct-p"><strong>Nikke Game Utilities</strong>: Specialized components for Goddess of Victory: NIKKE including element pills, team position cards, and unit displays that match the game's visual language.</p>
 
-        <section>
-          <h2>Development Workflow</h2>
-          <p>The project uses PostCSS for building, with watch mode for development. The Docker showcase serves the complete component library at <code>examples/showcase-complete.html</code> for instant QA.</p>
-          <p>All code follows strict standards: flat component classes (`.btn.secondary`), tokens in variables.css, utilities never override components, and ES modules for JavaScript with side-effect-free initialization functions.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">Development Workflow</h2></div>
+          <p class="ct-p">The project uses PostCSS for building, with watch mode for development. The Docker showcase serves the complete component library at <code>examples/showcase-complete.html</code> for instant QA.</p>
+          <p class="ct-p">All code follows strict standards: flat component classes (`.btn.secondary`), tokens in variables.css, utilities never override components, and ES modules for JavaScript with side-effect-free initialization functions.</p>
 
-        <section>
-          <h2>Sources</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">Sources</h2></div>
+          <ul class="ct-list">
             <li><a href="https://github.com/whykusanagi/corrupted-theme" target="_blank" rel="noopener">corrupted-theme repository</a></li>
             <li><a href="https://www.npmjs.com/package/@whykusanagi/corrupted-theme" target="_blank" rel="noopener">@whykusanagi/corrupted-theme on npm</a></li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> Can I use this in commercial projects?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">07</span><h2 class="ct-section-t" id="part7">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> Can I use this in commercial projects?<br>
           <strong>A:</strong> Yes! It's MIT licensed, so you can use it in any project—commercial or personal. Just include the license notice.</p>
-          <p><strong>Q:</strong> How do I customize the colors?<br>
+          <p class="ct-p"><strong>Q:</strong> How do I customize the colors?<br>
           <strong>A:</strong> Override CSS variables in your own stylesheet. The theme uses <code>--accent</code>, <code>--glass</code>, <code>--text</code> tokens that you can customize without modifying the source.</p>
-        </section>
 
-        <section class="cta-grid">
+        <div class="cta-grid">
           <a class="btn" href="https://github.com/whykusanagi/corrupted-theme" target="_blank" rel="noopener">View on GitHub</a>
           <a class="btn" href="https://www.npmjs.com/package/@whykusanagi/corrupted-theme" target="_blank" rel="noopener">Install from npm</a>
-          <a class="btn" href="../tools">Browse Tech Tools</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+          <a class="btn" href="/tools">Browse Tech Tools</a>
+        </div>
+      </div>
+ <p class="project-link"><a href="/tools#corrupted-theme">Explore corrupted-theme and related tools</a></p>
+<div class="ct-post-foot"><a href="/blog/ai-guardrails-template"><small>← Next in archive</small>Enterprise Guardrails for AI Development</a><a href="/blog/vthree-sizes-measurement-tool"><small>Previous in archive →</small>Automated VTuber Character Measurement Tool</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

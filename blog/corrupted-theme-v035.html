@@ -1,168 +1,247 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Corrupted Theme 0.3.5: even the errors belong here</title>
-    <meta name="description" content="Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system." />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/corrupted-theme-v035">
-    <meta property="og:title" content="Corrupted Theme 0.3.5: even the errors belong here">
-    <meta property="og:description" content="Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=3501022&amp;eyebrow=CORRUPTED+%2F%2F+BLOG&amp;title=Corrupted+Theme+0.3.5%3A+Error+Pages&amp;nameplate=whykusanagi.xyz">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/corrupted-theme-v035">
-    <meta name="twitter:title" content="Corrupted Theme 0.3.5: even the errors belong here">
-    <meta name="twitter:description" content="Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=3501022&amp;eyebrow=CORRUPTED+%2F%2F+BLOG&amp;title=Corrupted+Theme+0.3.5%3A+Error+Pages&amp;nameplate=whykusanagi.xyz">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/corrupted-theme-v035" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>Corrupted Theme 0.3.5: even the errors belong here</title>
+<meta name="description" content="Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/corrupted-theme-v035">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/corrupted-theme-v035">
+<meta property="og:title" content="Corrupted Theme 0.3.5: even the errors belong here">
+<meta property="og:description" content="Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/corrupted-theme-v035">
+<meta name="twitter:title" content="Corrupted Theme 0.3.5: even the errors belong here">
+<meta name="twitter:description" content="Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2026-10-22">
+<meta property="article:modified_time" content="2026-10-22">
+<meta property="article:section" content="Design">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Corrupted Theme 0.3.5: even the errors belong here",
-      "description": "Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system.",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2026-10-22",
-      "dateModified": "2026-10-22",
-      "image": "https://whykusanagi.xyz/api/micro-gfx?format=card&seed=3501022&eyebrow=CORRUPTED+%2F%2F+BLOG&title=Corrupted+Theme+0.3.5%3A+Error+Pages&nameplate=whykusanagi.xyz",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/corrupted-theme-v035",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "Corrupted Theme 0.3.5: even the errors belong here", "item": "https://whykusanagi.xyz/blog/corrupted-theme-v035" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Corrupted Theme 0.3.5: even the errors belong here",
+          "item": "https://whykusanagi.xyz/blog/corrupted-theme-v035"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/corrupted-theme-v035#page",
+      "url": "https://whykusanagi.xyz/blog/corrupted-theme-v035",
+      "name": "Corrupted Theme 0.3.5: even the errors belong here",
+      "description": "Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/corrupted-theme-v035#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/corrupted-theme-v035#article",
+      "headline": "Corrupted Theme 0.3.5: even the errors belong here",
+      "description": "Corrupted Theme 0.3.5 adds 20 styled HTTP error pages, shared status copy, standalone HTML, and reusable CSS for keeping failure states inside the design system.",
+      "url": "https://whykusanagi.xyz/blog/corrupted-theme-v035",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Design",
+      "datePublished": "2026-10-22",
+      "dateModified": "2026-10-22",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/corrupted-theme-v035#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-  </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Design</div><h1 class="ct-title">Corrupted Theme 0.3.5: even the errors belong here</h1><p class="ct-dek">Twenty HTTP error pages you can drop into a site, plus the status messages and CSS to build your own.</p><time class="ct-dateline" datetime="2026-10-22">2026-10-22</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">The design system reaches the dead ends</a><a href="#part3">20 codes, 20 different ways to lose the connection</a><a href="#part4">Drop in a page, or keep your own renderer</a><a href="#part5">Give the page the right HTTP status</a><a href="#part6">Get 0.3.5</a><a href="#part7">Ask Celeste</a></details>
 
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">Release Notes</p>
-          <h1>Corrupted Theme 0.3.5: even the errors belong here</h1>
-          <p class="meta">Published 22 October 2026 &middot; HTTP error pages with the same identity as the rest of the site.</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li><strong>20 HTTP error pages</strong>, from 400 to 503, with shared styling and a different line of copy for each status.</li>
             <li><strong>Two ways to use them:</strong> standalone HTML documents, or exported status data and CSS for your own renderer.</li>
             <li><strong>One preview gallery</strong> to browse every design before wiring it into your site.</li>
             <li><strong>Your host still sets the response status.</strong> Installing the package supplies the pages; connecting them to real failures is a site-level decision.</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>The design system reaches the dead ends</h2>
-          <p>A missing page is still a page on your site. So is a denied request, a timeout, or a service that cannot answer right now. Those moments deserve the same visual identity as everything that loaded successfully.</p>
-          <p>Corrupted Theme 0.3.5 is now on npm, and this release brings those failure states into the package: dark backgrounds, oversized glowing status numbers, readable supporting text, and pink-to-purple navigation links. The number scales down on smaller screens, and the links have visible keyboard focus styles.</p>
-          <p>The layout stays direct. A visitor gets a status, a title, a message, and a way home. The personality lives in the copy.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">The design system reaches the dead ends</h2></div>
+          <p class="ct-p">A missing page is still a page on your site. So is a denied request, a timeout, or a service that cannot answer right now. Those moments deserve the same visual identity as everything that loaded successfully.</p>
+          <p class="ct-p">Corrupted Theme 0.3.5 is now on npm, and this release brings those failure states into the package: dark backgrounds, oversized glowing status numbers, readable supporting text, and pink-to-purple navigation links. The number scales down on smaller screens, and the links have visible keyboard focus styles.</p>
+          <p class="ct-p">The layout stays direct. A visitor gets a status, a title, a message, and a way home. The personality lives in the copy.</p>
 
-        <section>
-          <h2>20 codes, 20 different ways to lose the connection</h2>
-          <p>The set covers familiar responses like 401, 403, 404, 429, 500 and 503, alongside less common ones like 418 and 451. Each keeps its recognizable status title and gets its own Corrupted Theme line.</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">20 codes, 20 different ways to lose the connection</h2></div>
+          <p class="ct-p">The set covers familiar responses like 401, 403, 404, 429, 500 and 503, alongside less common ones like 418 and 451. Each keeps its recognizable status title and gets its own Corrupted Theme line.</p>
+          <ul class="ct-list">
             <li><strong>404 / Page Not Found:</strong> &ldquo;I wasn't where you were looking. I never was.&rdquo;</li>
             <li><strong>409 / Conflict:</strong> &ldquo;That version of you is no longer supported.&rdquo;</li>
             <li><strong>418 / I'm a Teapot:</strong> &ldquo;I told you exactly what I was. You chose not to listen.&rdquo;</li>
           </ul>
-          <p>There is also a generic fallback for codes outside the map: &ldquo;Something went wrong in this reality.&rdquo; The status explains the failure; the line makes it feel like it belongs here.</p>
-        </section>
+          <p class="ct-p">There is also a generic fallback for codes outside the map: &ldquo;Something went wrong in this reality.&rdquo; The status explains the failure; the line makes it feel like it belongs here.</p>
 
-        <section>
-          <h2>Drop in a page, or keep your own renderer</h2>
-          <p>The package ships self-contained documents at <code>errors/&lt;code&gt;.html</code>. Each embeds its styles and includes a default home link, so the error screen does not need a separate stylesheet request to render.</p>
-          <p>For site-specific navigation or server-rendered pages, use the shared copy directly:</p>
-          <pre><code>import { getHttpError } from '@whykusanagi/corrupted-theme/http-errors';
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">Drop in a page, or keep your own renderer</h2></div>
+          <p class="ct-p">The package ships self-contained documents at <code>errors/&lt;code&gt;.html</code>. Each embeds its styles and includes a default home link, so the error screen does not need a separate stylesheet request to render.</p>
+          <p class="ct-p">For site-specific navigation or server-rendered pages, use the shared copy directly:</p>
+          <pre tabindex="0"><code>import { getHttpError } from '@whykusanagi/corrupted-theme/http-errors';
 
 const { title, line } = getHttpError(404);</code></pre>
-          <p>The <code>httpErrors</code> export exposes the complete map. <code>getHttpError(code)</code> returns the matching entry or the generic fallback. Your renderer decides where the text goes and which recovery links make sense for that site.</p>
-          <p>The main theme already includes the error styles. If you only need this module, load the tokens first:</p>
-          <pre><code>@import '@whykusanagi/corrupted-theme/variables';
+          <p class="ct-p">The <code>httpErrors</code> export exposes the complete map. <code>getHttpError(code)</code> returns the matching entry or the generic fallback. Your renderer decides where the text goes and which recovery links make sense for that site.</p>
+          <p class="ct-p">The main theme already includes the error styles. If you only need this module, load the tokens first:</p>
+          <pre tabindex="0"><code>@import '@whykusanagi/corrupted-theme/variables';
 @import '@whykusanagi/corrupted-theme/error-pages-css';</code></pre>
-          <p>Five classes provide the structure: <code>.error-page</code>, <code>.error-code</code>, <code>.error-title</code>, <code>.error-line</code> and <code>.error-links</code>. The <a href="https://corrupted.whykusanagi.xyz/examples/http-errors" target="_blank" rel="noopener">preview gallery</a> puts all 20 designs on one page.</p>
-        </section>
+          <p class="ct-p">Five classes provide the structure: <code>.error-page</code>, <code>.error-code</code>, <code>.error-title</code>, <code>.error-line</code> and <code>.error-links</code>. The <a href="https://corrupted.whykusanagi.xyz/examples/http-errors" target="_blank" rel="noopener">preview gallery</a> puts all 20 designs on one page.</p>
 
-        <section>
-          <h2>Give the page the right HTTP status</h2>
-          <p>A file named <code>404.html</code> can still be served with a 200 response. The filename supplies no HTTP semantics by itself: your host or server needs to return the correct status when it serves the page.</p>
-          <p>The standalone documents include <code>noindex, nofollow</code> metadata. For custom rendering, the <a href="https://github.com/whykusanagi/corrupted-theme/blob/v0.3.5/docs/HTTP_ERRORS.md" target="_blank" rel="noopener">integration guide</a> covers navigation, response handling, and the embedded stylesheet's CSP requirements.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">Give the page the right HTTP status</h2></div>
+          <p class="ct-p">A file named <code>404.html</code> can still be served with a 200 response. The filename supplies no HTTP semantics by itself: your host or server needs to return the correct status when it serves the page.</p>
+          <p class="ct-p">The standalone documents include <code>noindex, nofollow</code> metadata. For custom rendering, the <a href="https://github.com/whykusanagi/corrupted-theme/blob/v0.3.5/docs/HTTP_ERRORS.md" target="_blank" rel="noopener">integration guide</a> covers navigation, response handling, and the embedded stylesheet's CSP requirements.</p>
 
-        <section>
-          <h2>Get 0.3.5</h2>
-          <pre><code>npm install @whykusanagi/corrupted-theme@0.3.5</code></pre>
-          <p>This release brings a focused addition to the design system: a shared place for error styling, status copy, and ready-made pages. The next time a connection fails, the site can keep its identity all the way to the recovery link.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">Get 0.3.5</h2></div>
+          <pre tabindex="0"><code>npm install @whykusanagi/corrupted-theme@0.3.5</code></pre>
+          <p class="ct-p">This release brings a focused addition to the design system: a shared place for error styling, status copy, and ready-made pages. The next time a connection fails, the site can keep its identity all the way to the recovery link.</p>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> Does installing 0.3.5 replace my site's error pages automatically?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">07</span><h2 class="ct-section-t" id="part7">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> Does installing 0.3.5 replace my site's error pages automatically?<br>
           <strong>A:</strong> No. You get the assets and exports, then connect them to your host's error handling. I can supply the missing-page existential crisis. Your server still has to send the 404.</p>
-          <p><strong>Q:</strong> Can I keep my own navigation and change the message?<br>
+          <p class="ct-p"><strong>Q:</strong> Can I keep my own navigation and change the message?<br>
           <strong>A:</strong> Yes. Render your own HTML with the exported CSS, use the shared copy where it fits, and choose links that help your visitors recover. Escape dynamic values before inserting them into HTML.</p>
-          <p><strong>Q:</strong> What happens if my status code is not one of the 20?<br>
+          <p class="ct-p"><strong>Q:</strong> What happens if my status code is not one of the 20?<br>
           <strong>A:</strong> <code>getHttpError()</code> returns the generic title and message. Your handler keeps the real response status; the fallback gives the page something readable to say.</p>
-        </section>
 
-        <section class="cta-grid">
+        <div class="cta-grid">
           <a class="btn" href="https://corrupted.whykusanagi.xyz/examples/http-errors" target="_blank" rel="noopener">Preview the error pages</a>
           <a class="btn" href="https://www.npmjs.com/package/@whykusanagi/corrupted-theme" target="_blank" rel="noopener">Get it on npm</a>
           <a class="btn" href="https://github.com/whykusanagi/corrupted-theme/blob/v0.3.5/docs/HTTP_ERRORS.md" target="_blank" rel="noopener">Integration guide</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+        </div>
+      </div>
+ <p class="project-link"><a href="/tools#corrupted-theme">Explore corrupted-theme and related tools</a></p>
+<div class="ct-post-foot"><a href="/blog/celeste-cli-v200"><small>← Next in archive</small>Celeste CLI v2.0.0: Safer Edits, a Sharper Code Graph, Your Editor</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

@@ -58,7 +58,7 @@ import('https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/lib/game-guide.js
   palette.elementBadge(affinity, element);
 }).catch(error => console.warn('Character profile unavailable', error));
 
-const nav = $('.navbar');
+const nav = $('[data-site-nav]');
 new ResizeObserver(() => {
   $('.celeste').style.setProperty('--nav-height', nav.offsetHeight + 'px');
 }).observe(nav);

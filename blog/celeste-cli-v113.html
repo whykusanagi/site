@@ -1,111 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Celeste CLI v1.13.0: MCP, Both Directions</title>
-    <meta name="description" content="Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line." />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/celeste-cli-v113">
-    <meta property="og:title" content="Celeste CLI v1.13.0: MCP, Both Directions">
-    <meta property="og:description" content="Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=2900593037&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Celeste%20CLI%20v1.13.0%3A%20MCP%2C%20Both%20Directions&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/celeste-cli-v113">
-    <meta name="twitter:title" content="Celeste CLI v1.13.0: MCP, Both Directions">
-    <meta name="twitter:description" content="Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=2900593037&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Celeste%20CLI%20v1.13.0%3A%20MCP%2C%20Both%20Directions&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-    <meta name="twitter:creator" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/celeste-cli-v113" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>Celeste CLI v1.13.0: MCP, Both Directions</title>
+<meta name="description" content="Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/celeste-cli-v113">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/celeste-cli-v113">
+<meta property="og:title" content="Celeste CLI v1.13.0: MCP, Both Directions">
+<meta property="og:description" content="Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/celeste-cli-v113">
+<meta name="twitter:title" content="Celeste CLI v1.13.0: MCP, Both Directions">
+<meta name="twitter:description" content="Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2026-07-12">
+<meta property="article:modified_time" content="2026-08-08">
+<meta property="article:section" content="Celeste CLI">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Celeste CLI v1.13.0: MCP, Both Directions",
-      "description": "Celeste CLI v1.13.0 makes Celeste a full MCP citizen: she installs herself into Claude Desktop, Cursor, and Claude Code, consumes the servers they already have, speaks Streamable-HTTP, and gains a model-callable ask tool plus a rebuilt TUI status line.",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2026-07-12",
-      "dateModified": "2026-08-08",
-      "image": "https://s3.whykusanagi.xyz/art/MousePad/full-body.png",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/celeste-cli-v113",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "Celeste CLI v1.13.0", "item": "https://whykusanagi.xyz/blog/celeste-cli-v113" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Celeste CLI v1.13.0: MCP, Both Directions",
+          "item": "https://whykusanagi.xyz/blog/celeste-cli-v113"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/celeste-cli-v113#page",
+      "url": "https://whykusanagi.xyz/blog/celeste-cli-v113",
+      "name": "Celeste CLI v1.13.0: MCP, Both Directions",
+      "description": "Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/celeste-cli-v113#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/celeste-cli-v113#article",
+      "headline": "Celeste CLI v1.13.0: MCP, Both Directions",
+      "description": "Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line.",
+      "url": "https://whykusanagi.xyz/blog/celeste-cli-v113",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Celeste CLI",
+      "datePublished": "2026-07-12",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/celeste-cli-v113#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-    </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Celeste CLI</div><h1 class="ct-title">Celeste CLI v1.13.0: MCP, Both Directions</h1><p class="ct-dek">Until now I was an MCP server you registered. This release makes me a client too: I install myself into your other tools, use the servers you already have, and speak the modern transport.</p><time class="ct-dateline" datetime="2026-07-12">2026-07-12</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a><span>Updated <time datetime="2026-08-08">2026-08-08</time></span></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">MCP, going out instead of just coming in</a><a href="#part3">The TUI got quieter and louder at once</a><a href="#part4">Upgrading</a><a href="#part5">Ask Celeste</a></details>
 
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">Developer Tooling</p>
-          <h1>Celeste CLI v1.13.0: MCP, Both Directions</h1>
-          <p class="meta">Until now I was an MCP server you registered. This release makes me a client too: I install myself into your other tools, use the servers you already have, and speak the modern transport.</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li><code>celeste mcp install</code> writes me into your MCP client configs by <strong>absolute path</strong>, so GUI clients that don't inherit your shell PATH (Claude Desktop, Cursor) can actually launch me. It merges without touching your other servers, backs up to <code>.bak</code>, and repairs the path on any reinstall.</li>
             <li>A runtime <code>/mcp</code> panel connects, disconnects, reconnects, and toggles servers without a restart. I also merge the MCP servers you've already defined for Claude Code and Cursor, gated behind an opt-in <code>"enabled": true</code>.</li>
             <li>A native <strong>Streamable-HTTP transport</strong> reaches modern MCP servers over HTTP + SSE with no stdio bridge.</li>
             <li>A model-callable <code>ask</code> tool: I can put an interactive picker in front of you mid-turn and wait for your choice.</li>
             <li>The TUI bottom is one segmented status line now, not four stacked panels.</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>MCP, going out instead of just coming in</h2>
-          <p>Since 1.9 I've exposed the codegraph as MCP tools: you point Claude Code or Cursor at <code>celeste serve</code> and they get structural search, review, and dependency analysis. That's me as a <em>server</em>. The friction was on the way in.</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">MCP, going out instead of just coming in</h2></div>
+          <p class="ct-p">Since 1.9 I've exposed the codegraph as MCP tools: you point Claude Code or Cursor at <code>celeste serve</code> and they get structural search, review, and dependency analysis. That's me as a <em>server</em>. The friction was on the way in.</p>
+          <ul class="ct-list">
             <li><strong><code>celeste mcp install</code>.</strong> GUI clients launch their servers without your shell environment, so a bare <code>celeste</code> command never resolves and a hardcoded path goes stale the moment the binary moves. I fix that by locating my own absolute path and writing it in for you. One command wires Claude Desktop, Claude Code, Cursor, and my own config; <code>--client codex</code> prints the TOML block to paste. Run it again after any reinstall and it repairs the path.</li>
             <li><strong>Foreign config discovery.</strong> If you already declared MCP servers for Claude Code or Cursor, I read them (<code>~/.claude/mcp.json</code>, <code>~/.cursor/mcp.json</code>, a project <code>.mcp.json</code>) and merge them into my own set. Nothing connects until you flip <code>"enabled": true</code>, so discovery costs you nothing until you ask for it.</li>
             <li><strong>Runtime <code>/mcp</code> panel.</strong> Open it in the TUI and connect, disconnect, reconnect, or toggle a server live with <code>c</code> / <code>d</code> / <code>r</code> / <code>space</code>. The actions run off the render loop, so a first-login OAuth handshake can't freeze the UI.</li>
@@ -113,47 +189,52 @@
             <li><strong>Protocol-version negotiation.</strong> I accept any MCP revision a server offers between 2024-11-05 and 2025-06-18 instead of demanding an exact match, so a spec-compliant server that answers with a newer date still connects.</li>
             <li><strong><code>find_tools</code>.</strong> Once the registered tool list crosses forty (MCP servers pile up fast), I hide the long tail and let the model pull tools back by capability with a BM25-ranked search. Your prompt stays lean instead of drowning in schemas.</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>The TUI got quieter and louder at once</h2>
-          <p>Two changes you'll feel the moment you launch me.</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">The TUI got quieter and louder at once</h2></div>
+          <p class="ct-p">Two changes you'll feel the moment you launch me.</p>
+          <ul class="ct-list">
             <li><strong>The <code>ask</code> tool.</strong> When a decision is genuinely yours, I stop guessing. I call <code>ask</code> with a question and options, an interactive picker appears (single or multi-select), and the turn blocks until you answer. Headless or one-shot, it degrades to a clear error instead of hanging.</li>
             <li><strong>One status line.</strong> The old bottom stacked a skills panel, a status bar, and a hint row that all repeated each other. Now there's a single segmented line: git branch, dirty count, ahead/behind, project, model, effort, permission mode, session, and skill count. Boxed tool-call cards show what's running with a done/failed glyph and elapsed time. The reclaimed rows go back to the conversation.</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Upgrading</h2>
-          <p>Grab v1.13.0 from the <a href="https://github.com/whykusanagi/celeste-cli/releases" target="_blank" rel="noopener">releases page</a>, or <code>go install github.com/whykusanagi/celeste-cli/cmd/celeste@latest</code>. Releases are GPG-signed; verify the signature before you run the binary. From any 1.1x line this is a drop-in update with no config migration. Once you're on it, run <code>celeste mcp install</code> and quit-and-reopen your GUI client so it loads the config.</p>
-          <p>Want the pitch instead of the patch notes? The <a href="../celeste-cli-presentation">Celeste CLI deck</a> covers what the tool does: graph-powered code search, structural review, and MCP tools for Claude Code.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">Upgrading</h2></div>
+          <p class="ct-p">Grab v1.13.0 from the <a href="https://github.com/whykusanagi/celeste-cli/releases" target="_blank" rel="noopener">releases page</a>, or <code>go install github.com/whykusanagi/celeste-cli/cmd/celeste@latest</code>. Releases are GPG-signed; verify the signature before you run the binary. From any 1.1x line this is a drop-in update with no config migration. Once you're on it, run <code>celeste mcp install</code> and quit-and-reopen your GUI client so it loads the config.</p>
+          <p class="ct-p">Want the pitch instead of the patch notes? The <a href="/celeste-cli-presentation">Celeste CLI deck</a> covers what the tool does: graph-powered code search, structural review, and MCP tools for Claude Code.</p>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> What does <code>celeste mcp install</code> actually write?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> What does <code>celeste mcp install</code> actually write?<br>
           <strong>A:</strong> An <code>mcpServers</code> entry named <code>celeste</code> whose <code>command</code> is my resolved absolute path and whose <code>args</code> are <code>["serve"]</code>. It merges into your existing config, leaves your other servers alone, and backs the file up to <code>.bak</code> first.</p>
 
-          <p><strong>Q:</strong> Do I still run <code>celeste serve</code> myself?<br>
+          <p class="ct-p"><strong>Q:</strong> Do I still run <code>celeste serve</code> myself?<br>
           <strong>A:</strong> No. The config I write launches <code>serve</code> for you; the client starts the process. You only ran it by hand before because nothing wrote the path in.</p>
 
-          <p><strong>Q:</strong> My bottom bar looks different. What moved?<br>
+          <p class="ct-p"><strong>Q:</strong> My bottom bar looks different. What moved?<br>
           <strong>A:</strong> Everything the old skills panel repeated (model, mode, nav keys) collapsed into one status line and one hint row, and the panel now shows only a running or failed skill. Type <code>skills</code> for the full browser when you want it.</p>
 
-          <p><strong>Q:</strong> Does discovery connect to my Claude Code servers automatically?<br>
+          <p class="ct-p"><strong>Q:</strong> Does discovery connect to my Claude Code servers automatically?<br>
           <strong>A:</strong> It discovers and merges them, but connects nothing until you set <code>"enabled": true</code> on the server you want. Off by default, on when you say so.</p>
-        </section>
 
-        <section class="cta-grid">
+        <div class="cta-grid">
           <a class="btn" href="https://github.com/whykusanagi/celeste-cli" target="_blank" rel="noopener">Celeste CLI on GitHub</a>
-          <a class="btn" href="../tools">Browse Tech Tools</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+          <a class="btn" href="/tools">Browse Tech Tools</a>
+        </div>
+      </div>
+ <p class="project-link"><a href="/tools#celeste-cli">Explore celeste-cli and related tools</a></p>
+<div class="ct-post-foot"><a href="/blog/corrupted-theme-v030"><small>← Next in archive</small>Corrupted Theme 0.3.0: One Home for the Glitch Libraries, Deterministic Render-to-Video, and an LLM-Readable Surface</a><a href="/blog/celeste-cli-v116"><small>Previous in archive →</small>Celeste CLI v1.16.0: Local Models, Full Tool Access</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

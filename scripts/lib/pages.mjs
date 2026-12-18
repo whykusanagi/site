@@ -7,7 +7,7 @@
  * hand-maintained.
  */
 import { execFileSync } from 'node:child_process';
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 export const ORIGIN = 'https://whykusanagi.xyz';
 
@@ -15,6 +15,8 @@ export const ORIGIN = 'https://whykusanagi.xyz';
 export const EXCLUDED = new Set([
   '404.html',                                // error page
   'blog/_template.html',                     // authoring template
+  'subathon-tracker.html',                   // OBS overlay
+  'subathon.html',                           // between events
   'art.html',                                // 302s to / per _redirects
   'tools/thumbnail-generator/index.html',    // /api/thumbnail render target
   'tools/neo-deco-portrait/index.html',      // render target, no inbound links
@@ -43,17 +45,18 @@ export function indexablePages() {
   return allPages().filter((f) => !EXCLUDED.has(f));
 }
 
-/**
- * True for a real blog post. blog/index.html is the listing page, not a
- * post - it needs the same non-post treatment (seeded social card, etc.) as
- * any other page.
- */
+/** The listing and draft template are never feed entries. */
 export function isPost(file) {
-  return file.startsWith('blog/') && file !== 'blog/index.html';
+  return file.startsWith('blog/') && !['blog/index.html', 'blog/_template.html'].includes(file);
 }
 
 /** Last commit date, falling back to mtime for a file that isn't committed yet. */
 export function lastmod(file) {
+  // Moving a post to a new layout does not change its editorial date.
+  if (isPost(file)) {
+    const dates = articleDates(readFileSync(file, 'utf8'));
+    return dates.dateModified;
+  }
   // A file with uncommitted changes is dated TODAY, not by its last commit.
   //
   // Without this the generator is chicken-and-egg with its own CI check:
@@ -86,4 +89,15 @@ export function xmlEscape(s) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+
+/** The public byline dates are shared by the feed, social graph and sitemap. */
+export function articleDates(html) {
+  const header = html.match(/<header class="ct-masthead">([\s\S]*?)<\/header>/)?.[1] ?? '';
+  const dates = [...header.matchAll(/<time\b[^>]*datetime="([^"]+)"/g)].map(m => m[1]);
+  if (dates.length < 1 || dates.length > 2 || dates.some(d =>
+    !/^\d{4}-\d{2}-\d{2}$/.test(d) || new Date(d).toISOString().slice(0,10) !== d
+  ) || dates[1] < dates[0]) throw Error('Check the visible article dates');
+  return { datePublished: dates[0], dateModified: dates[1] ?? dates[0] };
 }

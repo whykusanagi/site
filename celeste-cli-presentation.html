@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Celeste CLI 2.0 — Graph-Powered Code Intelligence</title>
 <meta name="description" content="Celeste CLI 2.0 indexes a codebase into a type-checked call graph, finds code by concept with MinHash and BM25 search, and serves it to Claude Code, Zed and JetBrains.">
-<meta name="robots" content="noindex, follow">
+
 <link rel="canonical" href="https://whykusanagi.xyz/celeste-cli-presentation">
 <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://whykusanagi.xyz/celeste-cli-presentation">
 <meta property="og:title" content="Celeste CLI 2.0 — Graph-Powered Code Intelligence">
 <meta property="og:description" content="Celeste CLI 2.0 indexes a codebase into a type-checked call graph, finds code by concept with MinHash and BM25 search, and serves it to Claude Code, Zed and JetBrains.">
-<meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=39077&amp;eyebrow=WHYKUSANAGI&amp;title=Celeste+CLI+2.0+%E2%80%94+Graph-Powered+Code%E2%80%A6&amp;nameplate=whykusanagi.xyz">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/projects.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="whykusanagi">
@@ -20,7 +20,7 @@
 <meta name="twitter:url" content="https://whykusanagi.xyz/celeste-cli-presentation">
 <meta name="twitter:title" content="Celeste CLI 2.0 — Graph-Powered Code Intelligence">
 <meta name="twitter:description" content="Celeste CLI 2.0 indexes a codebase into a type-checked call graph, finds code by concept with MinHash and BM25 search, and serves it to Claude Code, Zed and JetBrains.">
-<meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=39077&amp;eyebrow=WHYKUSANAGI&amp;title=Celeste+CLI+2.0+%E2%80%94+Graph-Powered+Code%E2%80%A6&amp;nameplate=whykusanagi.xyz">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/projects.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <style>
@@ -181,11 +181,27 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
   ]
 }
 </script>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/nav.js"></script>
 </head>
-<body>
-<nav class="navbar" data-site-nav></nav>
+<body class="presentation">
+<a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
 <div class="scan-wipe"></div>
-<div class="deck">
+<div id="main" class="deck">
 
 <!-- ══ 01 TITLE ══ -->
 <div class="slide active" id="s1" style="overflow:visible;">
@@ -1571,7 +1587,20 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
   }
 })();
 </script>
-<footer data-site-footer></footer>
-<script src="/assets/js/nav.js"></script>
+
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

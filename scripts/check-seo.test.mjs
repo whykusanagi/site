@@ -1,25 +1,13 @@
-/**
- * Metadata invariants for every indexable page. Assertion numbers match
- * docs/superpowers/specs/2026-08-08-seo-ai-search.md section 6.
- */
+/** Validate public discovery metadata and crawl exclusions. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ORIGIN, indexablePages, cleanUrl, allPages } from './lib/pages.mjs';
-
-/** noindex render targets: metadata-exempt, but must carry the noindex tag. */
-const NOINDEX = new Set([
-  'tools/thumbnail-generator/index.html',
-  'tools/neo-deco-portrait/index.html',
-  'celeste-cli-presentation.html',
-  'celeste-ops-presentation.html',
-  'subathon-tracker.html',
-]);
+import { ORIGIN, indexablePages, cleanUrl, allPages, EXCLUDED } from './lib/pages.mjs';
 
 const KNOWN_TYPES = new Set([
   'Person', 'Organization', 'Article', 'BlogPosting', 'Blog', 'ImageObject',
   'FAQPage', 'Question', 'Answer', 'SoftwareSourceCode', 'SoftwareApplication',
-  'CollectionPage', 'CreativeWork', 'ItemList', 'ListItem', 'MusicAlbum',
+  'CollectionPage', 'CreativeWork', 'ItemList', 'ListItem', 'MusicAlbum', 'MusicRecording',
   'MusicGroup', 'BreadcrumbList', 'WebSite', 'WebPage', 'Offer',
 ]);
 
@@ -60,14 +48,14 @@ function collectTypes(node, acc = []) {
 }
 
 // Render targets are excluded from the sitemap but still need their noindex
-// tag verified, so walk them alongside the indexable pages — the NOINDEX
+// tag verified, so walk them alongside the indexable pages — the EXCLUDED
 // branch below is what separates the two treatments.
-for (const file of [...indexablePages(), ...NOINDEX]) {
+for (const file of [...indexablePages(), ...EXCLUDED]) {
   const html = readFileSync(file, 'utf8');
   const head = headOf(html);
   const canonical = ORIGIN + cleanUrl(file);
 
-  if (NOINDEX.has(file)) {
+  if (EXCLUDED.has(file)) {
     test(`${file}: is noindex`, () => {
       const r = meta(head, 'name', 'robots');
       assert.ok(r, 'render target must carry <meta name="robots">');
@@ -87,9 +75,7 @@ for (const file of [...indexablePages(), ...NOINDEX]) {
     assert.ok(t.length <= 70, `title is ${t.length} chars: ${t}`);
   });
 
-  // 2. description. Floor is the real assertion — under 120 wastes the slot.
-  // Ceiling is loose because AI search reads the full value even though Google
-  // truncates the display at ~160.
+  // Editorial limits for short, page-specific summaries.
   test(`${file}: description 120-320 chars`, () => {
     const d = meta(head, 'name', 'description');
     assert.ok(d, 'no meta description');
@@ -141,12 +127,23 @@ for (const file of [...indexablePages(), ...NOINDEX]) {
     assert.ok(types.includes('BreadcrumbList'), 'no BreadcrumbList');
   });
 
-  // 9. og:image is a seeded micro-gfx card on EVERY page, not just posts.
-  // A shared A4 portrait in a 1.91:1 slot centre-crops to a midsection.
-  test(`${file}: og:image is a seeded micro-gfx card`, () => {
-    const re = /^https:\/\/whykusanagi\.xyz\/api\/micro-gfx\?(?=.*\bformat=card\b)(?=.*\bseed=\d+\b).+/;
-    assert.match(meta(head, 'property', 'og:image').content, re);
-    assert.match(meta(head, 'name', 'twitter:image').content, re);
+  // 9. Social crawlers need a real, publicly served landscape image.
+  test(file+' shares a 1200 by 630 JPEG', () => {
+    const image = meta(head,'property','og:image').content;
+    assert.equal(meta(head,'name','twitter:image').content,image);
+    const url = new URL(image);
+    assert.equal(url.origin, ORIGIN);
+    assert.match(url.pathname, /^\/assets\/share\/[a-z-]+\.jpg$/);
+    assert.equal(meta(head,'property','og:image:type').content,'image/jpeg');
+    const alt = meta(head,'property','og:image:alt')?.content;
+    assert.ok(alt?.trim());
+    assert.equal(meta(head,'name','twitter:image:alt').content,alt);
+    const bytes=readFileSync(url.pathname.slice(1));
+    assert.equal(bytes.readUInt16BE(0),0xffd8);
+    const frame=bytes.indexOf(Buffer.from([0xff,0xc0]));
+    assert.ok(frame>0,'missing baseline JPEG frame');
+    assert.equal(bytes.readUInt16BE(frame+5),630);
+    assert.equal(bytes.readUInt16BE(frame+7),1200);
   });
 
   // 9b. Slack and LinkedIn need explicit dimensions to lay the card out
@@ -156,13 +153,12 @@ for (const file of [...indexablePages(), ...NOINDEX]) {
     assert.equal(meta(head, 'property', 'og:image:height')?.content, '630');
   });
 
-  // 9c. set-og-cards.mjs must HTML-decode og:title before building the card
-  // URL. A raw copy sends the literal text "&amp;" to the render API (which
-  // then re-encodes it as %26amp%3B) instead of a bare "&" (%26), and the
-  // card visibly shows "&amp;" instead of "&".
-  test(`${file}: og:image title is not double HTML-encoded`, () => {
-    assert.doesNotMatch(meta(head, 'property', 'og:image').content, /%26amp%3B/);
-    assert.doesNotMatch(meta(head, 'name', 'twitter:image').content, /%26amp%3B/);
+  test(file+' has singly encoded share text', () => {
+    for(const tag of ['title','description']){
+      const value=meta(head, 'property', 'og:'+tag).content;
+      assert.doesNotMatch(value,/&amp;(amp|quot|lt|gt|apos|#\d+);/);
+      assert.equal(meta(head,'name','twitter:'+tag).content,value);
+    }
   });
 
   // 10. no .html URLs anywhere
@@ -228,5 +224,5 @@ test('robots.txt declares a policy and points at the sitemap', () => {
   const r = readFileSync('robots.txt', 'utf8');
   assert.match(r, /^Sitemap: https:\/\/whykusanagi\.xyz\/sitemap\.xml$/m);
   assert.match(r, /^Content-Signal: search=yes, ai-input=yes, ai-train=no$/m);
-  assert.match(r, /^Allow: \/api\/micro-gfx$/m, 'og:image path must stay crawlable');
+  assert.match(r, /^Allow: \/api\/micro-gfx$/m, 'public graphics must stay crawlable');
 });
