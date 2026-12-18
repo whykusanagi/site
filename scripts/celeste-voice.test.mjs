@@ -45,3 +45,13 @@ test('the model responds to speech, keeps its other expressions and settles in s
   for (let i = 0; i < 30; i++) frame();
   assert.ok(value < .001);
 });
+
+test('speaking neutralizes every pose without changing the wardrobe or saved face', async () => {
+  const { POSES, expressionEntries } = await import('../src/3d/poses.js');
+  for (const pose of Object.values(POSES)) {
+    const original = Object.entries(pose.expressions);
+    assert.deepEqual(expressionEntries(pose.expressions, true),
+      original.filter(([name]) => name === 'Skirt OFF'));
+    assert.deepEqual(expressionEntries(pose.expressions, false), original);
+  }
+});

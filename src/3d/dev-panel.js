@@ -10,6 +10,8 @@
  * axis and then the wrong direction. Drag it, read the number, paste it in.
  */
 
+import { WARDROBE } from './poses.js';
+
 const PANEL_CSS = `
 .devpanel{position:fixed;top:64px;right:12px;z-index:60;width:270px;
   font:12px/1.5 ui-monospace,monospace;color:#ffe9a3;background:rgba(12,4,18,.92);
@@ -140,7 +142,6 @@ export function initDevPanel(stage) {
    * Split into two groups purely for scanability: there are ~30 of them and a
    * flat wall of sliders is unusable.
    */
-  const WARDROBE = /skirt|nipple|hide|stocking|tan skin|elf ears|cow ears|short hair|bangs|corrupted body|pubic/i;
   const exprEdits = {};
   const exprEntry = () => (exprEdits[current()] ??= stage.configuredExpressions(current()));
   const applyExpr = () => {

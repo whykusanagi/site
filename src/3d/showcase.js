@@ -57,12 +57,11 @@ for (let i = 0; i < 32; i++) {
   $('.starlight').append(glint);
 }
 
+let speech;
 const player = dialogue((state, mouth) => {
   const active = state === 'playing';
-  if (stage) {
-    stage.mouth = mouth;
-    if (!mouth) stage.vrm?.expressionManager?.setValue('aa', 0);
-  }
+  speech = { active, mouth };
+  stage?.setSpeech(active, mouth);
   if (active) $('#transcript').textContent = '“' + lines[outfit][line][1] + '”';
   $('#speak').classList.toggle('playing', active);
   $('#speak i').className = 'fa-solid fa-' + (state === 'loading' ? 'spinner' : active ? 'stop' : 'play');
@@ -284,9 +283,10 @@ async function start() {
     onProgress: n => status(n >= 1 ? 'Preparing model…' : 'Loading 3D · ' + Math.round(n * 100) + '%'),
   });
   canvas.addEventListener('webglcontextlost', fallback, { once: true });
+  stage.setSpeech(speech.active, speech.mouth);
   stage.onPoseSelect = name => showPose(poses.indexOf(name));
   stage.flares = new SectionFlares($('.model-view'), reduced);
-  await stage.load(outfit);
+  await stage.load(outfit, poses[pose]);
   if (stage) ready(outfit);
 }
 start().catch(fallback);

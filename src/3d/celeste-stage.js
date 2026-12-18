@@ -13,7 +13,7 @@ import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { VRMAnimationLoaderPlugin, createVRMAnimationClip } from '@pixiv/three-vrm-animation';
 import { CautionBands } from './caution-bands.js';
 import { IdleLife } from './idle-life.js';
-import { POSES, poseConfig, poseNames } from './poses.js';
+import { POSES, poseConfig, expressionEntries } from './poses.js';
 import { DEFAULT_MODEL, modelUrl, normalizeModel } from './models.js';
 import { rafDebounce } from './raf-debounce.js';
 
@@ -155,6 +155,7 @@ export class CelesteStage {
     this.canvas = canvas;
     this.onProgress = opts.onProgress ?? null;
     this.mouth = null;
+    this.speaking = false;
     this.orbit = 0;
 
     this.vrm = null;
@@ -258,8 +259,9 @@ export class CelesteStage {
    * index, idle life, pose actions) is rebuilt here rather than assumed.
    *
    * @param {string} [key] a MODELS key; defaults to the shipped model.
+   * @param {string} [pose] Pose to establish before starting the simulation.
    */
-  async load(key = DEFAULT_MODEL) {
+  async load(key = DEFAULT_MODEL, pose = this.devActivePose) {
     this.modelKey = normalizeModel(key);
     const loader = new GLTFLoader();
     loader.register((parser) => new VRMLoaderPlugin(parser));
@@ -331,6 +333,14 @@ export class CelesteStage {
     // pose clips (loaded inside _loadIdleClip). Running them any earlier build
     // an empty index and an empty button row - silently, in both cases.
     this._buildExpressionIndex();
+    // The loader initialized world-space spring tails before rotateVRM0 and
+    // before posing. Integrating that discontinuity can invert the chest rig.
+    // Seat the incoming skeleton in its final pose with zero elapsed time.
+    if (pose) this.setPose(pose, { immediate: true });
+    this.mixer.update(0);
+    vrm.update(0);
+    vrm.scene.updateMatrixWorld(true);
+    vrm.springBoneManager?.reset();
     this.idleLife = new IdleLife(vrm, this.reducedMotion);
     this._installDevPanel();
 
@@ -346,6 +356,7 @@ export class CelesteStage {
       };
     }
 
+    this.clock.start(); // Discard time spent fetching and decoding this outfit.
     this._startLoop();
   }
 
@@ -531,13 +542,14 @@ export class CelesteStage {
     return points;
   }
 
-  setPose(name) {
+  setPose(name, { immediate = false } = {}) {
     this.devActivePose = name;
     // Bands are placed per POSE, not per section ordinal. That is the whole
     // point of the pose record: the old ordinal table silently reused its
     // last row for any section beyond its length.
     this.cautionBands?.setLayout(poseConfig(name, 'bands'));
     this._setRootRotation(name);
+    if (immediate && this.rootTarget) this.vrm.scene.quaternion.copy(this.rootTarget);
     this._setPoseExpressions(name);
     this._setPoseCamera(name);
     this._setPoseWind(name);
@@ -545,9 +557,11 @@ export class CelesteStage {
 
     const next = (name && this.poseActions.get(name)) || this.idleAction;
     if (!next || next === this.currentAction) return;
+    const cut = immediate || this.reducedMotion;
+    if (cut) this.mixer.stopAllAction();
     next.reset().setEffectiveWeight(1).play();
-    if (this.currentAction) {
-      this.currentAction.crossFadeTo(next, this.reducedMotion ? 0 : POSE_FADE_SECONDS, false);
+    if (this.currentAction && !cut) {
+      this.currentAction.crossFadeTo(next, POSE_FADE_SECONDS, false);
     }
     this.currentAction = next;
   }
@@ -586,6 +600,16 @@ export class CelesteStage {
     }
   }
 
+  // Even Sparkle and Blush include authored mouth shapes. Clear the pose's
+  // face for the entire line, including pauses, then restore the current pose.
+  setSpeech(active, mouth) {
+    this.mouth = active ? mouth : null;
+    if (this.speaking === active) return;
+    this.speaking = active;
+    this.vrm?.expressionManager?.setValue('aa', 0);
+    this._setPoseExpressions(this.devActivePose);
+  }
+
   /** Applies this pose's blendshapes, clearing whatever the last one set. */
   _setPoseExpressions(name) {
     const manager = this.vrm?.expressionManager;
@@ -597,7 +621,7 @@ export class CelesteStage {
     this._appliedExpressions = [];
 
     const spec = this._expressionOverride ?? poseConfig(name, 'expressions');
-    for (const [wanted, weight] of Object.entries(spec)) {
+    for (const [wanted, weight] of expressionEntries(spec, this.speaking)) {
       const key = wanted.toLowerCase().replace(/[^a-z0-9]/g, '');
       const actual = this._expressionIndex.get(key);
       if (!actual) {
@@ -626,8 +650,14 @@ export class CelesteStage {
     if (!joints) return;
 
     if (!this._windBaseline) {
+      // Pose wind is for hair. Applying it to the entire rig rotates chest
+      // springs by up to 81 degrees in the floor poses.
+      const head = this.vrm.humanoid?.getRawBoneNode('head');
+      const headNodes = new Set();
+      head?.traverse(node => headNodes.add(node));
       this._windBaseline = new Map();
       for (const j of joints) {
+        if (!headNodes.has(j.bone)) continue;
         this._windBaseline.set(j, {
           dir: j.settings.gravityDir.clone(),
           power: j.settings.gravityPower,
@@ -636,12 +666,11 @@ export class CelesteStage {
     }
 
     const wind = (name && POSES[name]?.wind) || this._windOverride || null;
-    for (const j of joints) {
-      const base = this._windBaseline.get(j);
+    for (const [j, base] of this._windBaseline) {
       if (wind) {
         j.settings.gravityDir.set(wind.dir[0], wind.dir[1], wind.dir[2]).normalize();
         j.settings.gravityPower = wind.power;
-      } else if (base) {
+      } else {
         j.settings.gravityDir.copy(base.dir);
         j.settings.gravityPower = base.power;
       }
@@ -652,13 +681,6 @@ export class CelesteStage {
   setWindOverride(spec) {
     this._windOverride = spec;
     this._setPoseWind(spec ? null : this.devActivePose);
-    if (spec) {
-      const joints = this.vrm?.springBoneManager?.joints ?? [];
-      for (const j of joints) {
-        j.settings.gravityDir.set(spec.dir[0], spec.dir[1], spec.dir[2]).normalize();
-        j.settings.gravityPower = spec.power;
-      }
-    }
   }
 
   /** Panel hook: the configured wind for a pose. */
@@ -782,9 +804,7 @@ export class CelesteStage {
     if (next === this.modelKey || this._swapping) return false;
     this._swapping = true;
 
-    // Remember what to restore. The pose survives the swap; a swap that
-    // silently reset her to section 1 would read as a bug.
-    const pose = this.devActivePose;
+    // load() carries the active pose across both the swap and rollback.
     const previousKey = this.modelKey;
     const previousProgress = this.onProgress;
     if (onProgress) this.onProgress = onProgress;
@@ -792,10 +812,6 @@ export class CelesteStage {
     try {
       this._unloadModel();
       await this.load(next);
-      // Re-apply through the normal path so root, expressions, camera, wind
-      // and band placement all come from the pose record rather than being
-      // reconstructed here.
-      if (pose) this.setPose(pose);
       return true;
     } catch (e) {
       if (this._disposed) return false;
@@ -804,7 +820,6 @@ export class CelesteStage {
       // Put the previous one back rather than leaving an empty stage.
       try {
         await this.load(previousKey);
-        if (pose) this.setPose(pose);
       } catch (inner) {
         console.error('[stage] could not restore the previous model:', inner.message);
       }

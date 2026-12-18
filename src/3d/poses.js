@@ -160,3 +160,12 @@ export function poseConfig(name, field) {
     default:            throw new Error(`unknown pose field "${field}"`);
   }
 }
+
+// Wardrobe and facial controls share VRM's expression channel. A neutral
+// talking face must leave clothing, hair and other model options untouched.
+export const WARDROBE = /skirt|nipple|hide|stocking|tan skin|elf ears|cow ears|short hair|bangs|corrupted body|pubic/i;
+
+export function expressionEntries(spec, speaking) {
+  const controls = Object.entries(spec);
+  return speaking ? controls.filter(([name]) => WARDROBE.test(name)) : controls;
+}
