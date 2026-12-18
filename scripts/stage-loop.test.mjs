@@ -103,3 +103,13 @@ test('the loop allocates nothing per frame', () => {
   const news = loop.match(/\bnew [A-Z]/g) ?? [];
   assert.deepEqual(news, [], `render loop allocates per frame: ${news.join(', ')}`);
 });
+
+test('speech reaches the model before its expression update', () => {
+  assert.ok(at('this.mouth?.(', 'mouth') < at('this.vrm?.update(dt)', 'vrm update'));
+});
+
+test('each outfit swap stops the previous animation loop', () => {
+  const unload = src.slice(src.indexOf('  _unloadModel() {'), src.indexOf('  dispose() {'));
+  assert.match(unload, /cancelAnimationFrame\(this\._raf\)/);
+  assert.match(unload, /this\._raf = null/);
+});

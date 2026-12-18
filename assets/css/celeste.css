@@ -1,0 +1,373 @@
+body.has-video-bg { background: #0c0916; }
+.celeste {
+  --gold: #ffe1a3;
+  --silver: #ded6f1;
+  --side: clamp(2rem, 5.2vw, 8rem);
+  --width: clamp(19rem, 25vw, 25rem);
+  --center: 54%;
+  --nav-height: 75px;
+  position: relative;
+  color: #fff9fd;
+  isolation: isolate;
+}
+.celeste [hidden] { display: none !important; }
+.celeste :is(h1,h2,h3,p,dl,dd,ol,ul) { margin: 0; padding: 0; }
+.celeste :is(h1,h2,h3) { text-shadow: none; background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+.celeste button, .story-link {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.celeste :focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.celeste button:disabled { opacity: .6; cursor: progress; }
+.celeste button:not(:disabled):hover, .celeste .story-link:hover { color: var(--gold); }
+.showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--width) 1fr auto;
+  grid-template-rows: 1fr auto auto 1fr;
+  min-height: max(570px, 100svh - var(--nav-height));
+  padding: 30px var(--side) 30px;
+  overflow: clip;
+  background: #100c20;
+}
+.sky, .halo, .model-view, .model-view > :is(canvas,img) { position: absolute; }
+.sky {
+  inset: 0 0 0;
+  background:
+    linear-gradient(0deg,#090715 0%,transparent 24%),
+    linear-gradient(90deg,#090716f5,#100c20d9 18%,#110e2340 37%,transparent 58%,#0c091526 72%,#0b0819dc 100%),
+    url(../celeste/abyss.webp) center / cover;
+  pointer-events: none;
+}
+.halo {
+  top: 43%;
+  left: var(--center);
+  width: min(60vw, 88svh);
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  opacity: .52;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(black 27%,#0008 59%,#0001 71%);
+}
+.model-view {
+  left: var(--center);
+  width: 64%;
+  transform: translateX(-50%);
+  inset-block: 0 0;
+  mask-image: linear-gradient(black 72%,#000d 81%,transparent 100%);
+}
+.model-view > :is(canvas,img) { inset: 0; height: 100%; width: 100%; object-fit: contain; }
+#vrmCanvas { cursor: grab; touch-action: pan-y pinch-zoom; }
+#vrmCanvas:active { cursor: grabbing; }
+#vrmCanvas:focus-visible { outline-offset: -4px; }
+/* Keep wide skirts, hands and flares out of the caption and outfit rails. */
+@media (min-width:851px) {
+  .showcase:not(.focused) .model-view {
+    max-height: 83vw;
+    margin-block: auto;
+  }
+  .showcase:not(.focused) .model-view > :is(canvas,img) {
+    mask-image: linear-gradient(90deg,transparent 14%,black 22% 82%,transparent 94%);
+  }
+}
+.stage-flares { pointer-events: none; }
+.starlight {
+  position: absolute;
+  inset: 0 auto 0 var(--center);
+  width: min(54vw, 88svh);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.starlight span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff4cd;
+  box-shadow: 0 0 6px #ffe5b5;
+  rotate: 45deg;
+  animation: glimmer 5s infinite ease-in-out;
+}
+.starlight span:nth-child(4n) {
+  width: 15px;
+  height: 22px;
+  rotate: none;
+  clip-path: polygon(50% 0,60% 41%,100% 50%,60% 59%,50% 100%,40% 59%,0 50%,40% 41%);
+}
+@keyframes glimmer {
+  0%,100% { opacity: .25; translate: 0 8px; }
+  50% { opacity: 1; translate: 0 -8px; }
+}
+#loading {
+  position: absolute;
+  inset: auto 50% 20% auto;
+  transform: translateX(50%);
+  color: white;
+  background: #130f24ed;
+  border-block: 1px solid #e2c081aa;
+  padding: .65rem 1.4rem;
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+}
+.identity,.voice,.wardrobe { position: relative; }
+.identity { grid-area: 2 / 1; }
+.rarity {
+  font: 1.36rem/1.25 Georgia, serif;
+  color: var(--gold);
+  letter-spacing: .14em;
+  text-shadow: 0 0 14px #ffb65b69;
+}
+.celeste h1 {
+  font: 400 clamp(5.6rem, 7.55vw, 8rem)/1.05 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.045em;
+  margin: .03em 0 .09em -.04em;
+  text-shadow: 0 0 40px #c8acff73;
+}
+.epithet,.wardrobe h2,.eyebrow,.module-label {
+  text-transform: uppercase;
+  color: var(--gold);
+  font: 500 clamp(.78rem, 1.02vw, 1rem)/1.6 system-ui,sans-serif;
+  letter-spacing: .21em;
+}
+.epithet { display: flex; align-items: center; gap: .9em; }
+.epithet::after,.wardrobe h2::before,.wardrobe h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right,#e9c581a6,transparent);
+}
+.biography { margin-block: clamp(22px,3.4svh,42px) 18px; }
+.biography p { color: var(--silver); font-size: clamp(1rem,1.14vw,1.15rem); line-height: 1.65; max-width: 34ch; }
+.biography dl { margin-top: 1.5rem; }
+.biography dl div, .celeste .module dl div, .module-facts div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .64rem 0;
+  border-bottom: 1px solid #d3c5ff26;
+}
+.biography dt,.module dt { font-weight: 400; color: #c3bad6; }
+.biography dt i { color: #c7adee; width: 1.6em; text-align: center; margin-right: .4em; }
+.biography dd { font-weight: 500; }
+.celeste .story-link {
+  display: flex;
+  gap: .8em;
+  align-items: center;
+  min-height: 44px;
+  color: #e0c7ff;
+}
+.story-link span { font-size: 1.35em; transition: translate .2s; }
+.story-link:hover span { translate: 4px; }
+.wardrobe { grid-area: 2 / 3 / 4; align-self: center; width: clamp(148px,13vw,220px); }
+.celeste .wardrobe h2 { display: flex; align-items: center; gap: .85rem; color: var(--gold); margin: 0 0 20px; }
+.wardrobe h2::before { transform: rotate(180deg); }
+#outfitPicker { display: grid; gap: clamp(12px,2svh,23px); }
+#outfitPicker button {
+  --cut: polygon(0 15px,15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%);
+  --tint: #9987ed;
+  height: clamp(128px,17.4svh,208px);
+  position: relative;
+  background: #cdbbff7a;
+  clip-path: var(--cut);
+  isolation: isolate;
+  transition: translate .25s;
+}
+#outfitPicker button[data-model="bodycon"] { --tint: #eb93d8; }
+#outfitPicker button[data-model="bunny"] { --tint: #85b1e0; }
+#outfitPicker button::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: radial-gradient(ellipse at 52% 76%,var(--tint),#251b3a 88%);
+  clip-path: var(--cut);
+}
+#outfitPicker img {
+  position: absolute;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  top: 2px;
+  left: 2px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  clip-path: var(--cut);
+}
+#outfitPicker span {
+  position: absolute;
+  inset: auto 2px 2px;
+  padding: 1.8em 0 .6em;
+  font-size: .93rem;
+  font-weight: 600;
+  background: linear-gradient(transparent,#100a22f5 70%);
+  clip-path: var(--cut);
+}
+#outfitPicker button:is(:hover,:focus-visible,[aria-pressed=true]) { background: var(--gold); color: var(--gold); translate: -8px; }
+#outfitPicker button[aria-pressed=true]::before { inset: 3px; --tint: #e8ba6d; }
+#outfitPicker button:focus-visible { background: white; }
+#outfitPicker button[aria-pressed=true]::after {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 35px;
+  height: 35px;
+  text-align: right;
+  padding-right: 5px;
+  clip-path: polygon(0 0,100% 0,100% 100%);
+  background: var(--gold);
+  color: #181120;
+  font-weight: bold;
+}
+.voice { grid-area: 3 / 1; margin-top: clamp(24px,4svh,60px); }
+.voice-controls,.view-tools,.story-tools { display: flex; align-items: center; }
+.celeste button { min-width: 42px; min-height: 44px; }
+.voice-controls { font-size: .87rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--silver); }
+#speak {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 50px;
+  gap: .72em;
+  background: linear-gradient(105deg,#ffe8b8,#e5bf81);
+  color: #25172b;
+  font-weight: 650;
+  font-size: 1rem;
+  clip-path: polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
+}
+#speak:hover,#speak:focus-visible { background: white; color: #160f23; }
+.wave { display: flex; align-items: center; gap: 2px; height: 22px; }
+.wave b { color: inherit; width: 2px; background: currentColor; }
+#speak.playing .wave b { animation: sound .48s alternate infinite ease-in-out; }
+@keyframes sound { to { transform: scaleY(.28); } }
+#transcript { padding-top: .85rem; min-height: 5.6em; color: #f1e9ff; font: italic 1.08rem/1.45 Georgia, serif; }
+.viewer {
+  position: absolute;
+  bottom: 3.7%;
+  left: var(--center);
+  transform: translateX(-50%);
+  text-align: center;
+}
+.view-tools {
+  gap: .45rem;
+  background: linear-gradient(110deg,#171325ef,#211733ee);
+  padding: 4px 12px;
+  border-block: 1px solid #d6c4fc66;
+  box-shadow: 0 8px 48px #0d081599;
+}
+.view-tools button { color: #f6efff; font-size: 1.12rem; }
+.view-tools button[aria-pressed=true] { color: var(--gold); }
+#pose { white-space: nowrap; padding-inline: .6rem 1rem; border-right: 1px solid #dfcff53d; font-size: .96rem; }
+#pose i { margin-right: .4em; }
+.celeste .hint { color: #dcd2ec; margin-top: .75em; font-size: .85rem; letter-spacing: .06em; }
+.hint i { margin-right: .4em; }
+.focused :is(.wardrobe,.identity,.voice,.hint),.reading :is(.identity,.voice) { visibility: hidden; }
+.focused { --center: 50%; }
+.focused .model-view { width: 100%; }
+.focused .view-tools { background: #100d21ad; padding: 0; }
+.focused .view-tools button:not(#focus) { display: none; }
+.focused .viewer { left: auto; right: var(--side); transform: none; }
+.ground:not(.full) .model-view { mask-image: none; }
+#framing:disabled { cursor: help; }
+.glowing #vrmCanvas { filter: brightness(1.07) drop-shadow(0 0 14px #ceacffb8); }
+.full .model-view { bottom: 125px; mask-image: none; }
+#stories { max-width: 48rem; margin: auto; padding: 2rem; }
+#stories section { padding: 1.5rem 0; }
+#stories h2 { font: 2.2rem/1.1 Georgia,serif; margin-block: .5rem 1.3rem; }
+#stories p:not(.eyebrow) { line-height: 1.6; margin-bottom: .8rem; color: var(--silver); }
+#stories a { color: #ffd5a8; }
+.celeste .module { border-top: 1px solid #d5b5ff52; padding-top: 1.25rem; margin-top: 1.4rem; }
+.celeste .module-label { font-size: .8rem; color: var(--gold); margin-bottom: .6rem; }
+.module li,.module dl div { display: flex; gap: 1rem; }
+.module-key,.module-diamond,.module-links span { color: var(--gold); font-size: .8rem; min-width: 4rem; display: inline-block; }
+.module-bond-bar { width: 100%; }
+.module-monogram { display: none; }
+.celeste .module-decode { border: 1px solid var(--gold); color: var(--gold); padding-inline: 1.4rem; }
+.reading #stories {
+  position: absolute;
+  inset: 2rem auto 2rem calc(var(--side) - 1.5rem);
+  width: min(38vw,30rem);
+  background: #100d21f5;
+  padding: 0 1.5rem;
+  border-block: 1px solid #edd6a99c;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.story-tools { position: sticky; top: 0; z-index: 1; background: #100d21; color: var(--gold); padding-top: .6rem; }
+#close { margin-left: auto; }
+@media (max-width:1100px) {
+  .celeste { --side: 3vw; --width: 17rem; --center: 55%; }
+  .celeste h1 { font-size: 5rem; }
+  .voice-controls button:not(#speak) { min-width: 36px; }
+  .wave { display: none; }
+  .wardrobe { width: 135px; }
+  #outfitPicker button { height: 136px; }
+  #outfitPicker span { font-size: .8rem; }
+  .focused { --center: 50%; }
+}
+@media (min-width:851px) and (max-height:850px) {
+  .showcase { padding-block: 22px; }
+  .celeste h1 { font-size: clamp(4.6rem, 11svh, 6rem); }
+  .biography { margin: 1rem 0 .45rem; }
+  .biography dl { margin-top: .8rem; }
+  .biography dl div { padding: .42rem 0; }
+  .voice { margin-top: 1rem; }
+  #transcript { font-size: 1rem; }
+  .viewer { bottom: 2.5%; }
+  .full .model-view { bottom: 114px; }
+}
+@media (max-width:850px) {
+  .celeste { --side: 5vw; --center: 40%; }
+  .showcase { display: block; height: calc(100svh - var(--nav-height)); min-height: 598px; padding-top: 14px; }
+  .biography { display: none; }
+  .nameplate { display: inline-block; }
+  .celeste h1 { font-size: clamp(3rem,10vw,4rem); }
+  .epithet,.celeste .wardrobe h2 { font-size: .67rem; letter-spacing: .16em; }
+  .epithet::after { display: none; }
+  .rarity { font-size: .92rem; }
+  .celeste .story-link { position: absolute; top: 0; right: 0; font-size: .88rem; gap: .45em; }
+  .story-link span { display: none; }
+  .wardrobe { position: absolute; right: var(--side); width: clamp(78px,21vw,122px); top: calc(50% - 40px); transform: translateY(-50%); }
+  .celeste .wardrobe h2 { margin-bottom: .5rem; gap: .25rem; }
+  #outfitPicker { gap: 10px; }
+  #outfitPicker button { height: clamp(85px,12.4svh,136px); --cut: polygon(0 8px,8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%); }
+  #outfitPicker span { font-size: .75rem; line-height: 1.08; padding: 1.5em .15rem .36rem; }
+  #outfitPicker button[aria-pressed=true]::after { width: 24px; height: 24px; font-size: .75rem; padding-right: 2px; }
+  #outfitPicker button:is(:hover,:focus-visible,[aria-pressed=true]) { translate: -3px; }
+  .sky { background-image: linear-gradient(0deg,#090715 6%,transparent 40%,#100c2077 100%),url(../celeste/abyss.webp); }
+  .halo { width: min(116vw,70svh); top: 44%; }
+  .starlight { width: 78vw; inset-block: 15% 26%; }
+  .model-view { width: 91%; inset-block: 92px 148px; }
+  .showcase:not(.focused) .model-view > :is(canvas,img) {
+    mask-image: linear-gradient(90deg,black 76%,transparent 88%);
+  }
+  .full .model-view { bottom: 187px; }
+  .viewer { bottom: 140px; left: 50%; }
+  .view-tools { padding: 1px 8px; gap: .32rem; }
+  .hint { display: none; }
+  .voice { position: absolute; bottom: 0; height: 126px; left: 50%; transform: translateX(-50%); width: min(90%,400px); }
+  .voice-controls button:not(#speak) { min-width: 44px; }
+  #speak { height: 44px; }
+  #transcript { font-size: 1rem; text-align: center; line-height: 1.32; padding-top: .6rem; }
+  .focused { --center: 50%; }
+  .focused .viewer { bottom: 20px; left: auto; }
+  .focused .model-view { inset-block: 0 70px; }
+  .reading #stories { inset: 1rem 3vw 1rem; width: auto; }
+}
+@media (max-width:365px) {
+  .celeste .story-link { font-size: .8rem; }
+  .celeste .story-link i { display: none; }
+  #transcript { font-size: .94rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .celeste *, .celeste *::before, .celeste *::after { animation: none !important; transition: none !important; }
+}

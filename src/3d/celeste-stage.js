@@ -154,6 +154,8 @@ export class CelesteStage {
   constructor(canvas, opts = {}) {
     this.canvas = canvas;
     this.onProgress = opts.onProgress ?? null;
+    this.mouth = null;
+    this.orbit = 0;
 
     this.vrm = null;
     this.mixer = null;
@@ -202,7 +204,7 @@ export class CelesteStage {
     // Hazard tape as scene geometry rather than a DOM overlay, so it takes
     // perspective and one band crosses in front of the model while the other
     // passes behind her.
-    this.cautionBands = new CautionBands(
+    this.cautionBands = opts.bands === false ? null : new CautionBands(
       this.scene,
       this.renderer.capabilities.getMaxAnisotropy(),
       this.lookTarget,
@@ -275,6 +277,10 @@ export class CelesteStage {
       );
     });
 
+    if (this._disposed) {
+      VRMUtils.deepDispose(gltf.scene);
+      throw new Error('Stage closed');
+    }
     const vrm = gltf.userData.vrm;
     if (!vrm) throw new Error('VRMLoaderPlugin did not attach a VRM to gltf.userData.vrm');
 
@@ -318,6 +324,7 @@ export class CelesteStage {
     this.vrm = vrm;
 
     await this._loadIdleClip(vrm);
+    if (this._disposed) throw new Error('Stage closed');
 
     // Both of these read state that only exists by now: the expression index
     // needs this.vrm (assigned just above), and the dev panel enumerates the
@@ -363,6 +370,7 @@ export class CelesteStage {
   }
 
   _startLoop() {
+    if (this._raf !== null) return;
     const tick = () => {
       this._raf = requestAnimationFrame(tick);
       // Clamp: a backgrounded tab's first frame back can report a huge
@@ -378,6 +386,7 @@ export class CelesteStage {
       // reason: after the mixer so the clip does not overwrite it, before
       // vrm.update() so it reaches the raw skeleton this frame.
       this.idleLife?.update(dt);
+      this.mouth?.(this.vrm?.expressionManager, dt);
 
       // Ease the root toward its target BEFORE vrm.update(), so the spring
       // bones simulate against the root they are actually attached to this
@@ -419,7 +428,10 @@ export class CelesteStage {
     const elevRad = this.cameraElevation * (Math.PI / 180);
     const y = this.lookTarget.y + Math.sin(elevRad) * distance;
     const r = Math.cos(elevRad) * distance;
-    this.camera.position.set(this.lookTarget.x, y, this.lookTarget.z + r);
+    this.camera.position.set(
+      this.lookTarget.x + r * Math.sin(this.orbit), y,
+      this.lookTarget.z + r * Math.cos(this.orbit),
+    );
     this.camera.up.copy(this.cameraUp);
     this.camera.lookAt(this.lookTarget);
   }
@@ -786,7 +798,9 @@ export class CelesteStage {
       if (pose) this.setPose(pose);
       return true;
     } catch (e) {
+      if (this._disposed) return false;
       console.error(`[stage] model "${next}" failed to load:`, e);
+      this._unloadModel();
       // Put the previous one back rather than leaving an empty stage.
       try {
         await this.load(previousKey);
@@ -810,6 +824,8 @@ export class CelesteStage {
    * stopAllAction alone leaves them bound and the old rig reachable.
    */
   _unloadModel() {
+    if (this._raf !== null) cancelAnimationFrame(this._raf);
+    this._raf = null;
     if (this.mixer) {
       this.mixer.stopAllAction();
       if (this.vrm) this.mixer.uncacheRoot(this.vrm.scene);
@@ -828,6 +844,9 @@ export class CelesteStage {
     }
 
     this.idleLife = null;
+    this._devPanel?.dispose();
+    this._devPanel = null;
+    this._windBaseline = null;
     this._expressionIndex = null;
     this._appliedExpressions = [];
     this.rootBaseline = null;
@@ -838,8 +857,8 @@ export class CelesteStage {
   }
 
   dispose() {
-    if (this._raf !== null) cancelAnimationFrame(this._raf);
     window.removeEventListener('resize', this._onResize);
+    this._disposed = true;
     this._unloadModel();
     this.cautionBands?.dispose();
     this.flares?.dispose();
