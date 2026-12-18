@@ -10,11 +10,13 @@
  *   - /api/micro-gfx            → headless PNG render of the micro-gfx generator
  *   - /api/twitch-live          → whykusanagi live/offline status
  *   - /api/subathon             → subathon sub points (celeste_tts_bot + offline adjustment)
+ *   - /api/celeste/models/:id   → private R2 model grants and streaming
  *   - /api/health               → health check
  * (favicon is handled by Pages `_redirects`.)
  */
 
 import { handleCountdownPresets, handleCountdownGenerate } from './lib/countdown-api.js';
+import { handleCelesteModel } from './lib/celeste-models.js';
 import { handleRender } from './lib/render-api.js';
 import { handleTwitchLive } from './lib/twitch-live.js';
 import { handleSubathon } from './lib/subathon.js';
@@ -24,6 +26,9 @@ export default {
     try {
       const url = new URL(request.url);
 
+      if (url.pathname.startsWith('/api/celeste/models/')) {
+        return await handleCelesteModel(request, env);
+      }
       if (url.pathname === '/api/countdown/presets') {
         return handleCountdownPresets(request);
       }

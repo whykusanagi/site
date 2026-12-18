@@ -1,16 +1,4 @@
 /**
- * Unity VRMs are large, so only fetch the selected outfit. The stage releases
- * the previous model before loading a replacement. The hash in each filename
- * keeps the CDN and local preview on the same revision.
- */
-function base() {
-  const host = typeof window === 'undefined' ? '' : window.location.hostname;
-  return ['localhost', '127.0.0.1'].includes(host)
-    ? '/models/'
-    : 'https://s3.whykusanagi.xyz/models/';
-}
-
-/**
  * `key` is what gets persisted, so renaming one silently resets a visitor's
  * choice. `label` is what they read.
  */
@@ -47,8 +35,22 @@ export const modelKeys = () => Object.keys(MODELS);
 export const normalizeModel = (key) =>
   (typeof key === 'string' && Object.hasOwn(MODELS, key) ? key : DEFAULT_MODEL);
 
-export function modelUrl(key) {
-  return base() + MODELS[normalizeModel(key)].file;
+// Only loopback development serves local files. Never fall back to public
+// storage when a grant or the private stream is unavailable.
+export async function modelUrl(key) {
+  const id = normalizeModel(key);
+  if (['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname)) {
+    return '/models/' + MODELS[id].file;
+  }
+  const path = '/api/celeste/models/' + id;
+  const response = await fetch(path, {
+    method: 'POST', mode: 'same-origin', credentials: 'same-origin',
+    cache: 'no-store', redirect: 'error',
+  });
+  if (!response.ok) throw new Error('Model grant unavailable (' + response.status + ')');
+  const { url } = await response.json();
+  if (typeof url !== 'string' || !url.startsWith(path + '?')) throw new Error('Invalid model grant');
+  return url;
 }
 
 export const modelLabel = (key) => MODELS[normalizeModel(key)].label;

@@ -214,9 +214,11 @@ export class CelesteStage {
     const loader = new GLTFLoader();
     loader.register((parser) => new VRMLoaderPlugin(parser));
 
+    const url = await modelUrl(this.modelKey);
+    if (this._disposed) throw new Error('Stage closed');
     const gltf = await new Promise((resolve, reject) => {
       loader.load(
-        modelUrl(this.modelKey),
+        url,
         resolve,
         (event) => {
           if (this.onProgress && event.lengthComputable) {
@@ -758,15 +760,15 @@ export class CelesteStage {
       this._unloadModel();
       await this.load(next);
       return true;
-    } catch (e) {
+    } catch {
       if (this._disposed) return false;
-      console.error(`[stage] model "${next}" failed to load:`, e);
+      console.error(`[stage] model "${next}" failed to load`);
       this._unloadModel();
       // Put the previous one back rather than leaving an empty stage.
       try {
         await this.load(previousKey);
-      } catch (inner) {
-        console.error('[stage] could not restore the previous model:', inner.message);
+      } catch {
+        console.error('[stage] could not restore the previous model');
       }
       return false;
     } finally {
