@@ -6,7 +6,7 @@
 //
 //   npm run theme:sync && npm run sitemap && npm run feed && npm test
 //
-// For every tracked .html/.js/.mjs file it rewrites corrupted-theme/@<old>/
+// For every tracked .html/.js/.mjs/.css file it rewrites corrupted-theme/@<old>/
 // to the canonical version and refreshes any integrity="sha384-…" that sits
 // on a theme artifact with the hash of the bytes the CDN actually serves.
 // It fetches every referenced artifact first and writes nothing if one is
@@ -25,7 +25,7 @@ const version = (pkg.dependencies?.['@whykusanagi/corrupted-theme']
   ?? pkg.devDependencies?.['@whykusanagi/corrupted-theme']).replace(/^[\^~]/, '');
 
 const REF = /corrupted-theme\/@([0-9.]+)\/([^"'\s)<]+)/g;
-const files = execSync('git ls-files -- "*.html" "*.js" "*.mjs"', { encoding: 'utf8' })
+const files = execSync('git ls-files -- "*.html" "*.js" "*.mjs" "*.css"', { encoding: 'utf8' })
   .split('\n').filter(Boolean)
   .map((f) => [f, readFileSync(f, 'utf8')])
   .filter(([, s]) => s.includes('corrupted-theme/@'));

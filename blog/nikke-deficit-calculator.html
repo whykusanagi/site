@@ -1,137 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>NIKKE CP Deficit Calculator & Stat Penalty Guide</title>
-    <meta name="description" content="Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy." />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/nikke-deficit-calculator">
-    <meta property="og:title" content="NIKKE CP Deficit Calculator &amp; Stat Penalty Guide">
-    <meta property="og:description" content="Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=1699430890&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=NIKKE%20CP%20Deficit%20Calculator%20%26%20Stat%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/nikke-deficit-calculator">
-    <meta name="twitter:title" content="NIKKE CP Deficit Calculator &amp; Stat Penalty Guide">
-    <meta name="twitter:description" content="Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=1699430890&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=NIKKE%20CP%20Deficit%20Calculator%20%26%20Stat%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-    <meta name="twitter:creator" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/nikke-deficit-calculator" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>NIKKE CP Deficit Calculator &amp; Stat Penalty Guide</title>
+<meta name="description" content="Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/nikke-deficit-calculator">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/nikke-deficit-calculator">
+<meta property="og:title" content="NIKKE CP Deficit Calculator &amp; Stat Penalty Guide">
+<meta property="og:description" content="Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/nikke-deficit-calculator">
+<meta name="twitter:title" content="NIKKE CP Deficit Calculator &amp; Stat Penalty Guide">
+<meta name="twitter:description" content="Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2025-11-27">
+<meta property="article:modified_time" content="2026-08-08">
+<meta property="article:section" content="Games">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "NIKKE CP Deficit Calculator & Stat Penalty Guide",
-      "description": "Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2025-11-27",
-      "dateModified": "2026-08-08",
-      "image": "https://s3.whykusanagi.xyz/art/measuring_transparent.png",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/nikke-deficit-calculator",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "NIKKE Deficit Calculator", "item": "https://whykusanagi.xyz/blog/nikke-deficit-calculator" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NIKKE CP Deficit Calculator & Stat Penalty Guide",
+          "item": "https://whykusanagi.xyz/blog/nikke-deficit-calculator"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/nikke-deficit-calculator#page",
+      "url": "https://whykusanagi.xyz/blog/nikke-deficit-calculator",
+      "name": "NIKKE CP Deficit Calculator & Stat Penalty Guide",
+      "description": "Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/nikke-deficit-calculator#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/nikke-deficit-calculator#article",
+      "headline": "NIKKE CP Deficit Calculator: Accurate Stat Penalty Calculations",
+      "description": "Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.",
+      "url": "https://whykusanagi.xyz/blog/nikke-deficit-calculator",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Games",
+      "datePublished": "2025-11-27",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/nikke-deficit-calculator#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-    </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Games</div><h1 class="ct-title">NIKKE CP Deficit Calculator: Accurate Stat Penalty Calculations</h1><p class="ct-dek">A production-ready, self-contained calculator with 99.5% accuracy using piecewise functions and lookup tables</p><time class="ct-dateline" datetime="2025-11-27">2025-11-27</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a><span>Updated <time datetime="2026-08-08">2026-08-08</time></span></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">What Is CP Deficit and Why It Matters</a><a href="#part3">How the Calculator Works</a><a href="#part4">Key Features</a><a href="#part5">Data-Driven Accuracy</a><a href="#part6">Corrupted Theme Integration</a><a href="#part7">Usage</a><a href="#part8">Technical Architecture</a><a href="#part9">Open Source & Reproducibility</a><a href="#part10">Sources</a><a href="#part11">Ask Celeste</a></details>
 
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">Gamer-Tech Lifestyle</p>
-          <h1>NIKKE CP Deficit Calculator: Accurate Stat Penalty Calculations</h1>
-          <p class="meta">A production-ready, self-contained calculator with 99.5% accuracy using piecewise functions and lookup tables</p>
-          <p class="meta"><strong>Last updated:</strong> November 27, 2025</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li><strong>Self-contained calculator</strong> for NIKKE CP deficit and stat penalty calculations</li>
             <li><strong>99.5% accuracy</strong> (R² = 0.995062) using piecewise function with lookup tables</li>
             <li><strong>501 data points</strong> included in repository for reproducibility and future model refinement</li>
             <li><strong>Beautiful UI</strong> integrated with corrupted-theme glassmorphic design system</li>
             <li><strong>Production-ready</strong> for deployment on nikkers.gg with no external dependencies</li>
           </ul>
-        </section>
 
-        <section>
-          <div style="text-align: center; margin: 2rem 0;">
-            <img src="https://s3.whykusanagi.xyz/art/measuring_transparent.png" alt="NIKKE CP Deficit Calculator" style="max-width: 100%; height: auto; border-radius: 8px;" />
-          </div>
-          <h2>What Is CP Deficit and Why It Matters</h2>
-          <p>In Goddess of Victory: NIKKE, Combat Power (CP) determines your team's effectiveness in battle. When your Team CP is lower than the Stage CP (recommended CP for a stage), you receive a stat penalty that reduces your damage output, survivability, and overall performance.</p>
-          <p>The CP Deficit Calculator helps players understand exactly how much penalty they'll face at different deficit levels, allowing for better team composition decisions and resource allocation.</p>
-          <p><strong>CP Deficit Formula:</strong></p>
-          <pre><code>CP Deficit = max(0, Stage CP - Team CP) / Stage CP</code></pre>
-        </section>
+          <details class="article-media"><summary>View the original illustration <small>· 0.9 MB</small></summary>
+            <img loading="lazy" decoding="async" width="2048" height="1511" src="https://s3.whykusanagi.xyz/art/measuring_transparent.png" alt="">
+          </details>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">What Is CP Deficit and Why It Matters</h2></div>
+          <p class="ct-p">In Goddess of Victory: NIKKE, Combat Power (CP) determines your team's effectiveness in battle. When your Team CP is lower than the Stage CP (recommended CP for a stage), you receive a stat penalty that reduces your damage output, survivability, and overall performance.</p>
+          <p class="ct-p">The CP Deficit Calculator helps players understand exactly how much penalty they'll face at different deficit levels, allowing for better team composition decisions and resource allocation.</p>
+          <p class="ct-p"><strong>CP Deficit Formula:</strong></p>
+          <pre tabindex="0"><code>CP Deficit = max(0, Stage CP - Team CP) / Stage CP</code></pre>
 
-        <section>
-          <h2>How the Calculator Works</h2>
-          <p>The calculator uses a sophisticated <strong>piecewise function</strong> that combines lookup tables with power law formulas for maximum accuracy across all deficit ranges:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">How the Calculator Works</h2></div>
+          <p class="ct-p">The calculator uses a sophisticated <strong>piecewise function</strong> that combines lookup tables with power law formulas for maximum accuracy across all deficit ranges:</p>
+          <ul class="ct-list">
             <li><strong>Low Range (&lt; 1% deficit)</strong>: Lookup table handles the initial jump (5% penalty at 0.01% deficit) with binary search and linear interpolation</li>
             <li><strong>Main Range (1% - 48% deficit)</strong>: Power law formula with optimized coefficients (R² = 0.995062)</li>
             <li><strong>High Range (&gt; 48% deficit)</strong>: Lookup table for accuracy at extreme values</li>
           </ul>
-          <p><strong>Stat Penalty Formula (Main Range):</strong></p>
-          <pre><code>Stat Penalty = a × CP_Deficit^b
+          <p class="ct-p"><strong>Stat Penalty Formula (Main Range):</strong></p>
+          <pre tabindex="0"><code>Stat Penalty = a × CP_Deficit^b
 where a = 1.0399570265430915
       b = 0.478827201593444</code></pre>
-          <p>The calculator automatically loads a lookup table with 501 data points covering 0.00% to 49.91% CP deficit. If the lookup table fails to load, it gracefully falls back to the power law formula.</p>
-        </section>
+          <p class="ct-p">The calculator automatically loads a lookup table with 501 data points covering 0.00% to 49.91% CP deficit. If the lookup table fails to load, it gracefully falls back to the power law formula.</p>
 
-        <section>
-          <h2>Key Features</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">Key Features</h2></div>
+          <ul class="ct-list">
             <li><strong>Real-Time Calculations</strong>: Updates automatically as you type, with instant visual feedback</li>
             <li><strong>Color-Coded Results</strong>: Green (low deficit), Yellow (minor), Orange (moderate), Red (severe) with pulse animation</li>
             <li><strong>Input Validation</strong>: Validates CP values and provides clear error messages</li>
@@ -140,101 +211,98 @@ where a = 1.0399570265430915
             <li><strong>Modular Architecture</strong>: Core logic separated into reusable JavaScript class</li>
             <li><strong>Error Handling</strong>: Graceful error handling for edge cases and network failures</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Data-Driven Accuracy</h2>
-          <p>The calculator includes a complete dataset of 501 CP deficit and stat penalty data points (0.00% to 49.91% deficit). This dataset is self-contained in the repository and can be used to rebuild or refine the model in the future.</p>
-          <p><strong>Model Performance:</strong></p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">Data-Driven Accuracy</h2></div>
+          <p class="ct-p">The calculator includes a complete dataset of 501 CP deficit and stat penalty data points (0.00% to 49.91% deficit). This dataset is self-contained in the repository and can be used to rebuild or refine the model in the future.</p>
+          <p class="ct-p"><strong>Model Performance:</strong></p>
+          <ul class="ct-list">
             <li><strong>R² Score</strong>: 0.995062 (99.5% variance explained)</li>
             <li><strong>RMSE</strong>: Optimized for the main range (1% - 48% deficit)</li>
             <li><strong>Data Points</strong>: 501 points covering the most common deficit range</li>
             <li><strong>Reproducibility</strong>: All data files included for future model refinement</li>
           </ul>
-          <p>The piecewise function provides excellent accuracy across all deficit ranges, with lookup tables ensuring precision at the edges where power law formulas may have slight variance.</p>
-        </section>
+          <p class="ct-p">The piecewise function provides excellent accuracy across all deficit ranges, with lookup tables ensuring precision at the edges where power law formulas may have slight variance.</p>
 
-        <section>
-          <h2>Corrupted Theme Integration</h2>
-          <p>The calculator is integrated with the <a href="https://github.com/whykusanagi/corrupted-theme" target="_blank" rel="noopener">corrupted-theme</a> design system for a consistent, glassmorphic UI that matches nikkers.gg. The design features:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">Corrupted Theme Integration</h2></div>
+          <p class="ct-p">The calculator is integrated with the <a href="https://github.com/whykusanagi/corrupted-theme" target="_blank" rel="noopener">corrupted-theme</a> design system for a consistent, glassmorphic UI that matches nikkers.gg. The design features:</p>
+          <ul class="ct-list">
             <li><strong>Glassmorphic Design</strong>: Frosted glass effects with backdrop blur</li>
             <li><strong>Video Background</strong>: Optional animated background (can be disabled)</li>
             <li><strong>Responsive Layout</strong>: Mobile-first design that works on all devices</li>
             <li><strong>Color System</strong>: Integrated color coding for deficit levels</li>
             <li><strong>Animations</strong>: Smooth transitions and pulse effects for high deficits</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Usage</h2>
-          <p>Using the calculator is simple:</p>
-          <ol>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">07</span><h2 class="ct-section-t" id="part7">Usage</h2></div>
+          <p class="ct-p">Using the calculator is simple:</p>
+          <ol class="ct-list">
             <li><strong>Enter Stage CP</strong>: The recommended CP for the stage you're attempting</li>
             <li><strong>Enter Team CP</strong>: Your actual team's total CP</li>
             <li><strong>View Results</strong>: The calculator automatically displays:
-              <ul>
+              <ul class="ct-list">
                 <li>CP Deficit (as a percentage)</li>
                 <li>Stat Penalty (calculated with color coding)</li>
               </ul>
             </li>
           </ol>
-          <p>The calculator works offline after the initial load, with all data files included in the repository. No build step is required—just open <code>index.html</code> in any modern web browser.</p>
-        </section>
+          <p class="ct-p">The calculator works offline after the initial load, with all data files included in the repository. No build step is required—just open <code>index.html</code> in any modern web browser.</p>
 
-        <section>
-          <h2>Technical Architecture</h2>
-          <p>The calculator uses a modular, object-oriented architecture:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">08</span><h2 class="ct-section-t" id="part8">Technical Architecture</h2></div>
+          <p class="ct-p">The calculator uses a modular, object-oriented architecture:</p>
+          <ul class="ct-list">
             <li><strong>CPDeficitCalculator Class</strong>: Core logic for validation, calculations, and color coding</li>
             <li><strong>UI Controller</strong>: DOM event handling and input/output management</li>
             <li><strong>Lookup Table Loader</strong>: Asynchronous loading of 501 data points</li>
             <li><strong>Error Handling</strong>: Graceful fallbacks if lookup table fails to load</li>
           </ul>
-          <p>All code follows modern JavaScript standards (ES6+), with comprehensive unit tests ensuring reliability. The project is production-ready and optimized for deployment on nikkers.gg.</p>
-        </section>
+          <p class="ct-p">All code follows modern JavaScript standards (ES6+), with comprehensive unit tests ensuring reliability. The project is production-ready and optimized for deployment on nikkers.gg.</p>
 
-        <section>
-          <h2>Open Source & Reproducibility</h2>
-          <p>The calculator is fully open source with all data files included in the repository. This means:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">09</span><h2 class="ct-section-t" id="part9">Open Source & Reproducibility</h2></div>
+          <p class="ct-p">The calculator is fully open source with all data files included in the repository. This means:</p>
+          <ul class="ct-list">
             <li><strong>Reproducible Results</strong>: Anyone can verify the calculations using the included dataset</li>
             <li><strong>Future Refinement</strong>: The dataset can be used to rebuild or refine the model as new data becomes available</li>
             <li><strong>Transparency</strong>: All formulas, coefficients, and data points are documented and accessible</li>
             <li><strong>Community Contributions</strong>: Contributions welcome for improvements, bug fixes, and feature additions</li>
           </ul>
-          <p>See the <a href="https://github.com/whykusanagi/nikke_deficit_calculator" target="_blank" rel="noopener">GitHub repository</a> for full documentation, deployment guides, and contribution guidelines.</p>
-        </section>
+          <p class="ct-p">See the <a href="https://github.com/whykusanagi/nikke_deficit_calculator" target="_blank" rel="noopener">GitHub repository</a> for full documentation, deployment guides, and contribution guidelines.</p>
 
-        <section>
-          <h2>Sources</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">10</span><h2 class="ct-section-t" id="part10">Sources</h2></div>
+          <ul class="ct-list">
             <li><a href="https://github.com/whykusanagi/nikke_deficit_calculator" target="_blank" rel="noopener">nikke_deficit_calculator repository</a></li>
             <li><a href="https://github.com/whykusanagi/corrupted-theme" target="_blank" rel="noopener">corrupted-theme design system</a></li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> How accurate is this calculator compared to in-game values?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">11</span><h2 class="ct-section-t" id="part11">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> How accurate is this calculator compared to in-game values?<br>
           <strong>A:</strong> The calculator achieves 99.5% accuracy (R² = 0.995062) in the main range (1% - 48% deficit) using a dataset of 501 data points. However, I recommend using it as a guideline and adjusting your team composition based on your in-game experience, as game mechanics may have hidden factors or special modifiers.</p>
-          <p><strong>Q:</strong> Can I use this calculator offline?<br>
+          <p class="ct-p"><strong>Q:</strong> Can I use this calculator offline?<br>
           <strong>A:</strong> Yes! After the initial load, the calculator works completely offline. All data files are included in the repository, so you can download it and use it without an internet connection.</p>
-          <p><strong>Q:</strong> Will this work if the game updates and changes the stat penalty formula?<br>
+          <p class="ct-p"><strong>Q:</strong> Will this work if the game updates and changes the stat penalty formula?<br>
           <strong>A:</strong> The calculator includes the full dataset (501 data points) in the repository, so you can rebuild or refine the model if game mechanics change. The model fitting scripts are included for this purpose.</p>
-        </section>
 
-        <section class="cta-grid">
+        <div class="cta-grid">
           <a class="btn" href="https://github.com/whykusanagi/nikke_deficit_calculator" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn" href="../tools">Browse Tech Tools</a>
-          <a class="btn" href="../links#discord">Join Community</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+          <a class="btn" href="/tools">Browse Tech Tools</a>
+          <a class="btn" href="/links#discord">Join Community</a>
+        </div>
+      </div>
+ <p class="project-link"><a href="/tools#nikke_deficit_calculator">Explore nikke_deficit_calculator and related tools</a></p>
+<div class="ct-post-foot"><a href="/blog/nikke-tierlist-api"><small>← Next in archive</small>NIKKE Tierlist & Recommendation API</a><a href="/blog/nikke-coredust-breakpoints"><small>Previous in archive →</small>NIKKE Core Dust Breakpoints</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

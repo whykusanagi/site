@@ -1,43 +1,27 @@
 #!/usr/bin/env node
-/**
- * Pre-warms every render-API og:image so the first real crawler gets a cache
- * hit instead of paying the cold render. Run after deploy: npm run warm-og
- */
+/** After deployment, check each public social image against the released file. */
 import { readFileSync } from 'node:fs';
-import { indexablePages } from './lib/pages.mjs';
+import { indexablePages, ORIGIN } from './lib/pages.mjs';
 
 const urls = new Set();
-// indexablePages(), not allPages() — allPages() includes blog/_template.html,
-// whose og:image URL carries literal placeholders like [SEED] and
-// [BLOG%20POST%20TITLE]. fetch() percent-encodes those brackets instead of
-// throwing, so a cold render for a URL nobody will ever hit gets pinned in
-// cache for the full TTL. Do not broaden this back to allPages().
 for (const file of indexablePages()) {
   const html = readFileSync(file, 'utf8');
-  for (const m of html.matchAll(/content="(https:\/\/whykusanagi\.xyz\/api\/[^"]+)"/g)) {
-    urls.add(m[1].replace(/&amp;/g, '&'));
-  }
+  const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (!image?.startsWith(ORIGIN + '/assets/share/')) throw Error('Missing share image on ' + file);
+  urls.add(image);
 }
 
-let warm = 0;
-let cold = 0;
 for (const url of urls) {
-  const t0 = process.hrtime.bigint();
-  let res;
   try {
-    res = await fetch(url);
-    await res.arrayBuffer();
+    const res = await fetch(url);
+    if (!res.ok || !res.headers.get('content-type')?.startsWith('image/jpeg')) {
+      throw Error('Unexpected response ' + res.status);
+    }
+    const bytes = Buffer.from(await res.arrayBuffer());
+    if (!bytes.equals(readFileSync(new URL(url).pathname.slice(1)))) throw Error('Unexpected image bytes');
+    console.log('OK', url);
   } catch (err) {
-    // Keep going: one unreachable URL should not leave the rest of the cards
-    // cold, and the exit code still marks the run as failed.
-    console.log(`ERR ${err.message} ${url.slice(0, 100)}`);
+    console.error('ERR', url, err.message);
     process.exitCode = 1;
-    continue;
   }
-  const ms = Number(process.hrtime.bigint() - t0) / 1e6;
-  const slow = ms > 1000;
-  if (slow) cold++; else warm++;
-  console.log(`${res.ok ? 'ok ' : 'ERR'} ${Math.round(ms)}ms ${slow ? '(cold)' : ''} ${url.slice(0, 100)}`);
-  if (!res.ok) process.exitCode = 1;
 }
-console.log(`\n${urls.size} urls: ${warm} already warm, ${cold} rendered cold`);

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>whykusanagi blog</title>
+    <title>Corrupted Dispatch · whyKusanagi</title>
     <link>https://whykusanagi.xyz/blog/</link>
-    <description>Streams, digital art, NIKKE tools, the corrupted-theme design system, and Celeste.</description>
+    <description>Open-source releases, streaming tools, game guides and security research by Celeste.</description>
     <language>en</language>
     <atom:link href="https://whykusanagi.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -42,7 +42,7 @@
       <description>Celeste CLI v1.13.0 adds `celeste mcp install` (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime /mcp panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable ask tool, and a rebuilt TUI status line.</description>
     </item>
     <item>
-      <title>Corrupted Theme 0.3.0: one home for the glitch libraries, deterministic render-to-video, and an LLM-readable surface</title>
+      <title>Corrupted Theme 0.3.0: One Home for the Glitch Libraries</title>
       <link>https://whykusanagi.xyz/blog/corrupted-theme-v030</link>
       <guid isPermaLink="true">https://whykusanagi.xyz/blog/corrupted-theme-v030</guid>
       <pubDate>Thu, 09 Jul 2026 00:00:00 GMT</pubDate>
@@ -84,14 +84,14 @@
       <description>CelesteOps is a local-first macOS control panel that shares one SQLite backlog with Claude, Codex, and Cursor over MCP — specs out of git, paired clients, signed releases.</description>
     </item>
     <item>
-      <title>Corrupted Theme 0.2.1: 14 new components, a real CDN, and security hardening</title>
+      <title>Corrupted Theme 0.2.1: 14 New Components and a Real CDN</title>
       <link>https://whykusanagi.xyz/blog/corrupted-theme-v021</link>
       <guid isPermaLink="true">https://whykusanagi.xyz/blog/corrupted-theme-v021</guid>
       <pubDate>Mon, 25 May 2026 00:00:00 GMT</pubDate>
       <description>Corrupted Theme 0.2.1 ships 14 new components, same-origin CDN distribution with SRI, a canonical data layer for cross-language consumers, a live demo site, and a CodeQL-driven security pass. A glassmorphic dark-mode design system built for production.</description>
     </item>
     <item>
-      <title>Celeste CLI v1.8: Grimoire Config, Code Graph, MCP Server, and Agentic AI</title>
+      <title>Celeste CLI v1.8: Code Graph, MCP Server, Agentic AI</title>
       <link>https://whykusanagi.xyz/blog/celeste-cli-v18</link>
       <guid isPermaLink="true">https://whykusanagi.xyz/blog/celeste-cli-v18</guid>
       <pubDate>Sat, 04 Apr 2026 00:00:00 GMT</pubDate>
@@ -119,7 +119,7 @@
       <description>Create custom NIKKE tier lists with drag-and-drop, color-coded tiers, and one-click PNG export. Free browser tool with all 164+ units at nikkers.cc.</description>
     </item>
     <item>
-      <title>Corrupted Theme Vortex: Interstellar-Style Black Hole Animation</title>
+      <title>Corrupted Theme Vortex: A Black Hole in CSS and Canvas</title>
       <link>https://whykusanagi.xyz/blog/corrupted-theme-vortex</link>
       <guid isPermaLink="true">https://whykusanagi.xyz/blog/corrupted-theme-vortex</guid>
       <pubDate>Sun, 01 Mar 2026 00:00:00 GMT</pubDate>

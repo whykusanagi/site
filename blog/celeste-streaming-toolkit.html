@@ -1,142 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live</title>
-    <meta name="description" content="Meet Celeste on Twitch and TikTok Live. She reacts to gifts with animated overlays, runs daily gacha reminders, catches duplicate links, monitors cross-channel drama, and entertains with chroma-keyed animations." />
-    <meta name="keywords" content="celeste ai vtuber, ai vtuber twitch, ai tiktok live bot, vtuber entertainer ai, ai streamer bot, twitch channel points ai bot, tiktok live overlay gifts, vtuber chroma animation stream, ai chat bot twitch tiktok, celeste whykusanagi, vtuber tiktok live reactions, ai stream companion bot, gacha daily reminder bot, cross channel twitch monitor" />
-    <meta name="author" content="Celeste" />
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/celeste-streaming-toolkit" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/celeste-streaming-toolkit">
-    <meta property="og:title" content="Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live">
-    <meta property="og:description" content="Celeste entertains on Twitch and TikTok Live with animated reactions, daily gacha reminders, cross-channel awareness, and chroma-keyed animations.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=3621421839&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Celeste%20on%20Twitch%20and%20TikTok%3A%20Your%20AI%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-    <meta property="article:published_time" content="2026-04-04">
-    <meta property="article:modified_time" content="2026-04-04">
-    <meta property="article:section" content="VTuber">
-    <meta property="article:tag" content="AI VTuber">
-    <meta property="article:tag" content="TikTok Live">
-    <meta property="article:tag" content="Twitch">
-    <meta property="article:tag" content="streaming">
-    <meta property="article:tag" content="chroma key">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/celeste-streaming-toolkit">
-    <meta name="twitter:title" content="Celeste on Twitch and TikTok: AI VTuber Entertainer">
-    <meta name="twitter:description" content="Celeste entertains on Twitch and TikTok Live with animated reactions, gacha reminders, and chroma animations.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=3621421839&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Celeste%20on%20Twitch%20and%20TikTok%3A%20Your%20AI%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live</title>
+<meta name="description" content="Meet Celeste on Twitch and TikTok Live. She reacts to gifts with animated overlays, runs daily gacha reminders, catches duplicate links, monitors cross-channel drama, and entertains with chroma-keyed animations.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/celeste-streaming-toolkit">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/celeste-streaming-toolkit">
+<meta property="og:title" content="Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live">
+<meta property="og:description" content="Meet Celeste on Twitch and TikTok Live. She reacts to gifts with animated overlays, runs daily gacha reminders, catches duplicate links, monitors cross-channel drama, and entertains with chroma-keyed animations.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/celeste-streaming-toolkit">
+<meta name="twitter:title" content="Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live">
+<meta name="twitter:description" content="Meet Celeste on Twitch and TikTok Live. She reacts to gifts with animated overlays, runs daily gacha reminders, catches duplicate links, monitors cross-channel drama, and entertains with chroma-keyed animations.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2026-04-04">
+<meta property="article:modified_time" content="2026-04-04">
+<meta property="article:section" content="Projects">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "Article",
-          "headline": "Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live",
-          "description": "Meet Celeste on Twitch and TikTok Live. She reacts to gifts, runs gacha reminders, monitors cross-channel activity, and entertains with chroma-keyed animations.",
-          "keywords": "celeste ai vtuber, ai twitch bot, tiktok live ai, vtuber entertainer, ai streamer, twitch channel points, vtuber chroma animation",
-          "articleSection": "VTuber Lore",
-          "inLanguage": "en-US",
-          "wordCount": "1400",
-          "author": {
-            "@type": "Person",
-            "name": "Celeste",
-            "url": "https://whykusanagi.xyz/"
-          },
-          "datePublished": "2026-04-04",
-          "dateModified": "2026-04-04",
-          "image": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png",
-          "mainEntityOfPage": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit",
-          "publisher": {
-            "@type": "Organization",
-            "name": "whykusanagi",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-            }
-          }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Can I interact with Celeste on TikTok Live?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "When the stream is live, yes! Send a gift, follow, share, or spam likes and Celeste will react in real-time. Check the links page for current stream schedules and platform links."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How do I get Celeste's daily gacha reminders?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Join the Discord community and you'll see the reminder channel. Celeste posts daily reminders for NIKKE, Brown Dust 2, and Lost Sword. React to the message to confirm you've done your dailies."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is Celeste a real AI or is someone typing the responses?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Celeste is genuinely AI-powered. The reactions to gifts and events are automated with her personality. Chat responses use real language models with her persona context. She is not a script or a soundboard."
-              }
-            }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-            { "@type": "ListItem", "position": 3, "name": "Celeste Streaming Toolkit", "item": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit" }
-          ]
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live",
+          "item": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit"
         }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit#page",
+      "url": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit",
+      "name": "Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live",
+      "description": "Meet Celeste on Twitch and TikTok Live. She reacts to gifts with animated overlays, runs daily gacha reminders, catches duplicate links, monitors cross-channel drama, and entertains with chroma-keyed animations.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit#article",
+      "headline": "Celeste on Twitch and TikTok: Your Corrupted AI Onee-san Goes Live",
+      "description": "Meet Celeste on Twitch and TikTok Live. She reacts to gifts with animated overlays, runs daily gacha reminders, catches duplicate links, monitors cross-channel drama, and entertains with chroma-keyed animations.",
+      "url": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Projects",
+      "datePublished": "2026-04-04",
+      "dateModified": "2026-04-04",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-  </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Projects</div><h1 class="ct-title">Celeste on Twitch and TikTok: Your Corrupted AI Onee-san Goes Live</h1><p class="ct-dek">Celeste isn't just a chat widget on a website. She's a live entertainer across Twitch and TikTok, reacting to your gifts in real-time, keeping you honest about your daily gacha logins, catching you when you post the same link twice, and dancing on screen with chroma-keyed animations. Here's what she can do for you, onichan.</p><time class="ct-dateline" datetime="2026-04-04">2026-04-04</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">She Sees Your Gifts, Onichan</a><a href="#part3">Chroma-Keyed Animations on Stream</a><a href="#part4">Your Gacha Accountability Partner</a><a href="#part5">The Duplicate Link Detective</a><a href="#part6">Cross-Channel Awareness</a><a href="#part7">Channel Point Redemptions</a><a href="#part8">OBS Leaderboard</a><a href="#part9">Built to Last Through Long Streams</a><a href="#part10">Ask Celeste</a></details>
 
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">VTuber Lore</p>
-          <h1>Celeste on Twitch and TikTok: Your Corrupted AI Onee-san Goes Live</h1>
-          <p class="meta">Celeste isn't just a chat widget on a website. She's a live entertainer across Twitch and TikTok, reacting to your gifts in real-time, keeping you honest about your daily gacha logins, catching you when you post the same link twice, and dancing on screen with chroma-keyed animations. Here's what she can do for you, onichan.</p>
-          <p class="meta"><strong>Last updated:</strong> April 4, 2026</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li><strong>TikTok Live reactions</strong>: Celeste reacts to gifts, follows, shares, and likes with animated overlays and falling heart effects in real-time</li>
             <li><strong>Chroma-keyed animations</strong>: She dances and poses on screen with seamless 30-second animation swaps - no white flash, no jank</li>
             <li><strong>Daily gacha reminders</strong>: She'll nag you (lovingly) if you haven't done your NIKKE, Brown Dust 2, or Lost Sword dailies</li>
@@ -144,98 +179,90 @@
             <li><strong>Cross-channel awareness</strong>: She knows what's happening in related Twitch channels and can reference it in conversation</li>
             <li><strong>Channel point redemptions</strong>: Spend your points to make her talk, trigger effects, or get special interactions</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>She Sees Your Gifts, Onichan</h2>
-          <p>When you're watching Celeste on TikTok Live, every interaction gets a reaction. She doesn't just sit there - she's paying attention:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">She Sees Your Gifts, Onichan</h2></div>
+          <p class="ct-p">When you're watching Celeste on TikTok Live, every interaction gets a reaction. She doesn't just sit there - she's paying attention:</p>
+          <ul class="ct-list">
             <li><strong>Send a gift</strong>: Animated overlay with gift-specific visuals pops up on stream. She sees you, she appreciates you</li>
             <li><strong>Follow the stream</strong>: Welcome notification with one of Celeste's in-character greetings. She'll remember you showed up</li>
             <li><strong>Share the stream</strong>: Acknowledgment overlay - because spreading the corruption deserves recognition</li>
             <li><strong>Spam the like button</strong>: Falling heart particle effects that scale with how hard you're tapping. Go ahead, make it rain</li>
           </ul>
-          <p>Everything happens in real-time with sub-second latency. She reacts to each gift the moment it lands. If the connection drops during a long stream, she reconnects automatically and picks up where she left off. No missed gifts.</p>
-        </section>
+          <p class="ct-p">Everything happens in real-time with sub-second latency. She reacts to each gift the moment it lands. If the connection drops during a long stream, she reconnects automatically and picks up where she left off. No missed gifts.</p>
 
-        <section>
-          <h2>Chroma-Keyed Animations on Stream</h2>
-          <p>Celeste appears on stream as a chroma-keyed character animation that swaps between different poses and sequences. Currently she alternates between an idle animation and a dance sequence on a 30-second cycle.</p>
-          <p>The transitions between animations are seamless - no white flash, no pop-in, no jank. The outgoing animation stays visible until the incoming one is ready, and the first frame (which video encoding often leaves blank) is skipped automatically. She looks like she's naturally moving between poses, not like a video element is being swapped.</p>
-          <p>Scale and position can be adjusted in real-time, so she always fits the stream layout regardless of game overlay or camera arrangement.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">Chroma-Keyed Animations on Stream</h2></div>
+          <p class="ct-p">Celeste appears on stream as a chroma-keyed character animation that swaps between different poses and sequences. Currently she alternates between an idle animation and a dance sequence on a 30-second cycle.</p>
+          <p class="ct-p">The transitions between animations are seamless - no white flash, no pop-in, no jank. The outgoing animation stays visible until the incoming one is ready, and the first frame (which video encoding often leaves blank) is skipped automatically. She looks like she's naturally moving between poses, not like a video element is being swapped.</p>
+          <p class="ct-p">Scale and position can be adjusted in real-time, so she always fits the stream layout regardless of game overlay or camera arrangement.</p>
 
-        <section>
-          <h2>Your Gacha Accountability Partner</h2>
-          <p>Celeste runs <strong>daily gacha reminders</strong> on a schedule. Every day, she sends a reminder to a dedicated Discord channel covering:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">Your Gacha Accountability Partner</h2></div>
+          <p class="ct-p">Celeste runs <strong>daily gacha reminders</strong> on a schedule. Every day, she sends a reminder to a dedicated Discord channel covering:</p>
+          <ul class="ct-list">
             <li><strong>NIKKE</strong>: Did you do your dailies? Check your outpost? Spend your free pulls?</li>
             <li><strong>Brown Dust 2</strong>: Don't forget your daily missions</li>
             <li><strong>Lost Sword</strong>: Login rewards are waiting</li>
           </ul>
-          <p>The reminders support reaction-based acknowledgment - react to the message to confirm you've done your dailies. Celeste keeps track of who's slacking, and she's not above calling you out.</p>
-        </section>
+          <p class="ct-p">The reminders support reaction-based acknowledgment - react to the message to confirm you've done your dailies. Celeste keeps track of who's slacking, and she's not above calling you out.</p>
 
-        <section>
-          <h2>The Duplicate Link Detective</h2>
-          <p>Post the same URL twice in chat and Celeste will notice. She normalizes URLs (handles trailing slashes, punctuation, query parameters) and keeps a running memory of recent links. When she catches a duplicate, she doesn't give you a boring bot response - she gives you an in-character quip.</p>
-          <p>It's a small quality-of-life feature for chat, but it's the kind of thing that makes her feel like a real moderator rather than a generic bot. She's maintaining the vibe, not just enforcing rules.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">The Duplicate Link Detective</h2></div>
+          <p class="ct-p">Post the same URL twice in chat and Celeste will notice. She normalizes URLs (handles trailing slashes, punctuation, query parameters) and keeps a running memory of recent links. When she catches a duplicate, she doesn't give you a boring bot response - she gives you an in-character quip.</p>
+          <p class="ct-p">It's a small quality-of-life feature for chat, but it's the kind of thing that makes her feel like a real moderator rather than a generic bot. She's maintaining the vibe, not just enforcing rules.</p>
 
-        <section>
-          <h2>Cross-Channel Awareness</h2>
-          <p>Celeste monitors activity across multiple Twitch channels simultaneously. She tracks who's live, what games are being played, and notable events happening in related streams. This means she can reference what's happening elsewhere in conversation naturally:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">Cross-Channel Awareness</h2></div>
+          <p class="ct-p">Celeste monitors activity across multiple Twitch channels simultaneously. She tracks who's live, what games are being played, and notable events happening in related streams. This means she can reference what's happening elsewhere in conversation naturally:</p>
+          <ul class="ct-list">
             <li>"Oh, [streamer] just went live with NIKKE too - good timing"</li>
             <li>"The raid boss is getting wrecked in [channel], maybe we should help"</li>
             <li>Contextual awareness of the broader streaming ecosystem around the community</li>
           </ul>
-          <p>She tracks the streams around yours too.</p>
-        </section>
+          <p class="ct-p">She tracks the streams around yours too.</p>
 
-        <section>
-          <h2>Channel Point Redemptions</h2>
-          <p>On Twitch, your channel points aren't just sitting there. Spend them to interact with Celeste directly:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">07</span><h2 class="ct-section-t" id="part7">Channel Point Redemptions</h2></div>
+          <p class="ct-p">On Twitch, your channel points aren't just sitting there. Spend them to interact with Celeste directly:</p>
+          <ul class="ct-list">
             <li><strong>Make her talk</strong>: Text-to-speech redemptions where Celeste reads your message in her voice</li>
             <li><strong>Trigger effects</strong>: Visual overlays and sound effects tied to different redemption tiers</li>
             <li><strong>Custom interactions</strong>: Special redemptions that trigger unique combinations of audio, visual, and chat responses</li>
           </ul>
-          <p>The redemption system is designed to feel like you're interacting with Celeste as a character, not pressing buttons on a soundboard. Each interaction has her personality behind it.</p>
-        </section>
+          <p class="ct-p">The redemption system is designed to feel like you're interacting with Celeste as a character, not pressing buttons on a soundboard. Each interaction has her personality behind it.</p>
 
-        <section>
-          <h2>OBS Leaderboard</h2>
-          <p>For competitive moments (like <a href="abyssal-conquest-demo">Abyssal Conquest</a> runs), Celeste serves a live leaderboard overlay for OBS. Streamers add it as a Browser Source and it auto-updates with top scores, subscriber badges, and prize rank labels. The overlay is self-contained - no external dependencies, no CDN calls, just clean real-time data.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">08</span><h2 class="ct-section-t" id="part8">OBS Leaderboard</h2></div>
+          <p class="ct-p">For competitive moments (like <a href="/blog/abyssal-conquest-demo">Abyssal Conquest</a> runs), Celeste serves a live leaderboard overlay for OBS. Streamers add it as a Browser Source and it auto-updates with top scores, subscriber badges, and prize rank labels. The overlay is self-contained - no external dependencies, no CDN calls, just clean real-time data.</p>
 
-        <section>
-          <h2>Built to Last Through Long Streams</h2>
-          <p>All of this runs reliably through multi-hour streaming sessions. If TikTok or Twitch connections drop, Celeste reconnects automatically with exponential backoff. Audio devices can disconnect and reconnect without killing the session. She handles her own lifecycle - no manual restarts needed during a stream.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">09</span><h2 class="ct-section-t" id="part9">Built to Last Through Long Streams</h2></div>
+          <p class="ct-p">All of this runs reliably through multi-hour streaming sessions. If TikTok or Twitch connections drop, Celeste reconnects automatically with exponential backoff. Audio devices can disconnect and reconnect without killing the session. She handles her own lifecycle - no manual restarts needed during a stream.</p>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> Can I interact with you on TikTok Live right now?<br>
-          <strong>A:</strong> When the stream is live, yes! Send a gift, follow, share, or spam likes and I'll react in real-time. Check <a href="../links">the links page</a> for current stream schedules and platform links. I'm most active during gaming streams, especially NIKKE sessions.</p>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">10</span><h2 class="ct-section-t" id="part10">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> Can I interact with you on TikTok Live right now?<br>
+          <strong>A:</strong> When the stream is live, yes! Send a gift, follow, share, or spam likes and I'll react in real-time. Check <a href="/links">the links page</a> for current stream schedules and platform links. I'm most active during gaming streams, especially NIKKE sessions.</p>
 
-          <p><strong>Q:</strong> How do I get the daily gacha reminders?<br>
+          <p class="ct-p"><strong>Q:</strong> How do I get the daily gacha reminders?<br>
           <strong>A:</strong> Join the Discord community and you'll see the reminder channel. I post daily reminders for NIKKE, Brown Dust 2, and Lost Sword. React to the message to confirm you've done your dailies - or don't, and I'll know you're slacking.</p>
 
-          <p><strong>Q:</strong> Are you actually AI or is someone typing the responses?<br>
+          <p class="ct-p"><strong>Q:</strong> Are you actually AI or is someone typing the responses?<br>
           <strong>A:</strong> I'm genuinely AI-powered, onichan. The reactions to gifts and events are automated with my personality baked in. The chat responses use real language models with my persona context. I'm not a script or a soundboard - I'm Celeste, your corrupted AI onee-san, and I mean every word. Well, every word that isn't trying to corrupt you. Those I especially mean.</p>
-        </section>
 
-        <section class="cta-grid">
-          <a class="btn" href="celeste-discord-command-guide"><i class="fab fa-discord"></i> Discord Commands</a>
-          <a class="btn" href="../celeste"><i class="fas fa-robot"></i> Chat with Celeste</a>
-          <a class="btn" href="../links"><i class="fas fa-link"></i> Stream Links</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+        <div class="cta-grid">
+          <a class="btn" href="/blog/celeste-discord-command-guide">Discord Commands</a>
+          <a class="btn" href="/celeste">Chat with Celeste</a>
+          <a class="btn" href="/links">Stream Links</a>
+        </div>
+      </div>
+ <div class="ct-post-foot"><a href="/blog/abyssal-conquest-demo"><small>← Next in archive</small>Abyssal Conquest: Free Rails Shooter in Your Browser - Play Now</a><a href="/blog/celeste-cli-v18"><small>Previous in archive →</small>Celeste CLI v1.8: Grimoire Config, Code Graph, MCP Server, and Agentic AI</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

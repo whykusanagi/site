@@ -10,12 +10,13 @@ test('cleanUrl strips .html and collapses index files', () => {
   assert.equal(cleanUrl('tools/micro-gfx/index.html'), '/tools/micro-gfx/');
 });
 
-test('excludes the error page, template, redirect, and render targets', () => {
+test('excludes the error page, template, inactive event and render targets', () => {
   const pages = indexablePages();
   for (const gone of [
     '404.html',
     'blog/_template.html',
-    'art.html',
+    'subathon.html',
+    'subathon-tracker.html',
     'tools/thumbnail-generator/index.html',
     'tools/neo-deco-portrait/index.html',
   ]) {

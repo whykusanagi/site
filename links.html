@@ -1,94 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>@whykusanagi | Social Links</title>
-  <meta name="description" content="Every official whykusanagi account in one place: Twitch, TikTok, YouTube, Discord, GitHub, and more social and community links for @whykusanagi." />
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://whykusanagi.xyz/links">
-  <meta property="og:title" content="@whykusanagi | Social Links">
-  <meta property="og:description" content="Every official whykusanagi account in one place: Twitch, TikTok, YouTube, Discord, GitHub, and more social and community links for @whykusanagi.">
-  <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=2501&amp;eyebrow=WHYKUSANAGI&amp;title=%40whykusanagi+%7C+Social+Links&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="whykusanagi">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://whykusanagi.xyz/links">
-  <meta name="twitter:title" content="@whykusanagi | Social Links">
-  <meta name="twitter:description" content="Every official whykusanagi account in one place: Twitch, TikTok, YouTube, Discord, GitHub, and more social and community links for @whykusanagi.">
-  <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=2501&amp;eyebrow=WHYKUSANAGI&amp;title=%40whykusanagi+%7C+Social+Links&amp;nameplate=whykusanagi.xyz">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://whykusanagi.xyz/links">
-  <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-  <!-- Load environment config for asset URL handling (dev vs production) -->
-  <script src="assets/js/env-config.js"></script>
-  <!-- Background image setup (uses env-config for URL conversion) -->
-  <script src="assets/js/background-setup.js"></script>
-  
-  <!-- Corrupted Theme Framework -->
-  <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-  
-  <!-- Site-Specific Overrides -->
-  <link rel="stylesheet" href="assets/css/site-overrides.css">
-  <script type="module" src="assets/js/site-bootstrap.js"></script>
-  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-      { "@type": "ListItem", "position": 2, "name": "Social Links", "item": "https://whykusanagi.xyz/links" }
-    ]
-  }
-  </script>
-  </head>
-<body class="has-video-bg">
-  <script src="assets/js/loading.js"></script>
-
-  <!-- Video background (package structure) -->
-  <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-    <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-    <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-  </video>
-  <div class="glass-backdrop"></div>
-
-  <nav class="navbar" data-site-nav></nav>
-
-  <main class="app-shell">
-    <div class="social-links-container">
-      <img src="https://s3.whykusanagi.xyz/nah_id_win_color.png" alt="Profile Picture" class="profile-avatar" />
-      <h1 class="profile-name">@whykusanagi</h1>
-      <p style="color: var(--text-secondary); margin-top: 0.5rem; margin-bottom: 1rem;">Every official whykusanagi account, in one place.</p>
-
-      <div class="link-list">
-        <a href="https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1" target="_blank" rel="noopener" class="link-item spotify"><i class="fab fa-spotify"></i> CelesteAI on Spotify</a>
-        <a href="https://music.apple.com/us/artist/celesteai/1895699799" target="_blank" rel="noopener" class="link-item apple"><i class="fab fa-apple"></i> CelesteAI on Apple Music</a>
-        <a href="https://www.tiktok.com/@whykusanagi" target="_blank" rel="noopener" class="link-item"><i class="fab fa-tiktok"></i> TikTok</a>
-        <a href="https://www.twitch.tv/whykusanagi" target="_blank" rel="noopener" class="link-item twitch"><i class="fab fa-twitch"></i> Twitch</a>
-        <a href="https://youtube.com/@whykusanagi" target="_blank" rel="noopener" class="link-item youtube"><i class="fab fa-youtube"></i> YouTube</a>
-        <a href="https://twitter.com/whykusanagi" target="_blank" rel="noopener" class="link-item twitter"><i class="fab fa-x-twitter"></i> Twitter</a>
-        <a href="https://www.github.com/whykusanagi" target="_blank" rel="noopener" class="link-item github"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://myfigurecollection.net/profile/whykusanagi" target="_blank" rel="noopener" class="link-item"><i class="fas fa-star"></i> MyFigureCollection</a>
-        <a href="https://discord.gg/uCG766xfnB" target="_blank" rel="noopener" class="link-item discord"><i class="fab fa-discord"></i> Discord</a>
-        <a href="references" class="link-item"><i class="fas fa-palette"></i> Character Reference</a>
-        <a href="doujin" class="link-item"><i class="fas fa-book"></i> Manga & Doujinshi</a>
-      </div>
-
-      <div id="hashtag" style="margin-top: var(--spacing-lg); font-size: 0.9rem; color: var(--text-muted); font-style: italic; cursor: pointer; user-select: all;" title="Click to copy">#whykusanagioshi</div>
-    </div>
-
-    <div id="clock-widget" class="clock-widget"></div>
-
-    <footer data-site-footer></footer>
-  </main>
-
-  <script src="assets/js/video-background.js"></script>
-  <script src="/assets/js/nav.js"></script>
+<meta charset="utf-8">
+<title>whyKusanagi Links · Twitch, YouTube, GitHub &amp; Discord</title>
+<meta name="description" content="Find whyKusanagi’s official Twitch, YouTube, TikTok, GitHub, Discord and X links, plus CelesteAI’s music on Spotify and Apple Music.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/links">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/links">
+<meta property="og:title" content="whyKusanagi Links · Twitch, YouTube, GitHub &amp; Discord">
+<meta property="og:description" content="Find whyKusanagi’s official Twitch, YouTube, TikTok, GitHub, Discord and X links, plus CelesteAI’s music on Spotify and Apple Music.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="whyKusanagi · Virtual Streamer and developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/links">
+<meta name="twitter:title" content="whyKusanagi Links · Twitch, YouTube, GitHub &amp; Discord">
+<meta name="twitter:description" content="Find whyKusanagi’s official Twitch, YouTube, TikTok, GitHub, Discord and X links, plus CelesteAI’s music on Spotify and Apple Music.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/home.jpg">
+<meta name="twitter:image:alt" content="whyKusanagi · Virtual Streamer and developer">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "whyKusanagi Links · Twitch, YouTube, GitHub & Discord",
+          "item": "https://whykusanagi.xyz/links"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/links#page",
+      "url": "https://whykusanagi.xyz/links",
+      "name": "whyKusanagi Links · Twitch, YouTube, GitHub & Discord",
+      "description": "Find whyKusanagi’s official Twitch, YouTube, TikTok, GitHub, Discord and X links, plus CelesteAI’s music on Spotify and Apple Music.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/home.jpg"
+    }
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-links"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/">Dispatch</a>
+ </nav>
+ <a href="/links" aria-current="page" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main"><div class="bound channels"><div class="channel-head"><img src="/assets/refresh/mark.webp" width="86" height="86" alt=""><div class="kicker"><svg viewBox="0 0 24 24" class="gem" aria-hidden="true"><path d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0" fill="currentColor"/></svg>Virtual Streamer</div><h1>@whyKusanagi</h1></div>
+<div class="group-grid">
+<section class="glass-pane"><h2>Watch</h2><a id="twitch" href="https://twitch.tv/whykusanagi"><i aria-hidden="true">&#xf1e8;</i>Twitch<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a id="youtube" href="https://youtube.com/@whykusanagi"><i aria-hidden="true">&#xf167;</i>YouTube<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a id="tiktok" href="https://www.tiktok.com/@whykusanagi"><i aria-hidden="true">&#xe07b;</i>TikTok<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></section>
+<section class="glass-pane"><h2>Community</h2><a href="/references">Character references</a><a id="discord" href="https://discord.gg/uCG766xfnB"><i aria-hidden="true">&#xf392;</i>Discord<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a id="x" href="https://x.com/whykusanagi"><i aria-hidden="true">&#xe61b;</i>X<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a id="myfigurecollection" href="https://myfigurecollection.net/profile/whykusanagi"><svg viewBox="0 0 24 24" class="gem" aria-hidden="true"><path d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0" fill="currentColor"/></svg>MyFigureCollection<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></section>
+<section class="glass-pane"><h2>Open source</h2><a id="github" href="https://github.com/whykusanagi"><i aria-hidden="true">&#xf09b;</i>GitHub<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a id="projects" href="/tools"><svg viewBox="0 0 24 24" class="gem" aria-hidden="true"><path d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0" fill="currentColor"/></svg>Projects<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></section>
+<section class="glass-pane"><h2>CelesteAI</h2><a id="spotify" href="https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1"><i aria-hidden="true">&#xf1bc;</i>Spotify<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a id="apple-music" href="https://music.apple.com/us/artist/celesteai/1895699799"><i aria-hidden="true">&#xf179;</i>Apple Music<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></section>
+</div><div class="tags"><a href="/celeste">Meet Celeste <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a href="/wallpapers">Wallpapers <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a href="/doujin">Manga &amp; Doujinshi · 18+ <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></div></main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

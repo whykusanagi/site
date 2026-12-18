@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://whykusanagi.xyz/subathon">
   <meta property="og:title" content="Road to the Princess Reveal | whykusanagi">
   <meta property="og:description" content="Road to the Princess model reveal on Fri Nov 20 (affiliate anniversary stream): gift subs Oct 24 – Nov 21 for a unique creator badge, and every sub goal hit unlocks a reward.">
-  <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=11302&amp;eyebrow=WHYKUSANAGI&amp;title=Road+to+the+Princess+Reveal+%7C+whykusanagi&amp;nameplate=whykusanagi.xyz">
+  <meta property="og:image" content="https://whykusanagi.xyz/assets/share/home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="whykusanagi">
@@ -20,21 +20,20 @@
   <meta name="twitter:url" content="https://whykusanagi.xyz/subathon">
   <meta name="twitter:title" content="Road to the Princess Reveal | whykusanagi">
   <meta name="twitter:description" content="Road to the Princess model reveal on Fri Nov 20 (affiliate anniversary stream): gift subs Oct 24 – Nov 21 for a unique creator badge, and every sub goal hit unlocks a reward.">
-  <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=11302&amp;eyebrow=WHYKUSANAGI&amp;title=Road+to+the+Princess+Reveal+%7C+whykusanagi&amp;nameplate=whykusanagi.xyz">
-  <meta name="robots" content="index, follow">
+  <meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/home.jpg">
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://whykusanagi.xyz/subathon">
   <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
   <!-- Load environment config for asset URL handling (dev vs production) -->
   <script src="assets/js/env-config.js"></script>
-  <script src="assets/js/background-setup.js"></script>
-  
+
   <!-- Corrupted Theme Framework -->
   <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-  
+
   <!-- Site-Specific Overrides -->
   <link rel="stylesheet" href="assets/css/site-overrides.css">
   <script type="module" src="assets/js/site-bootstrap.js"></script>
-  
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
     .event-hero { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-height: 560px;
@@ -45,7 +44,7 @@
     .event-hero .copy { position: relative; padding: 2.5rem 2rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
     .event-hero h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: .06em; text-transform: uppercase; }
     .eyebrow { letter-spacing: .3em; text-transform: uppercase; color: var(--accent-light); font-size: .85rem; }
-    .timers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .timers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1rem; }
     .timer { padding: 1rem 1.25rem; border: 1px solid var(--accent); background: rgba(10, 6, 20, .75); border-radius: var(--radius-lg); }
     .timer .label { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-light); }
     .timer .clock { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -81,11 +80,13 @@
     .goal.stretch { border-color: #ff5fa8; } .goal.stretch .n { background: #ff5fa8; }
     .goal.done { border-color: #4ade80; } .goal.done .n::after { content: " ✓ unlocked"; font-size: .75rem; letter-spacing: .1em; }
     .goal.next { box-shadow: 0 0 22px rgba(255,95,168,.55); border-color: #ff5fa8; }
-    .rewards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .rewards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1rem; }
     .rewards dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: 0; }
     .rewards dt { font-weight: 700; } .rewards dd { margin: 0; text-align: right; color: var(--accent-light); }
     @media (max-width: 1000px) {
-      .event-hero { grid-template-columns: 1fr; }
+      .event-hero { grid-template-columns: minmax(0, 1fr); }
+      .event-hero .copy { padding-inline: clamp(12px, 4vw, 32px); overflow-wrap: anywhere; }
+      .event-hero .btn, .rewards dd { white-space: normal; overflow-wrap: anywhere; }
       .event-hero .art { min-height: 420px; max-height: 60vh; -webkit-mask-image: linear-gradient(180deg, #000 75%, transparent); mask-image: linear-gradient(180deg, #000 75%, transparent); }
     }
   </style>
@@ -99,6 +100,7 @@
     ]
   }
   </script>
+<link rel="stylesheet" href="/assets/css/navigation.css">
 </head>
 <body class="has-video-bg">
   <script src="assets/js/loading.js"></script>
@@ -107,9 +109,22 @@
     <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
   </video>
   <div class="glass-backdrop"></div>
-  <nav class="navbar" data-site-nav></nav>
+  <a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
 
-  <main class="app-shell">
+  <main id="main" class="app-shell">
     <div class="content">
       <section class="event-hero glass-shadow">
         <img class="bg" src="/api/micro-gfx?format=card&amp;seed=1130&amp;polarity=dark&amp;eyebrow=&amp;title=&amp;serial=&amp;nameplate=" alt="">
@@ -194,10 +209,23 @@
 
       <p><em>Illustration by @Aoi_Suzu_ · 18+ adults only</em></p>
     </div>
-    <footer data-site-footer></footer>
+    <footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
   </main>
   <script src="assets/js/video-background.js"></script>
-  <script src="/assets/js/nav.js"></script>
+  <script type="module" src="/assets/js/nav.js"></script>
   <script>
     // Live countdowns (no iframes: site CSP frame-src blocks same-site embeds).
     const timers = [...document.querySelectorAll('[data-until]')];

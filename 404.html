@@ -5,18 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>404 - Page Not Found | whykusanagi</title>
   <meta name="description" content="The page you requested could not be found on whykusanagi.xyz." />
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://whykusanagi.xyz/404">
 
   <!-- Corrupted Theme Framework -->
   <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
-  <nav class="navbar" data-site-nav></nav>
+  <a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
 
-  <main class="error-page">
+  <main id="main" class="error-page">
     <h1 class="error-code" data-no-decrypt>404</h1>
     <h2 class="error-title" data-no-decrypt>Page Not Found</h2>
     <p class="error-line">
@@ -29,16 +43,27 @@
         <i class="fas fa-home"></i> Return Home
       </a>
       <a href="/celeste">
-        <i class="fas fa-robot"></i> Ask Celeste
+        <i class="fas fa-robot"></i> Meet Celeste
       </a>
       <a href="/blog/">
-        <i class="fas fa-blog"></i> Browse Blog
+        <i class="fas fa-blog"></i> Read Dispatch
       </a>
     </div>
   </main>
 
-  <footer data-site-footer></footer>
-
-  <script src="/assets/js/nav.js"></script>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

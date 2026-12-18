@@ -1,159 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>NIKKE SR Doll Calculator: Resource Planning Guide</title>
-    <meta name="description" content="Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in NIKKE. Includes luck calculator for super success rates." />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/nikke-sr-doll-calculator">
-    <meta property="og:title" content="NIKKE SR Doll Calculator: Resource Planning Guide">
-    <meta property="og:description" content="Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in NIKKE. Includes luck calculator for super success rates.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=2170992147&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=NIKKE%20SR%20Doll%20Calculator%3A%20Resource%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/nikke-sr-doll-calculator">
-    <meta name="twitter:title" content="NIKKE SR Doll Calculator: Resource Planning Guide">
-    <meta name="twitter:description" content="Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in NIKKE. Includes luck calculator for super success rates.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=2170992147&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=NIKKE%20SR%20Doll%20Calculator%3A%20Resource%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-    <meta name="twitter:creator" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/nikke-sr-doll-calculator" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>NIKKE SR Doll Calculator: Resource Planning Guide</title>
+<meta name="description" content="Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in NIKKE. Includes luck calculator for super success rates.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/nikke-sr-doll-calculator">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/nikke-sr-doll-calculator">
+<meta property="og:title" content="NIKKE SR Doll Calculator: Resource Planning Guide">
+<meta property="og:description" content="Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in NIKKE. Includes luck calculator for super success rates.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/nikke-sr-doll-calculator">
+<meta name="twitter:title" content="NIKKE SR Doll Calculator: Resource Planning Guide">
+<meta name="twitter:description" content="Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in NIKKE. Includes luck calculator for super success rates.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2025-01-27">
+<meta property="article:modified_time" content="2026-08-08">
+<meta property="article:section" content="Games">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "NIKKE SR Doll Calculator: Resource Planning Guide",
-      "description": "Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in Goddess of Victory: NIKKE. Includes luck calculator for super success rates.",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2025-01-27",
-      "dateModified": "2026-08-08",
-      "image": "https://s3.whykusanagi.xyz/art/Transparent_Bunny.png",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "NIKKE SR Doll Calculator", "item": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NIKKE SR Doll Calculator: Resource Planning Guide",
+          "item": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator#page",
+      "url": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator",
+      "name": "NIKKE SR Doll Calculator: Resource Planning Guide",
+      "description": "Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in NIKKE. Includes luck calculator for super success rates.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator#article",
+      "headline": "NIKKE SR Doll Leveling Calculator: Resource Planning & Luck Tracker",
+      "description": "Interactive calculator for estimating resources needed to level SR dolls to Phase 15 in NIKKE. Includes luck calculator for super success rates.",
+      "url": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Games",
+      "datePublished": "2025-01-27",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-    </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Games</div><h1 class="ct-title">NIKKE SR Doll Leveling Calculator: Resource Planning & Luck Tracker</h1><p class="ct-dek">Interactive calculator with luck tracking to estimate resources and super success rates for leveling SR dolls to Phase 15</p><time class="ct-dateline" datetime="2025-01-27">2025-01-27</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a><span>Updated <time datetime="2026-08-08">2026-08-08</time></span></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">What Is the SR Doll Leveling Calculator?</a><a href="#part3">Key Features</a><a href="#part4">How It Works</a><a href="#part5">Corrupted Theme Integration</a><a href="#part6">Usage</a><a href="#part7">Technical Architecture</a><a href="#part8">Sources</a><a href="#part9">Ask Celeste</a></details>
 
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">Gamer-Tech Lifestyle</p>
-          <h1>NIKKE SR Doll Leveling Calculator: Resource Planning & Luck Tracker</h1>
-          <p class="meta">Interactive calculator with luck tracking to estimate resources and super success rates for leveling SR dolls to Phase 15</p>
-          <p class="meta"><strong>Last updated:</strong> January 27, 2025</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li><strong>Interactive resource calculator</strong> for planning SR doll leveling from Phase 1 to Phase 15</li>
             <li><strong>Luck calculator feature</strong> compares your actual kit usage against worst-case scenario (no super successes)</li>
             <li><strong>Beautiful UI</strong> integrated with corrupted-theme glassmorphic design system</li>
             <li><strong>Real-time chart updates</strong> with Chart.js visualization showing cumulative EXP and kit requirements</li>
             <li><strong>Production-ready</strong> for deployment on nikkers.gg with modular architecture</li>
           </ul>
-        </section>
 
-        <section>
-          <div style="text-align: center; margin: 2rem 0;">
-            <img src="https://s3.whykusanagi.xyz/art/Transparent_Bunny.png" alt="NIKKE SR Doll Leveling Calculator" style="max-width: 100%; height: auto; border-radius: 8px;" />
-          </div>
-          <h2>What Is the SR Doll Leveling Calculator?</h2>
-          <p>Leveling SR dolls in Goddess of Victory: NIKKE requires careful resource planning. Each phase from 1 to 15 needs specific amounts of EXP and resource kits (Blue, Purple, and Gold). The SR Doll Leveling Calculator helps players visualize exactly how many resources they'll need to reach their target phase, making it easier to plan resource allocation and budget accordingly.</p>
-          <p>But here's where it gets interesting: the calculator also includes a <strong>luck tracker</strong> that compares your actual kit usage against the worst-case scenario (never getting a super success). This helps you understand just how lucky—or unlucky—you were with super success procs during your leveling journey!</p>
-        </section>
+          <details class="article-media"><summary>View the original illustration <small>· 6.2 MB</small></summary>
+            <img loading="lazy" decoding="async" width="7500" height="7500" src="https://s3.whykusanagi.xyz/art/Transparent_Bunny.png" alt="">
+          </details>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">What Is the SR Doll Leveling Calculator?</h2></div>
+          <p class="ct-p">Leveling SR dolls in Goddess of Victory: NIKKE requires careful resource planning. Each phase from 1 to 15 needs specific amounts of EXP and resource kits (Blue, Purple, and Gold). The SR Doll Leveling Calculator helps players visualize exactly how many resources they'll need to reach their target phase, making it easier to plan resource allocation and budget accordingly.</p>
+          <p class="ct-p">But here's where it gets interesting: the calculator also includes a <strong>luck tracker</strong> that compares your actual kit usage against the worst-case scenario (never getting a super success). This helps you understand just how lucky—or unlucky—you were with super success procs during your leveling journey!</p>
 
-        <section>
-          <h2>Key Features</h2>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">Key Features</h2></div>
           <h3>Interactive Resource Visualization</h3>
-          <p>The calculator features an interactive Chart.js bar chart that shows:</p>
-          <ul>
+          <p class="ct-p">The calculator features an interactive Chart.js bar chart that shows:</p>
+          <ul class="ct-list">
             <li><strong>Cumulative EXP requirements</strong> for each phase (3,000 EXP per phase)</li>
             <li><strong>Blue kit requirements</strong> (20 EXP per kit, worst-case)</li>
             <li><strong>Purple kit requirements</strong> (50 EXP per kit, worst-case)</li>
             <li><strong>Gold kit requirements</strong> (100 EXP per kit, worst-case)</li>
           </ul>
-          <p>Use the slider to select your target phase (1-15), and the chart updates in real-time to show cumulative resource requirements up to that phase.</p>
+          <p class="ct-p">Use the slider to select your target phase (1-15), and the chart updates in real-time to show cumulative resource requirements up to that phase.</p>
 
           <h3>Luck Calculator: How Lucky Were You?</h3>
-          <p>The luck calculator is a unique feature that helps you understand your super success rate. Here's how it works:</p>
-          <ol>
+          <p class="ct-p">The luck calculator is a unique feature that helps you understand your super success rate. Here's how it works:</p>
+          <ol class="ct-list">
             <li><strong>Enter your actual kit usage</strong>: Input how many Blue, Purple, and Gold kits you actually used to reach SR15</li>
             <li><strong>Compare against worst-case</strong>: The calculator compares your usage against the worst-case scenario (2,250 Blue, 900 Purple, 450 Gold kits if you never got a super success)</li>
             <li><strong>Get your luck percentage</strong>: See how much luckier (or unluckier) you were compared to the worst-case scenario</li>
           </ol>
-          <p><strong>Super Success Mechanics:</strong></p>
-          <ul>
+          <p class="ct-p"><strong>Super Success Mechanics:</strong></p>
+          <ul class="ct-list">
             <li>Each kit has a 10% chance for a "super success" that doubles the EXP gained</li>
             <li>Worst-case scenario assumes you never get a super success (extremely rare, but statistically possible)</li>
             <li>Most players will see some super successes, making their actual kit usage lower than worst-case</li>
           </ul>
-          <p>The luck calculator uses a weighted formula that accounts for the different EXP values of each kit type, giving you an accurate overall luck percentage.</p>
-        </section>
+          <p class="ct-p">The luck calculator uses a weighted formula that accounts for the different EXP values of each kit type, giving you an accurate overall luck percentage.</p>
 
-        <section>
-          <h2>How It Works</h2>
-          <p>The calculator uses a modular architecture with clear separation of concerns:</p>
-          
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">How It Works</h2></div>
+          <p class="ct-p">The calculator uses a modular architecture with clear separation of concerns:</p>
+
           <div class="formula-display">
             <code>Total EXP = 3,000 × Target Phase</code>
           </div>
 
           <h3>Resource Calculations</h3>
-          <ul>
+          <ul class="ct-list">
             <li><strong>Per Phase EXP</strong>: 3,000 EXP required for each phase (1-15)</li>
             <li><strong>Total for SR15</strong>: 45,000 EXP cumulative</li>
             <li><strong>Kit EXP Values (worst-case)</strong>:
-              <ul>
+              <ul class="ct-list">
                 <li>Blue Kit: 20 EXP</li>
                 <li>Purple Kit: 50 EXP</li>
                 <li>Gold Kit: 100 EXP</li>
@@ -162,80 +233,81 @@
           </ul>
 
           <h3>Luck Calculation Formula</h3>
-          <p>The luck calculator uses a weighted approach to calculate overall luck percentage:</p>
+          <p class="ct-p">The luck calculator uses a weighted approach to calculate overall luck percentage:</p>
           <div class="formula-display">
             <code>Luck % = ((Worst-Case Kits - Actual Kits) / Worst-Case Kits) × 100</code>
           </div>
-          <p>Kits are weighted by their EXP value (Blue=1, Purple=2.5, Gold=5) to ensure accurate overall luck calculation across different kit types.</p>
-        </section>
+          <p class="ct-p">Kits are weighted by their EXP value (Blue=1, Purple=2.5, Gold=5) to ensure accurate overall luck calculation across different kit types.</p>
 
-        <section>
-          <h2>Corrupted Theme Integration</h2>
-          <p>The calculator is fully integrated with the <a href="https://github.com/whykusanagi/corrupted-theme" target="_blank" rel="noopener">corrupted-theme</a> design system for a consistent, glassmorphic UI that matches nikkers.gg. The design features:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">Corrupted Theme Integration</h2></div>
+          <p class="ct-p">The calculator is fully integrated with the <a href="https://github.com/whykusanagi/corrupted-theme" target="_blank" rel="noopener">corrupted-theme</a> design system for a consistent, glassmorphic UI that matches nikkers.gg. The design features:</p>
+          <ul class="ct-list">
             <li><strong>Glassmorphic Design</strong>: Frosted glass effects with backdrop blur</li>
             <li><strong>Video Background</strong>: Optional animated background (can be disabled)</li>
             <li><strong>Responsive Layout</strong>: Mobile-first design that works on all devices</li>
             <li><strong>Color-Coded Luck Levels</strong>: Visual indicators for very lucky, lucky, somewhat lucky, neutral, and unlucky results</li>
             <li><strong>Smooth Animations</strong>: Transitions and pulse effects for lucky results</li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Usage</h2>
-          <ol>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">Usage</h2></div>
+          <ol class="ct-list">
             <li><strong>Open the calculator</strong> in your web browser (no installation required)</li>
             <li><strong>Select your target phase</strong> using the slider (1-15)</li>
             <li><strong>View resource requirements</strong> in the interactive chart</li>
             <li><strong>After leveling</strong>, enter your actual kit usage in the luck calculator</li>
             <li><strong>See your luck percentage</strong> and how many kits you saved compared to worst-case</li>
           </ol>
-          <p>The calculator is self-contained and works offline after the initial load. All data is stored in JSON format for easy updates without code changes.</p>
-        </section>
+          <p class="ct-p">The calculator is self-contained and works offline after the initial load. All data is stored in JSON format for easy updates without code changes.</p>
 
-        <section>
-          <h2>Technical Architecture</h2>
-          <p>The calculator uses a clean, modular architecture:</p>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">07</span><h2 class="ct-section-t" id="part7">Technical Architecture</h2></div>
+          <p class="ct-p">The calculator uses a clean, modular architecture:</p>
+          <ul class="ct-list">
             <li><strong>SRDollCalculator Class</strong>: Core business logic for calculations and chart management</li>
             <li><strong>Chart.js Integration</strong>: Interactive bar and line charts for visualization</li>
             <li><strong>Data-Driven Design</strong>: Resource data stored in JSON for easy maintenance</li>
             <li><strong>Event-Driven Updates</strong>: Debounced slider updates for smooth performance</li>
             <li><strong>Input Validation</strong>: Graceful error handling for invalid inputs</li>
           </ul>
-          <p>The codebase is well-documented with JSDoc comments and includes unit tests for core calculator logic.</p>
-        </section>
+          <p class="ct-p">The codebase is well-documented with JSDoc comments and includes unit tests for core calculator logic.</p>
 
-        <section>
-          <h2>Sources</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">08</span><h2 class="ct-section-t" id="part8">Sources</h2></div>
+          <ul class="ct-list">
             <li><a href="https://github.com/whykusanagi/nikke_sr_doll_calc" target="_blank" rel="noopener">nikke_sr_doll_calc repository</a></li>
             <li><a href="https://github.com/whykusanagi/corrupted-theme" target="_blank" rel="noopener">corrupted-theme design system</a></li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> How accurate is the worst-case scenario?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">09</span><h2 class="ct-section-t" id="part9">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> How accurate is the worst-case scenario?<br>
           <strong>A:</strong> The worst-case scenario (no super successes) is extremely rare but statistically possible. Most players will see some super successes during their leveling journey, making their actual kit usage lower than worst-case. The luck calculator helps you understand exactly how much luck you had!</p>
-          
-          <p><strong>Q:</strong> Should I only use one type of kit?<br>
+
+          <p class="ct-p"><strong>Q:</strong> Should I only use one type of kit?<br>
           <strong>A:</strong> The calculator shows requirements for all three kit types. You can use any combination of Blue, Purple, and Gold kits—the luck calculator will account for the different EXP values of each type when calculating your overall luck percentage.</p>
-          
-          <p><strong>Q:</strong> Does the calculator account for game updates?<br>
+
+          <p class="ct-p"><strong>Q:</strong> Does the calculator account for game updates?<br>
           <strong>A:</strong> The resource data is stored in JSON format, making it easy to update if game mechanics change. However, the current values are based on the current understanding of game mechanics and may need adjustment if the game updates resource requirements.</p>
-        </section>
 
-        <section class="cta-grid">
-          <a class="btn" href="https://github.com/whykusanagi/nikke_sr_doll_calc" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
-          <a class="btn" href="../tools"><i class="fas fa-tools"></i> Browse Tech Tools</a>
-          <a class="btn" href="nikke-deficit-calculator"><i class="fas fa-calculator"></i> CP Deficit Calculator</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+        <div class="cta-grid">
+          <a class="btn" href="https://github.com/whykusanagi/nikke_sr_doll_calc" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="/tools">Browse Tech Tools</a>
+          <a class="btn" href="/blog/nikke-deficit-calculator">CP Deficit Calculator</a>
+        </div>
+      </div>
+ <p class="project-link"><a href="/tools#nikke_sr_doll_calc">Explore nikke_sr_doll_calc and related tools</a></p>
+<div class="ct-post-foot"><a href="/blog/vtuberhub-facial-tracking-relay"><small>← Next in archive</small>Multi-Client Facial Tracking Relay for VTubers</a><a href="/blog/nikke-tierlist-api"><small>Previous in archive →</small>NIKKE Tierlist & Recommendation API</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

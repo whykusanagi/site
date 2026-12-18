@@ -34,7 +34,7 @@ Disallow: /
 User-agent: Meta-ExternalAgent
 Disallow: /
 
-# AI search / agent crawlers (OAI-SearchBot, Claude-Web, Claude-User,
+# AI search / agent crawlers (OAI-SearchBot, Claude-SearchBot, Claude-User,
 # PerplexityBot) are deliberately NOT given their own groups: under RFC 9309 a
 # crawler obeys only its most specific matching group, so naming them here
 # would detach them from the Disallow rules and Content-Signal above. They fall

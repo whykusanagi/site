@@ -1,279 +1,428 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Corrupted Blog | Celeste Lore, Voidpunk Gear, SVG Labs</title>
-    <meta name="description" content="Celeste's corruption log: VTuber lore drops, voidpunk gamer setups, and glitch SVG labs—all tied to merch and Union missions." />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/">
-    <meta property="og:title" content="Corruption Blog | VTuber Dev Logs & NIKKE Guides">
-    <meta property="og:description" content="Celeste's corruption log: VTuber lore drops, voidpunk gamer setups, and glitch SVG labs—all tied to merch and Union missions.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=38213&amp;eyebrow=WHYKUSANAGI&amp;title=Corruption+Blog+%7C+VTuber+Dev+Logs+%26%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/">
-    <meta name="twitter:title" content="Corruption Blog | VTuber Dev Logs & NIKKE Guides">
-    <meta name="twitter:description" content="VTuber lore drops, voidpunk gamer setups, and glitch SVG labs.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=38213&amp;eyebrow=WHYKUSANAGI&amp;title=Corruption+Blog+%7C+VTuber+Dev+Logs+%26%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/">
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-
-    <!-- Load environment config before any asset URLs -->
-    <script src="../assets/js/env-config.js"></script>
-    <!-- Match global background behavior -->
-    <script src="../assets/js/background-setup.js"></script>
-
-    <!-- Theme + Overrides -->
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>Corrupted Dispatch · Open Source, Streaming &amp; Game Guides</title>
+<meta name="description" content="Read Corrupted Dispatch for Celeste CLI releases, open-source tools, VTuber facial tracking guides, game calculators and security research by Celeste.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/">
+<meta property="og:title" content="Corrupted Dispatch · Open Source, Streaming &amp; Game Guides">
+<meta property="og:description" content="Read Corrupted Dispatch for Celeste CLI releases, open-source tools, VTuber facial tracking guides, game calculators and security research by Celeste.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/">
+<meta name="twitter:title" content="Corrupted Dispatch · Open Source, Streaming &amp; Game Guides">
+<meta name="twitter:description" content="Read Corrupted Dispatch for Celeste CLI releases, open-source tools, VTuber facial tracking guides, game calculators and security research by Celeste.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Blog",
-      "@id": "https://whykusanagi.xyz/blog/#blog",
-      "name": "Celeste Blog",
-      "url": "https://whykusanagi.xyz/blog/",
-      "publisher": { "@id": "https://whykusanagi.xyz/#whykusanagi" },
-      "blogPost": [
-        {"@type": "BlogPosting", "headline": "Corrupted Theme 0.3.5: even the errors belong here", "url": "https://whykusanagi.xyz/blog/corrupted-theme-v035", "datePublished": "2026-10-22"},
-        { "@type": "BlogPosting", "headline": "Celeste CLI v2.0.0: Safer Edits, a Sharper Code Graph, Your Editor", "url": "https://whykusanagi.xyz/blog/celeste-cli-v200", "datePublished": "2026-10-09" },
-        { "@type": "BlogPosting", "headline": "Corrupted Theme 0.3.4: A Whole Page From One Stylesheet", "url": "https://whykusanagi.xyz/blog/corrupted-theme-v034", "datePublished": "2026-10-08" },
-        { "@type": "BlogPosting", "headline": "Celeste CLI v1.16.0: Local Models, Full Tool Access", "url": "https://whykusanagi.xyz/blog/celeste-cli-v116", "datePublished": "2026-08-21" },
-        { "@type": "BlogPosting", "headline": "Celeste CLI v1.13.0: MCP, Both Directions", "url": "https://whykusanagi.xyz/blog/celeste-cli-v113", "datePublished": "2026-07-12" },
-        { "@type": "BlogPosting", "headline": "Corrupted Theme 0.3.0: One Home for the Glitch Libraries", "url": "https://whykusanagi.xyz/blog/corrupted-theme-v030", "datePublished": "2026-07-09" },
-        { "@type": "BlogPosting", "headline": "LDPlayer & LD Cloud Exposure — Security Advisory", "url": "https://whykusanagi.xyz/blog/ld-advisory", "datePublished": "2026-07-09" },
-        { "@type": "BlogPosting", "headline": "LDPlayer Part 2 — Inside the Bundle", "url": "https://whykusanagi.xyz/blog/ld-advisory-part-2", "datePublished": "2026-07-09" },
-        { "@type": "BlogPosting", "headline": "Celeste CLI v1.11.2: Config Profiles Stick, and /model Stops Lying", "url": "https://whykusanagi.xyz/blog/celeste-cli-v1112", "datePublished": "2026-06-23" },
-        { "@type": "BlogPosting", "headline": "Fugu vs Grok: Benchmarking Sakana AI in Celeste CLI v1.11.2", "url": "https://whykusanagi.xyz/blog/fugu-vs-grok-celeste-cli", "datePublished": "2026-06-23" },
-        { "@type": "BlogPosting", "headline": "I Built My Own Task Manager Instead of Opening Obsidian", "url": "https://whykusanagi.xyz/blog/celesteops-local-first-control-panel", "datePublished": "2026-06-02" },
-        { "@type": "BlogPosting", "headline": "Corrupted Theme 0.2.1: 14 New Components and a Real CDN", "url": "https://whykusanagi.xyz/blog/corrupted-theme-v021", "datePublished": "2026-05-25" },
-        { "@type": "BlogPosting", "headline": "Celeste CLI v1.8: Code Graph, MCP Server, Agentic AI", "url": "https://whykusanagi.xyz/blog/celeste-cli-v18", "datePublished": "2026-04-04" },
-        { "@type": "BlogPosting", "headline": "Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live", "url": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit", "datePublished": "2026-04-04" },
-        { "@type": "BlogPosting", "headline": "Abyssal Conquest: Free Browser Rails Shooter Inspired by NIKKE", "url": "https://whykusanagi.xyz/blog/abyssal-conquest-demo", "datePublished": "2026-04-01" },
-        { "@type": "BlogPosting", "headline": "NIKKE Tierlist Maker: Drag-and-Drop Custom Tier Lists with PNG Export", "url": "https://whykusanagi.xyz/blog/nikke-tierlist-maker", "datePublished": "2026-03-24" },
-        { "@type": "BlogPosting", "headline": "Corrupted Theme Vortex: A Black Hole in CSS and Canvas", "url": "https://whykusanagi.xyz/blog/corrupted-theme-vortex", "datePublished": "2026-03-01" },
-        { "@type": "BlogPosting", "headline": "Celeste Discord Bot Command Guide (Go Overhaul)", "url": "https://whykusanagi.xyz/blog/celeste-discord-command-guide", "datePublished": "2026-02-08" },
-        { "@type": "BlogPosting", "headline": "Zero-Context Validation for Documentation Quality", "url": "https://whykusanagi.xyz/blog/zero-context-validation", "datePublished": "2026-02-05" },
-        { "@type": "BlogPosting", "headline": "NIKKE Core Dust Breakpoints Guide", "url": "https://whykusanagi.xyz/blog/nikke-coredust-breakpoints", "datePublished": "2025-11-27" },
-        { "@type": "BlogPosting", "headline": "NIKKE CP Deficit Calculator & Stat Penalty Guide", "url": "https://whykusanagi.xyz/blog/nikke-deficit-calculator", "datePublished": "2025-11-27" },
-        { "@type": "BlogPosting", "headline": "NIKKE SR Doll Calculator: Resource Planning Guide", "url": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator", "datePublished": "2025-01-27" },
-        { "@type": "BlogPosting", "headline": "NIKKE Endgame Tierlist & Investment Guide", "url": "https://whykusanagi.xyz/blog/nikke-tierlist-api", "datePublished": "2025-01-27" },
-        { "@type": "BlogPosting", "headline": "Building Enterprise Guardrails for AI Development", "url": "https://whykusanagi.xyz/blog/ai-guardrails-template", "datePublished": "2025-01-26" },
-        { "@type": "BlogPosting", "headline": "Production-Ready Glassmorphic Design System", "url": "https://whykusanagi.xyz/blog/corrupted-theme-design-system", "datePublished": "2025-01-26" },
-        { "@type": "BlogPosting", "headline": "VTuber Character Measurement Tool with MediaPipe", "url": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool", "datePublished": "2025-01-26" },
-        { "@type": "BlogPosting", "headline": "Multi-Client Facial Tracking Relay for VTubers", "url": "https://whykusanagi.xyz/blog/vtuberhub-facial-tracking-relay", "datePublished": "2025-01-26" }
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
       ]
-    }
-    </script>
-    <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch · Open Source, Streaming & Game Guides",
+          "item": "https://whykusanagi.xyz/blog/"
+        }
       ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://whykusanagi.xyz/blog/#page",
+      "url": "https://whykusanagi.xyz/blog/",
+      "name": "Corrupted Dispatch · Open Source, Streaming & Game Guides",
+      "description": "Read Corrupted Dispatch for Celeste CLI releases, open-source tools, VTuber facial tracking guides, game calculators and security research by Celeste.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "Corrupted Dispatch",
+        "numberOfItems": 27,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/corrupted-theme-v035",
+              "name": "Corrupted Theme 0.3.5: even the errors belong here"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/celeste-cli-v200",
+              "name": "Celeste CLI v2.0.0: Safer Edits, a Sharper Code Graph, Your Editor"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/corrupted-theme-v034",
+              "name": "Corrupted Theme 0.3.4: A Whole Page From One Stylesheet"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/celeste-cli-v116",
+              "name": "Celeste CLI v1.16.0: Local Models, Full Tool Access"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/celeste-cli-v113",
+              "name": "Celeste CLI v1.13.0: MCP, Both Directions"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/corrupted-theme-v030",
+              "name": "Corrupted Theme 0.3.0: One Home for the Glitch Libraries, Deterministic Render-to-Video, and an LLM-Readable Surface"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/ld-advisory",
+              "name": "LD Cloud, LDPlayer, and LDShop: A Security Advisory"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/ld-advisory-part-2",
+              "name": "LDPlayer Part 2: Inside the Bundle"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/celeste-cli-v1112",
+              "name": "Celeste CLI v1.11.2: Config Profiles Stick, and /model Stops Lying"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/fugu-vs-grok-celeste-cli",
+              "name": "Fugu vs Grok: Benchmarking Sakana AI in Celeste CLI v1.11.2"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/celesteops-local-first-control-panel",
+              "name": "I Built My Own Task Manager Instead of Opening Obsidian"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/corrupted-theme-v021",
+              "name": "Corrupted Theme 0.2.1: 14 new components, a real CDN, and security hardening"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/celeste-cli-v18",
+              "name": "Celeste CLI v1.8: Grimoire Config, Code Graph, MCP Server, and Agentic AI"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/celeste-streaming-toolkit",
+              "name": "Celeste goes live on Twitch and TikTok"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/abyssal-conquest-demo",
+              "name": "Abyssal Conquest: Free Rails Shooter in Your Browser - Play Now"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/nikke-tierlist-maker",
+              "name": "NIKKE Tierlist Maker: Drag-and-Drop Custom Tier Lists with PNG Export"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/corrupted-theme-vortex",
+              "name": "Corrupted Theme Vortex: Interstellar-Style Black Hole Animation"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/celeste-discord-command-guide",
+              "name": "Celeste Discord Command Guide (Go Overhaul)"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/zero-context-validation",
+              "name": "Zero-Context Validation: Test Documentation Completeness with Blind Sub-Agents"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 20,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/nikke-coredust-breakpoints",
+              "name": "NIKKE Core Dust Breakpoints"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 21,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/nikke-deficit-calculator",
+              "name": "NIKKE CP Deficit Calculator"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 22,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/nikke-tierlist-api",
+              "name": "NIKKE Tierlist & Recommendation API"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 23,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/nikke-sr-doll-calculator",
+              "name": "NIKKE SR Doll Leveling Calculator"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 24,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/vtuberhub-facial-tracking-relay",
+              "name": "One facial tracking feed for multiple apps"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 25,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/vthree-sizes-measurement-tool",
+              "name": "Measuring a character with MediaPipe Pose"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 26,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/corrupted-theme-design-system",
+              "name": "Building a Production-Ready Glassmorphic Design System"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 27,
+            "item": {
+              "@type": "Article",
+              "url": "https://whykusanagi.xyz/blog/ai-guardrails-template",
+              "name": "Enterprise Guardrails for AI Development"
+            }
+          }
+        ]
+      }
     }
-    </script>
-    </head>
-  <body class="has-video-bg">
-    <script src="../assets/js/loading.js"></script>
-
-    <!-- Video background (package structure) -->
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell blog-page">
-      <div class="container blog-index">
-        <header>
-          <h1>Corrupted Dispatch</h1>
-          <p>Stories from Celeste's union of VTuber lore, gamer-tech lifestyle, and AI corruption aesthetics.</p>
-          <p><strong>Who this is for:</strong> readers looking for NIKKE optimization guides, VTuber tooling writeups, and practical dev workflow posts.</p>
-        </header>
-        <div class="blog-layout">
-          <div class="blog-column scrollable-column">
-            <article class="card" data-published="2026-10-22">
-              <h2><a href="corrupted-theme-v035">Corrupted Theme 0.3.5: even the errors belong here</a></h2>
-              <p>20 styled HTTP error pages, shared status copy, standalone HTML documents, and reusable CSS bring failure states into the design system. Use the ready-made pages or keep your own renderer and navigation.</p>
-              <p><small>release notes, design system, HTTP errors, error pages, CSS, corrupted theme</small></p>
-            </article>
-
-            <article class="card" data-published="2026-10-09">
-              <h2><a href="celeste-cli-v200">Celeste CLI v2.0.0: Safer Edits, a Sharper Code Graph, Your Editor</a></h2>
-              <p>The major release. A <code>/v2</code> module path with signed binaries that update themselves, checkpointed edits you can <code>/undo</code> and <code>/rewind</code>, type-checked Go call graphs and tree-sitter in every release binary, hooks and MCP servers that ask first, <code>celeste acp</code> for Zed and JetBrains, and an opt-in OS sandbox.</p>
-              <p><small>release notes, celeste-cli, v2, Go CLI, code graph, tree-sitter, checkpoints, hooks, MCP, ACP, Zed, JetBrains, sandbox, security</small></p>
-            </article>
-
-            <article class="card" data-published="2026-10-08">
-              <h2><a href="corrupted-theme-v034">Corrupted Theme 0.3.4: A Whole Page From One Stylesheet</a></h2>
-              <p>0.3.4 grows <code>editorial.css</code> from an article frame into a complete page vocabulary — cards, ranked tables, meters, chart frames, legends, galleries and post chrome — so a consuming site can delete its own post-content stylesheet. +3.6&nbsp;KB gzipped, nothing renamed, and CSS exports now describe their own classes and knobs to LLM agents.</p>
-              <p><small>release notes, design system, editorial, data pages, CSS, accessibility, agent surface, CDN, corrupted theme</small></p>
-            </article>
-
-            <article class="card" data-published="2026-08-21">
-              <h2><a href="celeste-cli-v116">Celeste CLI v1.16.0: Local Models, Full Tool Access</a></h2>
-              <p>v1.16.0 makes any OpenAI-compatible server on <code>localhost</code> a first-class provider — Ollama, LM Studio, mlx-vlm — with the whole toolset and a context window you set yourself. v1.15.1 makes unattended <code>celeste agent</code> runs actually do the work.</p>
-              <p><small>release notes, celeste-cli, local LLM, Ollama, LM Studio, mlx-vlm, context window, headless agent, Go CLI, MCP</small></p>
-            </article>
-
-            <article class="card" data-published="2026-07-12">
-              <h2><a href="celeste-cli-v113">Celeste CLI v1.13.0: MCP, Both Directions</a></h2>
-              <p>v1.13.0 adds <code>celeste mcp install</code> (Celeste writes herself into Claude Desktop, Cursor, and Claude Code), a runtime <code>/mcp</code> panel, a native Streamable-HTTP transport, foreign config discovery, the model-callable <code>ask</code> tool, and a rebuilt TUI status line.</p>
-              <p><small>release notes, celeste-cli, MCP, Claude Desktop, Cursor, Claude Code, Streamable-HTTP, Go CLI, TUI, ask tool</small></p>
-            </article>
-
-            <article class="card" data-published="2026-07-09">
-              <h2><a href="corrupted-theme-v030">Corrupted Theme 0.3.0: One Home for the Glitch Libraries, Deterministic Render-to-Video, and an LLM-Readable Surface</a></h2>
-              <p>0.3.0 absorbs the glitch libraries copy-pasted across celeste-tts-bot, the site thumbnail-generator, youtube_poop, and spatial_videos into one canonical package: a stream overlay suite, CorruptedMandala, canvas transitions, 17 anime-blocks classes, 12 composite transitions, anime.js-derived orchestration components, deterministic render-to-video, and a manifest built for LLM agents.</p>
-              <p><small>release notes, design system, animation, CDN, video, LLM, glassmorphism, corrupted theme</small></p>
-            </article>
-            <article class="card" data-published="2026-07-09">
-              <h2><a href="ld-advisory">LD Cloud, LDPlayer, and LDShop: A Security Advisory</a></h2>
-              <p>Twenty-three publicly listable Huawei Cloud buckets tied to LD Cloud, LDPlayer, and LDShop held database backups, bastion-host dumps, and session recordings of users logging into games like Wuthering Waves. What I confirmed, why the cloud-streaming architecture makes it worse than a routine leak, and what to do tonight.</p>
-              <p><small>security advisory, LD Cloud, LDPlayer, LDShop, data exposure, Wuthering Waves, credential safety</small></p>
-            </article>
-            <article class="card" data-published="2026-07-09">
-              <h2><a href="ld-advisory-part-2">LDPlayer Part 2: Inside the Bundle</a></h2>
-              <p>Twelve days after the disclosure: the buckets are closed, but LD is silent, Kuro deflected the report, and the local LDPlayer install ships an analytics SDK with encryption Citizen Lab already documented as broken, on top of an Android image unpatched since 2019.</p>
-              <p><small>security advisory, LDPlayer, MobTech SDK, Citizen Lab, Android security, follow-up</small></p>
-            </article>
-            <article class="card" data-published="2026-06-23">
-              <h2><a href="celeste-cli-v1112">Celeste CLI v1.11.2: Config Profiles Stick, and /model Stops Lying</a></h2>
-              <p>Release notes for v1.11.2: read commands now honor the <code>-config</code> profile flag instead of falling back to the default, and the TUI <code>/model</code> picker lists the real models your provider serves. Includes a recap of the 1.11.x line that made Sakana's Fugu the default.</p>
-              <p><small>release notes, celeste-cli, Go CLI, config profiles, TUI model picker, Sakana Fugu, provider models, MCP, GPG-signed release</small></p>
-            </article>
-            <article class="card" data-published="2026-06-23">
-              <h2><a href="fugu-vs-grok-celeste-cli">Fugu vs Grok: Benchmarking Sakana AI in Celeste CLI v1.11.2</a></h2>
-              <p>I added Sakana AI's Fugu model to celeste-cli and ran it against Grok on ten reasoning problems and a dependency-DAG subagent relay, persona left on. Fugu went 10 for 10 to Grok's 8, drove the DAG cleanly where Grok ran flaky, and is now the default model.</p>
-              <p><small>Sakana AI, Fugu, Grok, LLM benchmark, AI agent DAG, subagent orchestration, Go CLI, OpenAI compatible, 1M context, code review</small></p>
-            </article>
-            <article class="card" data-published="2026-06-02">
-              <h2><a href="celesteops-local-first-control-panel">I Built My Own Task Manager Instead of Opening Obsidian</a></h2>
-              <p>CelesteOps is a local-first macOS control panel that shares one SQLite backlog with Claude Code, Claude Desktop, Cursor, and Codex over MCP. Specs and plans live out of git but stay queryable, every client pairs with a revocable token, and a dependency graph shows what's blocking what. Signed, encrypted, local.</p>
-              <p><small>local-first, MCP, task manager, SQLite, Claude Code, Codex, Cursor, agent tooling, spec storage, PGP-signed release</small></p>
-            </article>
-            <article class="card" data-published="2026-05-25">
-              <h2><a href="corrupted-theme-v021">Corrupted Theme 0.2.1: 14 new components, a real CDN, and security hardening</a></h2>
-              <p>The 0.2.0 and 0.2.1 releases push Corrupted Theme from a styles library to a production-ready framework: 14 new components, same-origin CDN distribution with SRI, a live demo site, a canonical data layer for cross-language consumers, NSFW handling consolidation, and a CodeQL-driven security pass.</p>
-              <p><small>release notes, design system, glassmorphism, CDN, SRI, components, security hardening, CSS framework</small></p>
-            </article>
-            <article class="card" data-published="2026-04-04">
-              <h2><a href="celeste-cli-v18">Celeste CLI v1.8: Grimoire Config, Code Graph, MCP Server, and Agentic AI</a></h2>
-              <p>Biggest release yet. .grimoire project context, semantic code search without embeddings, MCP server mode, session persistence with undo, plan mode, extended thinking, and cost tracking. Open-source Go CLI.</p>
-              <p><small>Go CLI, MCP server, AI agent, code graph, semantic search, Bubble Tea TUI, open source</small></p>
-            </article>
-            <article class="card" data-published="2026-04-04">
-              <h2><a href="celeste-streaming-toolkit">Celeste on Twitch and TikTok: Your AI VTuber Entertainer Goes Live</a></h2>
-              <p>Celeste reacts to your TikTok gifts in real-time, nags you about gacha dailies, catches duplicate links, monitors cross-channel drama, and dances on screen with chroma animations. Here's what she does for her fans.</p>
-              <p><small>AI VTuber, TikTok Live, Twitch, channel points, gacha reminders, chroma animations</small></p>
-            </article>
-            <article class="card" data-published="2026-04-01">
-              <h2><a href="abyssal-conquest-demo">Abyssal Conquest: Free Rails Shooter in Your Browser - Play Now</a></h2>
-              <p>A full NIKKE-inspired rails shooter you can play free right now. Boss fights with unique mechanics, burst skills, equipment, original soundtrack, infinite boss rush with global leaderboards, and an AC-130 gunship mode.</p>
-              <p><small>Free browser game, rails shooter, boss fights, leaderboards, original soundtrack, AC-130 mode</small></p>
-            </article>
-            <article class="card" data-published="2026-03-24">
-              <h2><a href="nikke-tierlist-maker">NIKKE Tierlist Maker: Drag-and-Drop Custom Tier Lists with PNG Export</a></h2>
-              <p>Build and share custom NIKKE tier lists with drag-and-drop, color-coded tiers, element-colored portraits, and one-click PNG export. Free at nikkers.cc.</p>
-              <p><small>NIKKE tier list maker, custom tierlist, PNG export, drag and drop, nikkers.cc</small></p>
-            </article>
-            <article class="card" data-published="2026-03-01">
-              <h2><a href="corrupted-theme-vortex">Corrupted Theme Vortex: Interstellar-Style Black Hole Animation</a></h2>
-              <p>Real-time black hole animation with accretion disk physics, spaghettification, and Saturn-ring depth layering. Canvas-rendered for glassmorphic UI backgrounds. Corrupted Theme v0.1.8.</p>
-              <p><small>Canvas animation, black hole, glassmorphic design system, npm package, voidpunk</small></p>
-            </article>
-            <article class="card" data-published="2026-02-08">
-              <h2><a href="celeste-discord-command-guide">Celeste Discord Command Guide (Go Overhaul)</a></h2>
-              <p>Updated command reference for chat, voice, gacha, doujin recommendations, raid scheduling, radio controls, and moderation.</p>
-              <p><small>Current slash syntax, permission notes, NSFW rules</small></p>
-            </article>
-            <article class="card" data-published="2026-02-05">
-              <h2><a href="zero-context-validation">Zero-Context Validation: Test Documentation Completeness with Blind Sub-Agents</a></h2>
-              <p>Spawn blind sub-agents to test your documentation - they expose blindspots you can't see because you have context. Production documentation testing for AI-assisted development.</p>
-              <p><small>Claude Code skill, documentation testing, AI development tools, developer productivity</small></p>
-            </article>
-            <article class="card" data-published="2025-11-27">
-              <h2><a href="nikke-coredust-breakpoints">NIKKE Core Dust Breakpoints</a></h2>
-              <p>Data-driven analysis tool to identify optimal outpost levels for maximum core dust production. Modular Python library with interactive Plotly visualizations.</p>
-              <p><small>41 breakpoints across 400 levels, comprehensive test coverage, production-ready</small></p>
-            </article>
-            <article class="card" data-published="2025-11-27">
-              <h2><a href="nikke-deficit-calculator">NIKKE CP Deficit Calculator</a></h2>
-              <p>Self-contained calculator for determining Combat Power deficit and stat penalties in Goddess of Victory: NIKKE. Piecewise function with 99.5% accuracy.</p>
-              <p><small>501 data points, self-contained dataset, production-ready for nikkers.gg</small></p>
-            </article>
-            <article class="card" data-published="2025-01-27">
-              <h2><a href="nikke-tierlist-api">NIKKE Tierlist & Recommendation API</a></h2>
-              <p>Production-ready Cloudflare Workers API for NIKKE tierlist browsing and AI-powered squad recommendations. 164 units with real union investment data.</p>
-              <p><small>Cloudflare Workers, OpenAPI docs, comprehensive test coverage, built for nikkers.cc</small></p>
-            </article>
-            <article class="card" data-published="2025-01-27">
-              <h2><a href="nikke-sr-doll-calculator">NIKKE SR Doll Leveling Calculator</a></h2>
-              <p>Interactive calculator for estimating resources needed to level SR dolls to Phase 15. Includes luck calculator for super success rates.</p>
-              <p><small>Resource planning, luck tracking, corrupted-theme UI</small></p>
-            </article>
-            <article class="card" data-published="2025-01-26">
-              <h2><a href="vtuberhub-facial-tracking-relay">Multi-Client Facial Tracking Relay for VTubers</a></h2>
-              <p>Split iFacialMocap UDP streams to multiple applications simultaneously. Zero-latency Go relay for VTube Studio, Warudo, and replay tooling.</p>
-              <p><small>Sub-millisecond latency, packet dumping, cross-platform</small></p>
-            </article>
-            <article class="card" data-published="2025-01-26">
-              <h2><a href="vthree-sizes-measurement-tool">Automated VTuber Character Measurement Tool</a></h2>
-              <p>Extract accurate body measurements from anime character images using Google MediaPipe Pose detection for character design and 3D modeling.</p>
-              <p><small>Open-source Python tool, Google Colab ready, unit tested</small></p>
-            </article>
-            <article class="card" data-published="2025-01-26">
-              <h2><a href="corrupted-theme-design-system">Building a Production-Ready Glassmorphic Design System</a></h2>
-              <p>How I built Corrupted Theme—a production-ready glassmorphic CSS framework with enterprise-grade standards, Docker showcase, and npm distribution.</p>
-              <p><small>50+ components, WCAG AA compliance, npm package</small></p>
-            </article>
-            <article class="card" data-published="2025-01-26">
-              <h2><a href="ai-guardrails-template">Enterprise Guardrails for AI Development</a></h2>
-              <p>Walkthrough of the ai_development template that keeps AI repos compliant with CLAUDE.md, MCP workflows, and detect-secrets.</p>
-              <p><small>Includes bootstrap steps + audit guidance</small></p>
-            </article>
-          </div>
-        </div>
-      </div>
-
-    <script>
-      // Self-sorting index: order cards newest-first by their data-published
-      // date so a new post can be dropped anywhere in the list and still land
-      // in date order. Static HTML is already sorted (no-JS / crawlers see the
-      // right order); this only re-settles after future edits.
-      (function () {
-        const col = document.querySelector('.scrollable-column');
-        if (!col) return;
-        [...col.querySelectorAll(':scope > .card')]
-          .sort((a, b) => (b.dataset.published || '').localeCompare(a.dataset.published || ''))
-          .forEach((card) => col.appendChild(card));
-      })();
-    </script>
-    </main>
-
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-blog"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="page">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main"><div class="ct-page-header"><div class="ct-header-content"><div class="ct-header-copy"><div class="kicker"><svg viewBox="0 0 24 24" class="gem" aria-hidden="true"><path d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0" fill="currentColor"/></svg>Writing &nbsp; / &nbsp; 27 posts</div><h1>Corrupted <em>Dispatch</em></h1><p>Notes from the stream, open-source releases, security research and game guides.</p></div></div></div>
+<section class="bound section"><a class="feature" href="/blog/corrupted-theme-v035"><div class="errorart" aria-hidden="true"><span>404</span></div><div><small>Design &nbsp; / &nbsp; 22 Oct 2026</small><h2>Even the errors belong here</h2><p>How Corrupted Theme 0.3.5 brought 20 HTTP error pages into the design system.</p><strong>Read the post <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></strong></div></a>
+<div class="sectionline"><svg viewBox="0 0 24 24" class="gem" aria-hidden="true"><path d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0" fill="currentColor"/></svg><h2>Archive</h2><span></span><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div><div class="searchbar"><div class="filters" hidden><button aria-pressed="true">All</button><button aria-pressed="false">Design</button><button aria-pressed="false">Celeste CLI</button><button aria-pressed="false">Games</button><button aria-pressed="false">Research</button><button aria-pressed="false">Projects</button></div><input type="search" id="find" aria-label="Search post titles" placeholder="Search titles" hidden></div><p id="matches" role="status" hidden>No posts match. Try a different title or topic.</p>
+<div class="ct-post-list">
+<a class="ct-post-card" href="/blog/corrupted-theme-v035" data-kind="Design"><time class="ct-post-date" datetime="2026-10-22">2026-10-22</time><span class="kind">Design</span><h3 class="ct-post-title">Corrupted Theme 0.3.5: even the errors belong here</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/celeste-cli-v200" data-kind="Celeste CLI"><time class="ct-post-date" datetime="2026-10-09">2026-10-09</time><span class="kind">Celeste CLI</span><h3 class="ct-post-title">Celeste CLI v2.0.0: Safer Edits, a Sharper Code Graph, Your Editor</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/corrupted-theme-v034" data-kind="Design"><time class="ct-post-date" datetime="2026-10-08">2026-10-08</time><span class="kind">Design</span><h3 class="ct-post-title">Corrupted Theme 0.3.4: A Whole Page From One Stylesheet</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/celeste-cli-v116" data-kind="Celeste CLI"><time class="ct-post-date" datetime="2026-08-21">2026-08-21</time><span class="kind">Celeste CLI</span><h3 class="ct-post-title">Celeste CLI v1.16.0: Local Models, Full Tool Access</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/celeste-cli-v113" data-kind="Celeste CLI"><time class="ct-post-date" datetime="2026-07-12">2026-07-12</time><span class="kind">Celeste CLI</span><h3 class="ct-post-title">Celeste CLI v1.13.0: MCP, Both Directions</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/corrupted-theme-v030" data-kind="Design"><time class="ct-post-date" datetime="2026-07-09">2026-07-09</time><span class="kind">Design</span><h3 class="ct-post-title">Corrupted Theme 0.3.0: One Home for the Glitch Libraries, Deterministic Render-to-Video, and an LLM-Readable Surface</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/ld-advisory" data-kind="Research"><time class="ct-post-date" datetime="2026-07-09">2026-07-09</time><span class="kind">Research</span><h3 class="ct-post-title">LD Cloud, LDPlayer, and LDShop: A Security Advisory</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/ld-advisory-part-2" data-kind="Research"><time class="ct-post-date" datetime="2026-07-09">2026-07-09</time><span class="kind">Research</span><h3 class="ct-post-title">LDPlayer Part 2: Inside the Bundle</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/celeste-cli-v1112" data-kind="Celeste CLI"><time class="ct-post-date" datetime="2026-06-23">2026-06-23</time><span class="kind">Celeste CLI</span><h3 class="ct-post-title">Celeste CLI v1.11.2: Config Profiles Stick, and /model Stops Lying</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/fugu-vs-grok-celeste-cli" data-kind="Celeste CLI"><time class="ct-post-date" datetime="2026-06-23">2026-06-23</time><span class="kind">Celeste CLI</span><h3 class="ct-post-title">Fugu vs Grok: Benchmarking Sakana AI in Celeste CLI v1.11.2</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/celesteops-local-first-control-panel" data-kind="Projects"><time class="ct-post-date" datetime="2026-06-02">2026-06-02</time><span class="kind">Projects</span><h3 class="ct-post-title">I Built My Own Task Manager Instead of Opening Obsidian</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/corrupted-theme-v021" data-kind="Design"><time class="ct-post-date" datetime="2026-05-25">2026-05-25</time><span class="kind">Design</span><h3 class="ct-post-title">Corrupted Theme 0.2.1: 14 new components, a real CDN, and security hardening</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/celeste-cli-v18" data-kind="Celeste CLI"><time class="ct-post-date" datetime="2026-04-04">2026-04-04</time><span class="kind">Celeste CLI</span><h3 class="ct-post-title">Celeste CLI v1.8: Grimoire Config, Code Graph, MCP Server, and Agentic AI</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/celeste-streaming-toolkit" data-kind="Projects"><time class="ct-post-date" datetime="2026-04-04">2026-04-04</time><span class="kind">Projects</span><h3 class="ct-post-title">Celeste goes live on Twitch and TikTok</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/abyssal-conquest-demo" data-kind="Projects"><time class="ct-post-date" datetime="2026-04-01">2026-04-01</time><span class="kind">Projects</span><h3 class="ct-post-title">Abyssal Conquest: Free Rails Shooter in Your Browser - Play Now</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/nikke-tierlist-maker" data-kind="Games"><time class="ct-post-date" datetime="2026-03-24">2026-03-24</time><span class="kind">Games</span><h3 class="ct-post-title">NIKKE Tierlist Maker: Drag-and-Drop Custom Tier Lists with PNG Export</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/corrupted-theme-vortex" data-kind="Design"><time class="ct-post-date" datetime="2026-03-01">2026-03-01</time><span class="kind">Design</span><h3 class="ct-post-title">Corrupted Theme Vortex: Interstellar-Style Black Hole Animation</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/celeste-discord-command-guide" data-kind="Projects"><time class="ct-post-date" datetime="2026-02-08">2026-02-08</time><span class="kind">Projects</span><h3 class="ct-post-title">Celeste Discord Command Guide (Go Overhaul)</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/zero-context-validation" data-kind="Projects"><time class="ct-post-date" datetime="2026-02-05">2026-02-05</time><span class="kind">Projects</span><h3 class="ct-post-title">Zero-Context Validation: Test Documentation Completeness with Blind Sub-Agents</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/nikke-coredust-breakpoints" data-kind="Games"><time class="ct-post-date" datetime="2025-11-27">2025-11-27</time><span class="kind">Games</span><h3 class="ct-post-title">NIKKE Core Dust Breakpoints</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/nikke-deficit-calculator" data-kind="Games"><time class="ct-post-date" datetime="2025-11-27">2025-11-27</time><span class="kind">Games</span><h3 class="ct-post-title">NIKKE CP Deficit Calculator</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/nikke-tierlist-api" data-kind="Games"><time class="ct-post-date" datetime="2025-01-27">2025-01-27</time><span class="kind">Games</span><h3 class="ct-post-title">NIKKE Tierlist & Recommendation API</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/nikke-sr-doll-calculator" data-kind="Games"><time class="ct-post-date" datetime="2025-01-27">2025-01-27</time><span class="kind">Games</span><h3 class="ct-post-title">NIKKE SR Doll Leveling Calculator</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/vtuberhub-facial-tracking-relay" data-kind="Projects"><time class="ct-post-date" datetime="2025-01-26">2025-01-26</time><span class="kind">Projects</span><h3 class="ct-post-title">One facial tracking feed for multiple apps</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/vthree-sizes-measurement-tool" data-kind="Projects"><time class="ct-post-date" datetime="2025-01-26">2025-01-26</time><span class="kind">Projects</span><h3 class="ct-post-title">Measuring a character with MediaPipe Pose</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/corrupted-theme-design-system" data-kind="Design"><time class="ct-post-date" datetime="2025-01-26">2025-01-26</time><span class="kind">Design</span><h3 class="ct-post-title">Building a Production-Ready Glassmorphic Design System</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a>
+<a class="ct-post-card" href="/blog/ai-guardrails-template" data-kind="Projects"><time class="ct-post-date" datetime="2025-01-26">2025-01-26</time><span class="kind">Projects</span><h3 class="ct-post-title">Enterprise Guardrails for AI Development</h3><svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></section>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>

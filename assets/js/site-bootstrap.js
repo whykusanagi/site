@@ -114,34 +114,6 @@ if (clockEl) {
     }).start();
   });
 }
-// === NsfwReveal (art.html / wallpapers.html) ===
-// Marker: data-nsfw-reveal on <img> elements.
-// Site default is nsfw:true → .reveal() is called immediately so content is
-// visible by default. The component is wired now so Task 16 (NSFW option
-// canonicalization) can gate .reveal() behind a session preference without
-// touching page markup again.
-//
-// NsfwReveal has no built-in defaultOpen option; we replicate that behaviour
-// by calling .reveal() after construction when the site preference is open.
-function initNsfwReveal() {
-  const targets = document.querySelectorAll('[data-nsfw-reveal]');
-  if (!targets.length) return;
-
-  import('https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/lib/nsfw-reveal.js').then(({ NsfwReveal }) => {
-    targets.forEach(el => {
-      const nr = new NsfwReveal(el, { warning: '18+ — click to reveal' });
-      // nsfw:true site default → reveal immediately (content visible on load).
-      // Task 16 will conditionally skip this call for opted-out sessions.
-      nr.reveal();
-    });
-  });
-}
-
-// wallpapers.html: items are inline HTML, available immediately.
-initNsfwReveal();
-
-// art.html: gallery is populated asynchronously from JSON; wait for the signal.
-document.addEventListener('gallery:loaded', initNsfwReveal, { once: true });
 
 // Reference sheets use the theme lightbox; real image links remain usable without JS.
 const referenceGallery = document.querySelector('[data-reference-gallery]');

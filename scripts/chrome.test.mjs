@@ -1,52 +1,64 @@
-/**
- * Every page a visitor can land on must offer a way out.
- *
- * The presentation decks shipped with zero <a> elements while being in the
- * sitemap and linked from /tools, which on an 18+ commerce site means no
- * route to Privacy, Terms, DMCA or Refunds.
- */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { allPages } from './lib/pages.mjs';
+import { allPages, cleanUrl } from './lib/pages.mjs';
+import { layout } from './lib/layout.mjs';
 
-const NAV_EXEMPT = new Set([
-  '404.html',
-  'blog/_template.html',
+// These surfaces are embedded in captures or streaming software.
+const renderTargets = new Set([
   'tools/thumbnail-generator/index.html',
   'tools/neo-deco-portrait/index.html',
   'subathon-tracker.html',
 ]);
-
+const links = (markup) => [...markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]);
 for (const file of allPages()) {
-  if (NAV_EXEMPT.has(file)) continue;
-  const html = readFileSync(file, 'utf8');
-
-  test(`${file}: has the shared nav and footer mounts`, () => {
-    assert.match(html, /data-site-nav/, 'no [data-site-nav] mount');
-    assert.match(html, /data-site-footer/, 'no [data-site-footer] mount');
-    assert.match(html, /assets\/js\/nav\.js/, 'nav.js is not loaded');
-  });
-
-  test(`${file}: loads Font Awesome for the nav icons`, () => {
-    // nav.js injects icon markup; without the stylesheet the navbar renders
-    // eight blank squares, which is what countdown.html did.
-    assert.match(html, /font-?awesome/i, 'nav present but Font Awesome missing');
+  if (renderTargets.has(file)) continue;
+  test(file + ' has accessible static navigation and policy links', () => {
+    const html = readFileSync(file, 'utf8');
+    assert.ok(layout(html, cleanUrl(file)) === html, 'Run npm run og-cards to refresh the layout');
+    const header = html.match(/<header data-site-nav[\s\S]*?<\/header>/g) ?? [];
+    const footer = html.match(/<footer data-site-footer[\s\S]*?<\/footer>/g) ?? [];
+    assert.equal(header.length, 1);
+    assert.equal(footer.length, 1);
+    assert.deepEqual(links(header[0]), [
+      '/',
+      '/',
+      '/celeste',
+      '/tools',
+      '/music',
+      '/wallpapers',
+      '/doujin',
+      '/blog/',
+      '/links',
+    ]);
+    for (const path of ['/privacy', '/terms', '/dmca', '/refunds'])
+      assert.ok(links(footer[0]).includes(path), path);
+    const skip = html.match(/<a class="skip" href="#([^"]+)"/)?.[1];
+    assert.ok(skip && html.includes('id="' + skip + '"'), 'Skip link must reach its target');
+    assert.ok(/src="\/assets\/js\/(nav|refresh)\.js"/.test(html), 'Mobile menu script');
+    assert.ok(html.includes('href="/assets/css/navigation.css"'));
   });
 }
 
-test('the home page keeps its three primary destinations', () => {
-  const home = readFileSync('index.html', 'utf8');
-  const links = home.match(/<div class="buttons">([\s\S]*?)<\/div>/)?.[1] ?? '';
-  assert.deepEqual([...links.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
-    ['tools', 'doujin', 'blog/']);
-});
-
-test('tools leads with cards whose names and destinations match the public list', () => {
-  const html = readFileSync('tools.html', 'utf8');
-  const list = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  const cards = [...html.matchAll(/<div class="tool-card glass-card">[\s\S]*?<h2[^>]*>([^<]+)<\/h2>[\s\S]*?<a href="([^"]+)"/g)];
-  assert.match(html, /<h1[^>]*>[^<]+<\/h1>\s*<p class="intro">[^<]+<\/p>\s*<div class="tools-grid">/);
-  assert.deepEqual(cards.map(([, name, href]) => [name, new URL(href, 'https://whykusanagi.xyz/').href]),
-    list.itemListElement.map(({ item }) => [item.name, item.url]));
+test('Homepage pins link to the featured public projects listed in the directory', () => {
+  const repos = (html) =>
+    new Set(
+      links(html)
+        .filter((href) => href.startsWith('https://github.com/whykusanagi/'))
+        .map((url) => url.split('/')[4]),
+    );
+  const pins = repos(readFileSync('index.html', 'utf8'));
+  const directory = repos(readFileSync('tools.html', 'utf8'));
+  assert.deepEqual(
+    pins,
+    new Set([
+      'celeste-cli',
+      'celeste-for-claude',
+      'corrupted-theme',
+      'zero-context-validation',
+      'nikke_malware',
+      'VTuberHub',
+    ]),
+  );
+  for (const pin of pins) assert.ok(directory.has(pin), pin);
 });

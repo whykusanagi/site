@@ -12,7 +12,7 @@ import { ORIGIN, indexablePages, cleanUrl, lastmod } from './lib/pages.mjs';
 // nikkers.cc parity and crawlers that still read them (spec S1).
 const RULES = [
   [/^\/$/,                                       '1.0', 'weekly'],
-  [/^\/(blog\/|celeste|celeste-lore-faq)$/,      '0.9', 'weekly'],
+  [/^\/(blog\/|celeste)$/,      '0.9', 'weekly'],
   [/^\/blog\/.+/,                                '0.8', 'monthly'],
   [/^\/tools(\/|$)/,                             '0.7', 'monthly'],
   [/^\/(privacy|terms|dmca|refunds|shipping)$/,  '0.3', 'yearly'],

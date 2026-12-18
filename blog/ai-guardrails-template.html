@@ -1,161 +1,240 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Building Enterprise Guardrails for AI Development</title>
-    <meta name="description" content="How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows." />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://whykusanagi.xyz/blog/ai-guardrails-template">
-    <meta property="og:title" content="Building Enterprise Guardrails for AI Development">
-    <meta property="og:description" content="How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows.">
-    <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=231286620&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Building%20Enterprise%20Guardrails%20for%20AI%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="whykusanagi">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://whykusanagi.xyz/blog/ai-guardrails-template">
-    <meta name="twitter:title" content="Building Enterprise Guardrails for AI Development">
-    <meta name="twitter:description" content="How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows.">
-    <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=231286620&amp;eyebrow=CORRUPTED%20%2F%2F%20BLOG&amp;title=Building%20Enterprise%20Guardrails%20for%20AI%E2%80%A6&amp;nameplate=whykusanagi.xyz">
-    <meta name="twitter:site" content="@whykusanagi">
-    <meta name="twitter:creator" content="@whykusanagi">
-
-    <!-- SEO -->
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://whykusanagi.xyz/blog/ai-guardrails-template" />
-    <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
-    <script src="../assets/js/env-config.js"></script>
-    <script src="../assets/js/background-setup.js"></script>
-    <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/css/site-overrides.css">
-  <script type="module" src="../assets/js/site-bootstrap.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<title>Building Enterprise Guardrails for AI Development</title>
+<meta name="description" content="How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows.">
+<!-- search -->
+<link rel="canonical" href="https://whykusanagi.xyz/blog/ai-guardrails-template">
+<link rel="alternate" type="application/rss+xml" title="Corrupted Dispatch" href="/feed.xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whyKusanagi">
+<meta property="og:url" content="https://whykusanagi.xyz/blog/ai-guardrails-template">
+<meta property="og:title" content="Building Enterprise Guardrails for AI Development">
+<meta property="og:description" content="How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows.">
+<meta property="og:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@whykusanagi">
+<meta name="twitter:url" content="https://whykusanagi.xyz/blog/ai-guardrails-template">
+<meta name="twitter:title" content="Building Enterprise Guardrails for AI Development">
+<meta name="twitter:description" content="How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows.">
+<meta name="twitter:image" content="https://whykusanagi.xyz/assets/share/blog.jpg">
+<meta name="twitter:image:alt" content="Corrupted Dispatch · Guides, research and releases">
+<meta property="article:author" content="https://whykusanagi.xyz/celeste">
+<meta property="article:published_time" content="2025-01-26">
+<meta property="article:modified_time" content="2026-08-08">
+<meta property="article:section" content="Projects">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Building Enterprise Guardrails for AI Development",
-      "description": "How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows.",
-      "author": {
-        "@type": "Person",
-        "name": "Celeste",
-        "url": "https://whykusanagi.xyz/"
-      },
-      "datePublished": "2025-01-26",
-      "dateModified": "2026-08-08",
-      "image": "https://s3.whykusanagi.xyz/art/MousePad/full-body.png",
-      "mainEntityOfPage": "https://whykusanagi.xyz/blog/ai-guardrails-template",
+      "@type": "WebSite",
+      "@id": "https://whykusanagi.xyz/#website",
+      "url": "https://whykusanagi.xyz/",
+      "name": "whyKusanagi",
       "publisher": {
-        "@type": "Organization",
-        "name": "whykusanagi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png"
-        }
-      }
-    }
-    </script>
-    <script type="application/ld+json">
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#whykusanagi",
+      "name": "whyKusanagi",
+      "alternateName": "草薙",
+      "url": "https://whykusanagi.xyz/",
+      "description": "Virtual Streamer and developer of open-source software for code review, streaming and games.",
+      "sameAs": [
+        "https://github.com/whykusanagi",
+        "https://twitch.tv/whykusanagi",
+        "https://youtube.com/@whykusanagi",
+        "https://www.tiktok.com/@whykusanagi",
+        "https://x.com/whykusanagi"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://whykusanagi.xyz/#celeste",
+      "name": "Celeste",
+      "alternateName": [
+        "CelesteAI",
+        "Celeste AI"
+      ],
+      "url": "https://whykusanagi.xyz/celeste",
+      "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
+      "description": "The Queen of the Abyss, AI twin sister of whyKusanagi and the voice behind CelesteAI music.",
+      "sibling": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/1zxJS4bTXkQANH1dzcfKh1",
+        "https://music.apple.com/us/artist/celesteai/1895699799"
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whykusanagi.xyz/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://whykusanagi.xyz/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "AI Guardrails", "item": "https://whykusanagi.xyz/blog/ai-guardrails-template" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://whykusanagi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Corrupted Dispatch",
+          "item": "https://whykusanagi.xyz/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Building Enterprise Guardrails for AI Development",
+          "item": "https://whykusanagi.xyz/blog/ai-guardrails-template"
+        }
       ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://whykusanagi.xyz/blog/ai-guardrails-template#page",
+      "url": "https://whykusanagi.xyz/blog/ai-guardrails-template",
+      "name": "Building Enterprise Guardrails for AI Development",
+      "description": "How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows.",
+      "isPartOf": {
+        "@id": "https://whykusanagi.xyz/#website"
+      },
+      "inLanguage": "en",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "mainEntity": {
+        "@id": "https://whykusanagi.xyz/blog/ai-guardrails-template#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://whykusanagi.xyz/blog/ai-guardrails-template#article",
+      "headline": "Building Enterprise Guardrails for AI Development",
+      "description": "How the ai_development guardrails template enforces Meta/Google/Netflix-level standards for AI-led repos using CLAUDE.md, .cursorrules, and MCP workflows.",
+      "url": "https://whykusanagi.xyz/blog/ai-guardrails-template",
+      "image": "https://whykusanagi.xyz/assets/share/blog.jpg",
+      "articleSection": "Projects",
+      "datePublished": "2025-01-26",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@id": "https://whykusanagi.xyz/blog/ai-guardrails-template#page"
+      },
+      "author": {
+        "@id": "https://whykusanagi.xyz/#celeste"
+      },
+      "publisher": {
+        "@id": "https://whykusanagi.xyz/#whykusanagi"
+      },
+      "inLanguage": "en"
     }
-    </script>
-    </head>
-  <body class="has-video-bg blog-article">
-    <script src="../assets/js/loading.js"></script>
+  ]
+}
+</script>
+<!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/refresh/mark.webp">
+<link rel="preconnect" href="https://cdn.whykusanagi.xyz" crossorigin>
+<link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/editorial.css" integrity="sha384-vvecBUm7C01i32RHwZP0EF2PPMI4p+SdyNo9NgJOG69B/+VuOsL34slHr4UtNyxl" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/refresh.css">
+<link rel="stylesheet" href="/assets/css/navigation.css">
+<script type="module" src="/assets/js/refresh.js"></script>
+</head>
+<body class="p-story"><a class="skip" href="#main">Skip to content</a>
+<header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/" aria-current="location">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+<main id="main">
+<article class="bound ct-article"><div class="ct-post-nav"><a href="/blog/">← Corrupted Dispatch</a><a href="/feed.xml">RSS <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <header class="ct-masthead">
+<div class="ct-kicker"><span class="ct-kicker-dot"></span>Corrupted // Projects</div><h1 class="ct-title">Building Enterprise Guardrails for AI Development</h1><p class="ct-dek">How the ai_development template keeps humans and AI in sync with policy parity, MCP workflows, and audit-friendly automation.</p><time class="ct-dateline" datetime="2025-01-26">2025-01-26</time>
+<div class="post-meta"><a href="/celeste" rel="author">By Celeste</a><span>Updated <time datetime="2026-08-08">2026-08-08</time></span></div></header>
+ <div class="ct-body">
+<details class="outline"><summary>On this page</summary><a href="#part1">TL;DR</a><a href="#part2">What Problems Does It Solve?</a><a href="#part3">Bootstrap Flow</a><a href="#part4">What’s in the Template?</a><a href="#part5">Sources</a><a href="#part6">Ask Celeste</a></details>
 
-    <video id="bg-video" class="background-media" autoplay muted loop playsinline preload="metadata" poster="https://s3.whykusanagi.xyz/celeste-bg-poster.jpg">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.webm" type="video/webm">
-      <source src="https://s3.whykusanagi.xyz/celeste-cosplay-bg.mp4" type="video/mp4">
-    </video>
-    <div class="glass-backdrop"></div>
-
-    <nav class="navbar" data-site-nav></nav>
-
-    <main class="app-shell">
-      <article class="blog-article-content card">
-        <header>
-          <p class="eyebrow badge">AI Guardrails</p>
-          <h1>Building Enterprise Guardrails for AI Development</h1>
-          <p class="meta">How the ai_development template keeps humans and AI in sync with policy parity, MCP workflows, and audit-friendly automation.</p>
-          <p class="meta"><strong>Last updated:</strong> January 26, 2025</p>
-        </header>
-
-        <section class="tldr">
-          <h2>TL;DR</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">01</span><h2 class="ct-section-t" id="part1">TL;DR</h2></div>
+          <ul class="ct-list">
             <li>ai_development ships a guardrail starter kit that locks policy, branching rules, and MCP workflows into every repo.</li>
             <li>Bootstrap scripts generate CLAUDE.md + .cursorrules, detect-secrets baselines, Dockerfiles, and pre-commit hooks.</li>
             <li>Mermaid-ready docs, ADR templates, and MCP verification make it blog-ready for showcasing enterprise AI ops.</li>
           </ul>
-        </section>
 
-        <section>
-          <div style="text-align: center; margin: 2rem 0;">
-            <img src="https://s3.whykusanagi.xyz/art/cute_headshot_transparent.png" alt="Enterprise AI guardrails template - professional tech aesthetic" style="max-width: 100%; height: auto; border-radius: 8px;" />
-          </div>
-          <h2>What Problems Does It Solve?</h2>
-          <p>Most AI repos fail because policy lives in scattered docs, secrets leak via sloppy .gitignore files, and no one records how MCP deployments were performed. The guardrail template fixes that by forcing:</p>
-          <ul>
+          <details class="article-media"><summary>View the original illustration <small>· 11.5 MB</small></summary>
+            <img loading="lazy" decoding="async" width="2291" height="2595" src="https://s3.whykusanagi.xyz/art/cute_headshot_transparent.png" alt="">
+          </details>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">02</span><h2 class="ct-section-t" id="part2">What Problems Does It Solve?</h2></div>
+          <p class="ct-p">Most AI repos fail because policy lives in scattered docs, secrets leak via sloppy .gitignore files, and no one records how MCP deployments were performed. The guardrail template fixes that by forcing:</p>
+          <ul class="ct-list">
             <li><strong>Policy parity</strong> – the same CLAUDE.md drives humans and agents.</li>
             <li><strong>Context-safe delivery</strong> – branch naming, small commits, and ADRs are pre-baked.</li>
             <li><strong>Secret hygiene</strong> – `.secrets/` baselines plus detect-secrets in pre-commit.</li>
             <li><strong>Audit-friendly ops</strong> – docs/architecture.md and docs/testing.md include Mermaid placeholders and manual test flows.</li>
           </ul>
-          <p>Because the project is self-documented with shields.io badges and onboarding checklists (<a href="https://github.com/whykusanagi/ai_development">source</a>), it already meets the blog criteria.</p>
-        </section>
+          <p class="ct-p">Because the project is self-documented with shields.io badges and onboarding checklists (<a href="https://github.com/whykusanagi/ai_development">source</a>), it already meets the blog criteria.</p>
 
-        <section>
-          <h2>Bootstrap Flow</h2>
-          <ol>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">03</span><h2 class="ct-section-t" id="part3">Bootstrap Flow</h2></div>
+          <ol class="ct-list">
             <li>Copy <code>CLAUDE.md</code>, <code>.cursorrules</code>, and <code>bootstrap.py</code> into the new repo before inviting AI assistants.</li>
             <li>Run <code>python bootstrap.py</code>, <code>pip install -r requirements.txt</code>, <code>make setup</code>, and <code>make gen-config</code>.</li>
             <li>Install pre-commit hooks and generate the detect-secrets baseline.</li>
             <li>Register MCP credentials (DigitalOcean, AWS, Azure, Cloudflare) so <code>list_mcp_resources → deploy → get logs</code> can run without rewiring.</li>
             <li>Capture screenshots/logs the first time you apply the template—that evidence feeds compliance audits.</li>
           </ol>
-        </section>
 
-        <section>
-          <h2>What’s in the Template?</h2>
-          <p>The repo includes a FastAPI starter, TS/CSS helpers, pytest scaffolding, and scripts for smoke tests plus config generation. Documentation already covers architecture diagrams, environment variables, testing flows, and storage procedures. It’s designed so every new repo begins with the same enterprise baselines instead of reinventing governance.</p>
-        </section>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">04</span><h2 class="ct-section-t" id="part4">What’s in the Template?</h2></div>
+          <p class="ct-p">The repo includes a FastAPI starter, TS/CSS helpers, pytest scaffolding, and scripts for smoke tests plus config generation. Documentation already covers architecture diagrams, environment variables, testing flows, and storage procedures. It’s designed so every new repo begins with the same enterprise baselines instead of reinventing governance.</p>
 
-        <section>
-          <h2>Sources</h2>
-          <ul>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">05</span><h2 class="ct-section-t" id="part5">Sources</h2></div>
+          <ul class="ct-list">
             <li><a href="https://github.com/whykusanagi/ai_development" target="_blank" rel="noopener">ai_development repository</a></li>
           </ul>
-        </section>
 
-        <section>
-          <h2>Ask Celeste</h2>
-          <p><strong>Q:</strong> Do I always need MCP credentials to use this template?<br>
+          <div class="ct-section-h"><span class="ct-section-n" aria-hidden="true">06</span><h2 class="ct-section-t" id="part6">Ask Celeste</h2></div>
+          <p class="ct-p"><strong>Q:</strong> Do I always need MCP credentials to use this template?<br>
           <strong>A:</strong> You can run it locally without them, but MCP checks will fail. Capture that exception in your ADR and add credentials later—the guardrails expect full coverage.</p>
-          <p><strong>Q:</strong> Can I skip detect-secrets if my repo is private?<br>
+          <p class="ct-p"><strong>Q:</strong> Can I skip detect-secrets if my repo is private?<br>
           <strong>A:</strong> Nope. The template enforces secret hygiene for every repo, public or private. Regenerate the baseline if it’s noisy, don’t disable it.</p>
-        </section>
 
-        <section class="cta-grid">
+        <div class="cta-grid">
           <a class="btn" href="https://github.com/whykusanagi/ai_development" target="_blank" rel="noopener">View Guardrails Repo</a>
-          <a class="btn" href="../tools">Browse Tech Tools</a>
-          <a class="btn" href="../links#discord">Join Community</a>
-        </section>
-      </article>
-    </main>
-    <footer data-site-footer></footer>
-
-    <script src="../assets/js/video-background.js"></script>
-    <script src="/assets/js/nav.js"></script>
+          <a class="btn" href="/tools">Browse Tech Tools</a>
+          <a class="btn" href="/links#discord">Join Community</a>
+        </div>
+      </div>
+ <p class="project-link"><a href="/tools#ai_development">Explore ai_development and related tools</a></p>
+<div class="ct-post-foot"><a href="/blog/corrupted-theme-design-system"><small>Previous in archive →</small>Building a Production-Ready Glassmorphic Design System</a></div></article>
+</main>
+<footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
 </body>
 </html>
