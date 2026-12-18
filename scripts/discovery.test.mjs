@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ORIGIN, articleDates, cleanUrl, indexablePages, isPost } from './lib/pages.mjs';
+import { ORIGIN, allPages, articleDates, cleanUrl, indexablePages, isPost } from './lib/pages.mjs';
 import { discovery } from './lib/discovery.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
+const routes = new Set(allPages().map(cleanUrl));
 const pages = new Map(indexablePages().map((file) => [cleanUrl(file), read(file)]));
 const posts = indexablePages().filter(isPost).map(cleanUrl);
 const graph = (route) =>
@@ -28,6 +29,13 @@ test('Search metadata is generated from current page content with distinct title
     titles.add(page.name);
     summaries.add(page.description);
     assert.ok(html.includes('<meta name="robots" content="index, follow, '), route);
+    if (route !== '/') {
+      const crumbs = graph(route).find(node => node['@type'] === 'BreadcrumbList').itemListElement;
+      assert.ok(crumbs.length >= 2, route);
+      assert.equal(crumbs[0].item, ORIGIN + '/');
+      assert.equal(crumbs.at(-1).item, ORIGIN + route);
+      for (const crumb of crumbs) assert.ok(pages.has(new URL(crumb.item).pathname), crumb.item);
+    }
     assert.equal(html.match(/<h1\b/gi)?.length, 1, route);
   }
 });
@@ -37,7 +45,14 @@ test('Every canonical route is reachable from home without JavaScript', () => {
   for (const route of seen) {
     for (const [, href] of pages.get(route).matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
       const url = new URL(href, ORIGIN + route);
-      if (url.origin !== ORIGIN || !pages.has(url.pathname)) continue;
+      if (url.origin !== ORIGIN) continue;
+      if (!pages.has(url.pathname)) {
+        assert.ok(
+          routes.has(url.pathname) || url.pathname === '/feed.xml' || url.pathname.startsWith('/assets/'),
+          route + ' links to unknown destination ' + href,
+        );
+        continue;
+      }
       seen.add(url.pathname);
       if (url.hash && !url.hash.startsWith('#:~:')) {
         const anchor = decodeURIComponent(url.hash.slice(1));

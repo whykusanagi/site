@@ -289,31 +289,6 @@ html:has(.intro-controls[open]) { overflow: hidden; }
 /* Footer styles are in theme.css */
 /* Only site-specific overrides if needed */
 
-/* ========== GALLERY SYSTEM ========== */
-/* Gallery, lightbox, nsfw-content, and filter-bar styles are in corrupted-theme/extensions.css */
-/* Only site-specific gallery section wrapper needed */
-.gallery-section {
-  position: relative;
-  z-index: 1;
-  padding: 4rem 2rem;
-  text-align: center;
-}
-
-.gallery-title {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  color: var(--text);
-}
-
-/* Portrait tiles crop from the top so character faces stay in frame. */
-.gallery-item.portrait img {
-  object-position: center top;
-}
-
-/* ========== SOCIAL LINKS (Linktree Style) ========== */
-/* Styles are now in corrupted-theme/extensions.css */
-/* Using .social-links-container, .profile-avatar, .profile-name, .link-item */
-
 /* ========== REFERENCE GALLERY ========== */
 .reference-section {
   position: relative;
@@ -518,7 +493,6 @@ html:has(.intro-controls[open]) { overflow: hidden; }
 
 /* ========== RESPONSIVE GALLERY ========== */
 @media screen and (max-width: 768px) {
-  .gallery-container,
   .reference-container {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: var(--spacing-md);

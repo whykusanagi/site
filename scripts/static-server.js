@@ -16,6 +16,15 @@ const ROOT_DIR = path.join(__dirname, '..');
 const PORT = process.env.STATIC_PORT || 8000;
 const HOST = process.env.HOST || '0.0.0.0';
 
+// Mirror the exact redirects used by the public static pages.
+const redirects = new Map();
+for (const line of fs.readFileSync(path.join(ROOT_DIR, '_redirects'), 'utf8').split(/\r?\n/)) {
+  const [from, to, status] = line.trim().split(/\s+/);
+  if (from.startsWith('/') && to && /^(301|302|307|308)$/.test(status)) {
+    redirects.set(from, { to, status: Number(status) });
+  }
+}
+
 // MIME types
 const MIME_TYPES = {
   '.html': 'text/html',
@@ -31,6 +40,8 @@ const MIME_TYPES = {
   '.mp4': 'video/mp4',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.xml': 'application/xml',
+  '.mp3': 'audio/mpeg',
   '.txt': 'text/plain'
 };
 
@@ -108,6 +119,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  const redirect = redirects.get(filePath);
+  if (redirect) {
+    res.writeHead(redirect.status, { Location: redirect.to });
+    res.end();
+    return;
+  }
+
   // Default to index.html for root
   if (filePath === '/') {
     filePath = '/index.html';
@@ -116,6 +134,9 @@ const server = http.createServer((req, res) => {
   // Remove leading slash
   filePath = filePath.substring(1);
 
+  if (filePath && !filePath.endsWith('/') && !path.extname(filePath)) {
+    filePath += '.html';
+  }
   serveFile(filePath, res);
 });
 

@@ -132,11 +132,9 @@ export function discovery(file, html) {
   if (route.startsWith('/tools/') || route === '/countdown') crumbs.push(['Projects', base + 'tools']);
   if (art === 'books' && route !== '/doujin') crumbs.push(['Doujin', base + 'doujin']);
   if (route !== '/') crumbs.push([title, url]);
-  const graph = [
-    website,
-    creator,
-    celeste,
-    {
+  const graph = [website, creator, celeste];
+  if (crumbs.length > 1) {
+    graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: crumbs.map(([name, item], i) => ({
         '@type': 'ListItem',
@@ -144,8 +142,8 @@ export function discovery(file, html) {
         name,
         item,
       })),
-    },
-  ];
+    });
+  }
   const main = collection(route, html);
   const page = {
     '@type': main ? 'CollectionPage' : 'WebPage',

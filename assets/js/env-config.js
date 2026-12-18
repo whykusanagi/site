@@ -4,7 +4,7 @@
  * Handles environment detection and asset URL rewriting for dev vs production
  *
  * Environments:
- * - Local/Docker Dev: Uses public R2 dev endpoint (no CORS restrictions)
+ * - Local/Docker Dev: Uses the public R2 dev endpoint, subject to its CORS policy
  * - Production: Uses custom domain with CORS/anti-hotlink restrictions
  */
 

@@ -1,10 +1,14 @@
 # Favicon lives in R2 (matches the old Worker's redirect), avoids a per-page <link>.
 /favicon.ico  https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png  301
 
-# Art gallery temporarily offline while the set is re-curated (2026-07-11).
-# Restore: delete these two lines + re-add the "Art Gallery" nav links.
-/art       /  302
-/art.html  /  302
+# Retired pages and authoring placeholders. Keep /assets/* files reachable.
+/art                   /references       301
+/art.html              /references       301
+/assets                /countdown#shapes 301
+/assets/               /countdown#shapes 301
+/assets.html           /countdown#shapes 301
+/blog/_template        /blog/            302
+/blog/_template.html   /blog/            302
 
 # Union Raid calculator retired 2026-07-11 (no longer used).
 /union_calc       /tools  301

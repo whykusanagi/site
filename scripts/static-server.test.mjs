@@ -45,3 +45,29 @@ test('refuses traversal', async () => {
   assert.equal(await status('/%zz'), 400);
   assert.equal(await status('/%00'), 400); // decoded NUL must not reach fs
 });
+
+test('retired URLs redirect to the replacement pages and leave asset downloads intact', async () => {
+  for (const [source, target, code] of [
+    ['/art', '/references', 301],
+    ['/art.html', '/references', 301],
+    ['/assets', '/countdown#shapes', 301],
+    ['/assets/', '/countdown#shapes', 301],
+    ['/assets.html', '/countdown#shapes', 301],
+    ['/celeste-lore-faq', '/celeste', 301],
+    ['/blog/_template', '/blog/', 302],
+    ['/blog/_template.html', '/blog/', 302],
+  ]) {
+    const response = await fetch(BASE + source, { redirect: 'manual' });
+    assert.equal(response.status, code, source);
+    assert.equal(response.headers.get('location'), target, source);
+    const result = await fetch(BASE + target);
+    assert.equal(result.status, 200, target);
+    if (target.includes('#')) assert.ok((await result.text()).includes('id="shapes"'));
+  }
+  for (const name of ['heart', 'diamond', 'star', 'hexagon', 'octagon']) {
+    const file = await fetch(BASE + '/assets/shapes/' + name + '.svg');
+    assert.equal(file.headers.get('content-type'), 'image/svg+xml');
+  }
+  assert.equal(await status('/blog/corrupted-theme-v035'), 200);
+  assert.equal(await status('/blog/missing-post'), 404);
+});

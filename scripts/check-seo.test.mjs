@@ -110,7 +110,7 @@ for (const file of [...indexablePages(), ...EXCLUDED]) {
   });
 
   // 7 + 8. JSON-LD parses, types are known, breadcrumb present
-  test(`${file}: JSON-LD valid with a BreadcrumbList`, () => {
+  test(`${file}: valid JSON-LD and breadcrumb hierarchy`, () => {
     const blocks = ldBlocks(html);
     assert.ok(blocks.length > 0, 'no ld+json block');
     const types = [];
@@ -124,7 +124,7 @@ for (const file of [...indexablePages(), ...EXCLUDED]) {
       types.push(...collectTypes(parsed));
     }
     for (const t of types) assert.ok(KNOWN_TYPES.has(t), `unknown @type "${t}"`);
-    assert.ok(types.includes('BreadcrumbList'), 'no BreadcrumbList');
+    assert.equal(types.includes('BreadcrumbList'), file !== 'index.html');
   });
 
   // 9. Social crawlers need a real, publicly served landscape image.
