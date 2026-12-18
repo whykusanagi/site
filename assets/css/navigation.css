@@ -353,8 +353,8 @@ body:not([data-embed]) #app :is(#controls-pane, #preview-pane) {
       #090716f5,
       #100c20d9 18%,
       #110e2340 37%,
-      transparent 58%,
-      #0c091526 72%,
+      transparent 55%,
+      #100d246b 74%,
       #0b0819dc 100%
     ),
     var(--capital-scene);
@@ -365,36 +365,27 @@ body:not([data-embed]) #app :is(#controls-pane, #preview-pane) {
       linear-gradient(0deg, #090715 6%, transparent 40%, #100c2077 100%), var(--capital-scene);
   }
 }
-:is(.hero, .workbench, .wallhero, .shelf, .errorart, .celeste .sky) {
+:is(.workbench, .wallhero, .shelf, .errorart, .celeste .sky) {
   background-position: center 38%;
 }
 body::before {
   background-position: center 38%;
 }
 @media (max-width: 720px) {
-  :is(.hero, .wallhero, .celeste .sky) {
+  :is(.wallhero, .celeste .sky) {
     background-position: 5% 50%;
   }
 }
-/* Leave space between the model and the wardrobe for the spire. */
-@media (min-width: 851px) {
+/* Keep the cross in the space between the character and the outfit picker. */
+@media (min-width: 851px) and (min-aspect-ratio: 6/5) {
   .celeste .sky {
     background-size:
       cover,
       cover,
-      max(142vw, 178svh, 1024px) auto;
+      max(130vw, 178svh) auto;
     background-position:
       center,
       center,
-      5% 34%;
-  }
-}
-@media (min-width: 851px) and (max-aspect-ratio: 6/5) {
-  .celeste .sky {
-    background-size: cover;
-    background-position:
-      center,
-      center,
-      29% 38%;
+      71% 6%;
   }
 }

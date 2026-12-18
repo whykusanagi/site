@@ -241,7 +241,8 @@ summary::-webkit-details-marker {
   background:
     linear-gradient(0deg, #0d0b16 0%, transparent 24%),
     linear-gradient(90deg, #0c0918f9 0%, #120c22d9 29%, #1c103459 55%, #210d2422 75%, #130b22c7),
-    var(--capital-wide) center 64% / cover;
+    var(--capital-wide) left 5% / 124% auto no-repeat,
+    #0d0b16;
 }
 .stage {
   position: relative;
@@ -955,7 +956,7 @@ iframe {
   .hero {
     background:
       linear-gradient(0deg, #0d0b16 16%, #0e081aca 37%, #10091e91 50%, transparent 74%),
-      var(--capital-portrait) 50% 85% / cover no-repeat,
+      var(--capital-portrait) left 48% / max(128%, 430px) auto no-repeat,
       #100c1c;
   }
   .stage {
@@ -2014,6 +2015,13 @@ article.ct-article {
   background:
     linear-gradient(0deg, #0907109c, #12092724 48%, #100b2180),
     var(--capital-scene) var(--capital-align, 50%) 66% / cover no-repeat;
+}
+/* Keep the spire in the visible margin outside the reading panel. */
+@media (min-width: 981px) and (min-aspect-ratio: 7/5) {
+  :is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero)::before {
+    background-size: auto, max(125vw, 178vh) auto;
+    background-position: center, left 12%;
+  }
 }
 .p-story main {
   padding: clamp(18px, 3.8vw, 60px) 0 5vw;
