@@ -263,7 +263,7 @@ class CelesteContextManager {
     }
 
     /**
-     * Get contextual prompt for use with Celeste widget
+     * Get the current page's contextual prompt
      */
     getContextualPrompt() {
         return this.contextualPrompt || this.getDefaultPrompt();

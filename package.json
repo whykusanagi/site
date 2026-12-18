@@ -1,12 +1,13 @@
 {
   "name": "whykusanagi-celeste-worker",
   "version": "1.0.0",
-  "description": "Cloudflare Worker for Celeste AI key injection on whykusanagi.xyz",
+  "description": "API Worker for whykusanagi.xyz",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "check:worker": "npm test && wrangler deploy --dry-run",
+    "deploy": "npm ci --include=dev --no-audit --no-fund && npm run check:worker && wrangler deploy",
     "build": "echo 'No build required for Cloudflare Workers'",
     "theme:sync": "node scripts/sync-theme-pin.mjs",
     "sitemap": "node scripts/gen-sitemap.mjs",
@@ -18,14 +19,13 @@
   },
   "keywords": [
     "cloudflare-workers",
-    "celeste-ai",
     "whykusanagi"
   ],
   "author": "whykusanagi",
   "license": "MIT",
   "devDependencies": {
     "@whykusanagi/corrupted-theme": "0.4.0",
-    "wrangler": "^4.110.0"
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=18.0.0"

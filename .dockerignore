@@ -34,8 +34,10 @@ Thumbs.db
 
 # Environment & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
 .secrets/
 
 # Temporary files

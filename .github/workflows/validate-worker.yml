@@ -1,0 +1,46 @@
+name: Validate Worker
+
+# GitHub checks the API bundle. Cloudflare handles the Worker and Pages builds.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'wrangler.toml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/worker.test.mjs'
+      - '.github/workflows/validate-worker.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'wrangler.toml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/worker.test.mjs'
+      - '.github/workflows/validate-worker.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Test and dry-run Worker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --include=dev --no-audit --no-fund
+
+      - name: Test and validate Worker bundle
+        run: npm run check:worker
