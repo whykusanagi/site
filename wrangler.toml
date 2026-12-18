@@ -26,3 +26,13 @@ binding = "BROWSER"
 
 [observability]
 enabled = false
+
+# Dedicated private bucket. CELESTE_MODEL_SIGNING_KEY is a Worker secret.
+[[r2_buckets]]
+binding = "CELESTE_MODELS"
+bucket_name = "whykusanagi-celeste-models"
+
+[[ratelimits]]
+name = "CELESTE_MODEL_LIMIT"
+namespace_id = "482301"
+simple = { limit = 20, period = 60 }

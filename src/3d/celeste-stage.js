@@ -13,7 +13,7 @@ import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { VRMAnimationLoaderPlugin, createVRMAnimationClip } from '@pixiv/three-vrm-animation';
 import { CautionBands } from './caution-bands.js';
 import { IdleLife } from './idle-life.js';
-import { POSES, poseConfig, poseNames } from './poses.js';
+import { POSES, poseConfig, expressionEntries } from './poses.js';
 import { DEFAULT_MODEL, modelUrl, normalizeModel } from './models.js';
 import { rafDebounce } from './raf-debounce.js';
 
@@ -68,58 +68,6 @@ const IDLE_ANIMATION_URL = ANIMATION_BASE + 'celeste_idle.vrma';
 const POSE_FADE_SECONDS = 0.35;
 
 /**
- * Extra root rotation per pose, in degrees, composed ONTO the model's baseline
- * orientation - never replacing it. VRMUtils.rotateVRM0() bakes a 180-degree Y
- * rotation into vrm.scene for VRM 0.x exports so the model faces the camera;
- * writing an absolute rotation here would silently undo that and spin her away.
- *
- * z is a roll in screen space: the camera looks down -Z, so positive z reads
- * counter-clockwise. `prone` is authored head-up, which leaves her standing on
- * end; +90 lays her across the frame instead.
- */
-/**
- * Blendshapes to switch on per pose. The model ships a "Skirt OFF" group (plus
- * "Hide Stockings", "Hide Horns", "Hide Crown/Glove acc" if ever wanted), and a
- * floor pose puts the skirt through the ground otherwise.
- *
- * Names are matched case- and separator-insensitively, because three-vrm
- * normalises VRM 0.x blendshape group names on import and the exact casing it
- * lands on is not worth depending on.
- */
-/**
- * Per-pose blendshape weights: face AND wardrobe.
- *
- * This model carries 97 expressions - the 52 ARKit shapes, the VRM presets
- * (happy/angry/sad/relaxed/Surprised), and 27 shapes authored for Celeste
- * specifically. The custom ones cover both mood (Smug, Teasing, Menace,
- * Blush, Heart Pupils, Dark Circles) and wardrobe (Skirt OFF, Hide Horns,
- * Hide Stockings, Elf Ears, Short Hair). Both go through the same channel, so
- * an outfit is just another entry here - no second system needed.
- *
- * Names are matched case- and punctuation-insensitively against the model
- * (see _buildExpressionIndex), so 'Skirt OFF' and 'skirtoff' both resolve,
- * and anything the model does not have warns once instead of failing.
- *
- * Do NOT set blink / blinkLeft / blinkRight here: idle-life.js drives those
- * every frame and would overwrite whatever this set, which reads as the
- * expression silently not working.
- *
- * TUNING NOTE, learned the hard way against the live model: some shapes carry
- * an eyelid component, so weights interact rather than compose independently.
- *
- *   Blush  - closes the eyes. At 0.9 alone it squeezes them shut into >_< arcs;
- *            by ~0.45 they are already gone. Keep it at or below ~0.2 unless
- *            you actually want them shut.
- *   Smug   - narrows the lids. Fine to ~0.5; past that she is squinting.
- *   Menace - opens/widens, so a little counterweights Smug. Above ~0.4 it
- *            blanks the iris to solid white, which reads as possessed.
- *
- * Every value below was checked on a face-filling camera with idle blinking
- * frozen - a blink caught mid-frame looks exactly like a bad weight, so tune
- * with idleLife.reducedMotion = true or you will chase your own tail.
- */
-
-/**
  * Per-pose spring-bone wind, as a direction and strength.
  *
  * Hair is NOT carried by a .vrma - VRM Animation 1.0 only stores humanoid
@@ -154,6 +102,9 @@ export class CelesteStage {
   constructor(canvas, opts = {}) {
     this.canvas = canvas;
     this.onProgress = opts.onProgress ?? null;
+    this.mouth = null;
+    this.speaking = false;
+    this.orbit = 0;
 
     this.vrm = null;
     this.mixer = null;
@@ -202,7 +153,7 @@ export class CelesteStage {
     // Hazard tape as scene geometry rather than a DOM overlay, so it takes
     // perspective and one band crosses in front of the model while the other
     // passes behind her.
-    this.cautionBands = new CautionBands(
+    this.cautionBands = opts.bands === false ? null : new CautionBands(
       this.scene,
       this.renderer.capabilities.getMaxAnisotropy(),
       this.lookTarget,
@@ -256,15 +207,18 @@ export class CelesteStage {
    * index, idle life, pose actions) is rebuilt here rather than assumed.
    *
    * @param {string} [key] a MODELS key; defaults to the shipped model.
+   * @param {string} [pose] Pose to establish before starting the simulation.
    */
-  async load(key = DEFAULT_MODEL) {
+  async load(key = DEFAULT_MODEL, pose = this.devActivePose) {
     this.modelKey = normalizeModel(key);
     const loader = new GLTFLoader();
     loader.register((parser) => new VRMLoaderPlugin(parser));
 
+    const url = await modelUrl(this.modelKey);
+    if (this._disposed) throw new Error('Stage closed');
     const gltf = await new Promise((resolve, reject) => {
       loader.load(
-        modelUrl(this.modelKey),
+        url,
         resolve,
         (event) => {
           if (this.onProgress && event.lengthComputable) {
@@ -275,6 +229,10 @@ export class CelesteStage {
       );
     });
 
+    if (this._disposed) {
+      VRMUtils.deepDispose(gltf.scene);
+      throw new Error('Stage closed');
+    }
     const vrm = gltf.userData.vrm;
     if (!vrm) throw new Error('VRMLoaderPlugin did not attach a VRM to gltf.userData.vrm');
 
@@ -282,7 +240,7 @@ export class CelesteStage {
     // catch meant an early throw silently skipped the rest.
     //
     // The first two are genuine optimisations - losing one costs memory and
-    // nothing else. combineMorphs is different: this model carries 1603 morph
+    // nothing else. combineMorphs is different: the Unity exports carry many morph
     // targets, and without the combine three.js allocates a morph texture per
     // mesh sized for every target. Skipping it silently is how you get a tab
     // that dies on a memory spike instead of an error you can read.
@@ -318,12 +276,21 @@ export class CelesteStage {
     this.vrm = vrm;
 
     await this._loadIdleClip(vrm);
+    if (this._disposed) throw new Error('Stage closed');
 
     // Both of these read state that only exists by now: the expression index
     // needs this.vrm (assigned just above), and the dev panel enumerates the
     // pose clips (loaded inside _loadIdleClip). Running them any earlier build
     // an empty index and an empty button row - silently, in both cases.
     this._buildExpressionIndex();
+    // The loader initialized world-space spring tails before rotateVRM0 and
+    // before posing. Integrating that discontinuity can invert the chest rig.
+    // Seat the incoming skeleton in its final pose with zero elapsed time.
+    if (pose) this.setPose(pose, { immediate: true });
+    this.mixer.update(0);
+    vrm.update(0);
+    vrm.scene.updateMatrixWorld(true);
+    vrm.springBoneManager?.reset();
     this.idleLife = new IdleLife(vrm, this.reducedMotion);
     this._installDevPanel();
 
@@ -339,6 +306,7 @@ export class CelesteStage {
       };
     }
 
+    this.clock.start(); // Discard time spent fetching and decoding this outfit.
     this._startLoop();
   }
 
@@ -363,6 +331,7 @@ export class CelesteStage {
   }
 
   _startLoop() {
+    if (this._raf !== null) return;
     const tick = () => {
       this._raf = requestAnimationFrame(tick);
       // Clamp: a backgrounded tab's first frame back can report a huge
@@ -378,6 +347,7 @@ export class CelesteStage {
       // reason: after the mixer so the clip does not overwrite it, before
       // vrm.update() so it reaches the raw skeleton this frame.
       this.idleLife?.update(dt);
+      this.mouth?.(this.vrm?.expressionManager, dt);
 
       // Ease the root toward its target BEFORE vrm.update(), so the spring
       // bones simulate against the root they are actually attached to this
@@ -419,7 +389,10 @@ export class CelesteStage {
     const elevRad = this.cameraElevation * (Math.PI / 180);
     const y = this.lookTarget.y + Math.sin(elevRad) * distance;
     const r = Math.cos(elevRad) * distance;
-    this.camera.position.set(this.lookTarget.x, y, this.lookTarget.z + r);
+    this.camera.position.set(
+      this.lookTarget.x + r * Math.sin(this.orbit), y,
+      this.lookTarget.z + r * Math.cos(this.orbit),
+    );
     this.camera.up.copy(this.cameraUp);
     this.camera.lookAt(this.lookTarget);
   }
@@ -519,13 +492,14 @@ export class CelesteStage {
     return points;
   }
 
-  setPose(name) {
+  setPose(name, { immediate = false } = {}) {
     this.devActivePose = name;
     // Bands are placed per POSE, not per section ordinal. That is the whole
     // point of the pose record: the old ordinal table silently reused its
     // last row for any section beyond its length.
     this.cautionBands?.setLayout(poseConfig(name, 'bands'));
     this._setRootRotation(name);
+    if (immediate && this.rootTarget) this.vrm.scene.quaternion.copy(this.rootTarget);
     this._setPoseExpressions(name);
     this._setPoseCamera(name);
     this._setPoseWind(name);
@@ -533,9 +507,11 @@ export class CelesteStage {
 
     const next = (name && this.poseActions.get(name)) || this.idleAction;
     if (!next || next === this.currentAction) return;
+    const cut = immediate || this.reducedMotion;
+    if (cut) this.mixer.stopAllAction();
     next.reset().setEffectiveWeight(1).play();
-    if (this.currentAction) {
-      this.currentAction.crossFadeTo(next, this.reducedMotion ? 0 : POSE_FADE_SECONDS, false);
+    if (this.currentAction && !cut) {
+      this.currentAction.crossFadeTo(next, POSE_FADE_SECONDS, false);
     }
     this.currentAction = next;
   }
@@ -556,8 +532,8 @@ export class CelesteStage {
   }
 
   /**
-   * Builds a lookup from a loose name ("skirtoff") to whatever the expression
-   * is actually called, so POSE_EXPRESSIONS can be written the way the model
+   * Builds a lookup from a loose name ("hearteyes") to whatever the expression
+   * is actually called, so pose expressions can be written the way the model
    * spells it regardless of how three-vrm normalised it.
    */
   _buildExpressionIndex() {
@@ -574,6 +550,16 @@ export class CelesteStage {
     }
   }
 
+  // Even Sparkle and Blush include authored mouth shapes. Clear the pose's
+  // face for the entire line, including pauses, then restore the current pose.
+  setSpeech(active, mouth) {
+    this.mouth = active ? mouth : null;
+    if (this.speaking === active) return;
+    this.speaking = active;
+    this.vrm?.expressionManager?.setValue('aa', 0);
+    this._setPoseExpressions(this.devActivePose);
+  }
+
   /** Applies this pose's blendshapes, clearing whatever the last one set. */
   _setPoseExpressions(name) {
     const manager = this.vrm?.expressionManager;
@@ -585,13 +571,10 @@ export class CelesteStage {
     this._appliedExpressions = [];
 
     const spec = this._expressionOverride ?? poseConfig(name, 'expressions');
-    for (const [wanted, weight] of Object.entries(spec)) {
+    for (const [wanted, weight] of expressionEntries(spec, this.speaking)) {
       const key = wanted.toLowerCase().replace(/[^a-z0-9]/g, '');
       const actual = this._expressionIndex.get(key);
       if (!actual) {
-        // Once per shape per model, not once per pose change. Three poses set
-        // "Skirt OFF" and the alternate models have no skirt, so browsing five
-        // sections would otherwise print the same warning three times.
         this._warnedShapes ??= new Set();
         if (!this._warnedShapes.has(wanted)) {
           this._warnedShapes.add(wanted);
@@ -614,8 +597,14 @@ export class CelesteStage {
     if (!joints) return;
 
     if (!this._windBaseline) {
+      // Pose wind is for hair. Applying it to the entire rig rotates chest
+      // springs by up to 81 degrees in the floor poses.
+      const head = this.vrm.humanoid?.getRawBoneNode('head');
+      const headNodes = new Set();
+      head?.traverse(node => headNodes.add(node));
       this._windBaseline = new Map();
       for (const j of joints) {
+        if (!headNodes.has(j.bone)) continue;
         this._windBaseline.set(j, {
           dir: j.settings.gravityDir.clone(),
           power: j.settings.gravityPower,
@@ -624,12 +613,11 @@ export class CelesteStage {
     }
 
     const wind = (name && POSES[name]?.wind) || this._windOverride || null;
-    for (const j of joints) {
-      const base = this._windBaseline.get(j);
+    for (const [j, base] of this._windBaseline) {
       if (wind) {
         j.settings.gravityDir.set(wind.dir[0], wind.dir[1], wind.dir[2]).normalize();
         j.settings.gravityPower = wind.power;
-      } else if (base) {
+      } else {
         j.settings.gravityDir.copy(base.dir);
         j.settings.gravityPower = base.power;
       }
@@ -640,13 +628,6 @@ export class CelesteStage {
   setWindOverride(spec) {
     this._windOverride = spec;
     this._setPoseWind(spec ? null : this.devActivePose);
-    if (spec) {
-      const joints = this.vrm?.springBoneManager?.joints ?? [];
-      for (const j of joints) {
-        j.settings.gravityDir.set(spec.dir[0], spec.dir[1], spec.dir[2]).normalize();
-        j.settings.gravityPower = spec.power;
-      }
-    }
   }
 
   /** Panel hook: the configured wind for a pose. */
@@ -757,7 +738,7 @@ export class CelesteStage {
    * Swaps the model, keeping the current pose and framing.
    *
    * Sequenced tear-down-then-load rather than load-then-swap: holding two
-   * ~36 MiB models in GPU memory at once is exactly the spike this page cannot
+   * models in GPU memory at once is exactly the spike this page cannot
    * absorb, and it is already near the VRAM ceiling with one.
    *
    * @param {string} key a MODELS key
@@ -770,9 +751,7 @@ export class CelesteStage {
     if (next === this.modelKey || this._swapping) return false;
     this._swapping = true;
 
-    // Remember what to restore. The pose survives the swap; a swap that
-    // silently reset her to section 1 would read as a bug.
-    const pose = this.devActivePose;
+    // load() carries the active pose across both the swap and rollback.
     const previousKey = this.modelKey;
     const previousProgress = this.onProgress;
     if (onProgress) this.onProgress = onProgress;
@@ -780,19 +759,16 @@ export class CelesteStage {
     try {
       this._unloadModel();
       await this.load(next);
-      // Re-apply through the normal path so root, expressions, camera, wind
-      // and band placement all come from the pose record rather than being
-      // reconstructed here.
-      if (pose) this.setPose(pose);
       return true;
-    } catch (e) {
-      console.error(`[stage] model "${next}" failed to load:`, e);
+    } catch {
+      if (this._disposed) return false;
+      console.error(`[stage] model "${next}" failed to load`);
+      this._unloadModel();
       // Put the previous one back rather than leaving an empty stage.
       try {
         await this.load(previousKey);
-        if (pose) this.setPose(pose);
-      } catch (inner) {
-        console.error('[stage] could not restore the previous model:', inner.message);
+      } catch {
+        console.error('[stage] could not restore the previous model');
       }
       return false;
     } finally {
@@ -810,6 +786,8 @@ export class CelesteStage {
    * stopAllAction alone leaves them bound and the old rig reachable.
    */
   _unloadModel() {
+    if (this._raf !== null) cancelAnimationFrame(this._raf);
+    this._raf = null;
     if (this.mixer) {
       this.mixer.stopAllAction();
       if (this.vrm) this.mixer.uncacheRoot(this.vrm.scene);
@@ -828,6 +806,9 @@ export class CelesteStage {
     }
 
     this.idleLife = null;
+    this._devPanel?.dispose();
+    this._devPanel = null;
+    this._windBaseline = null;
     this._expressionIndex = null;
     this._appliedExpressions = [];
     this.rootBaseline = null;
@@ -838,8 +819,8 @@ export class CelesteStage {
   }
 
   dispose() {
-    if (this._raf !== null) cancelAnimationFrame(this._raf);
     window.removeEventListener('resize', this._onResize);
+    this._disposed = true;
     this._unloadModel();
     this.cautionBands?.dispose();
     this.flares?.dispose();

@@ -103,3 +103,36 @@ test('the loop allocates nothing per frame', () => {
   const news = loop.match(/\bnew [A-Z]/g) ?? [];
   assert.deepEqual(news, [], `render loop allocates per frame: ${news.join(', ')}`);
 });
+
+test('speech reaches the model before its expression update', () => {
+  assert.ok(at('this.mouth?.(', 'mouth') < at('this.vrm?.update(dt)', 'vrm update'));
+});
+
+test('each outfit swap stops the previous animation loop', () => {
+  const unload = src.slice(src.indexOf('  _unloadModel() {'), src.indexOf('  dispose() {'));
+  assert.match(unload, /cancelAnimationFrame\(this\._raf\)/);
+  assert.match(unload, /this\._raf = null/);
+});
+
+test('a new rig starts its clock only after resetting spring tails in the selected pose', () => {
+  const load = src.slice(src.indexOf('  async load('), src.indexOf('  async _loadIdleClip('));
+  let previous = -1;
+  for (const operation of [
+    'pose = this.devActivePose', 'VRMUtils.rotateVRM0(vrm)', 'await this._loadIdleClip(vrm)',
+    'this.setPose(pose, { immediate: true })', 'this.mixer.update(0)', 'vrm.update(0)',
+    'vrm.scene.updateMatrixWorld(true)', 'vrm.springBoneManager?.reset()',
+    'this.clock.start()', 'this._startLoop()',
+  ]) {
+    const index = load.indexOf(operation);
+    assert.ok(index > previous, 'Missing or out of order: ' + operation);
+    previous = index;
+  }
+});
+
+test('pose wind and the preview override only reach springs under the head', () => {
+  const wind = src.slice(src.indexOf('  _setPoseWind(name) {'), src.indexOf('  configuredWind(name) {'));
+  assert.match(wind, /getRawBoneNode\('head'\)/);
+  assert.match(wind, /if \(!headNodes\.has\(j\.bone\)\) continue;/);
+  assert.match(wind, /for \(const \[j, base\] of this\._windBaseline\)/);
+  assert.doesNotMatch(wind.slice(wind.indexOf('  setWindOverride(spec) {')), /gravityPower/);
+});

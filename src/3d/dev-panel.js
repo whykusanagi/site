@@ -10,6 +10,8 @@
  * axis and then the wrong direction. Drag it, read the number, paste it in.
  */
 
+import { WARDROBE } from './poses.js';
+
 const PANEL_CSS = `
 .devpanel{position:fixed;top:64px;right:12px;z-index:60;width:270px;
   font:12px/1.5 ui-monospace,monospace;color:#ffe9a3;background:rgba(12,4,18,.92);
@@ -63,10 +65,6 @@ export function initDevPanel(stage) {
   poseLabel.className = 'pose';
   panel.appendChild(poseLabel);
 
-  // Jump straight to a pose. Without this you had to scroll to section 05 to
-  // touch `prone`, and any slider you moved before that silently edited
-  // whichever pose was on screen instead - which looks exactly like the panel
-  // doing nothing.
   const poseRow = document.createElement('div');
   poseRow.className = 'poses';
   panel.appendChild(poseRow);
@@ -74,20 +72,9 @@ export function initDevPanel(stage) {
   for (const name of stage.poseNames()) {
     const b = document.createElement('button');
     b.textContent = name;
-    // Scroll to the matching section as well as setting the pose. Setting it
-    // alone left the scroll poser pointing at a different section, and its
-    // next event snapped the pose straight back - the button looked like it
-    // had failed. Moving the page keeps both in agreement.
     b.addEventListener('click', () => {
-      const section = document.querySelector(`.track [data-pose="${name}"]`);
-      if (section) {
-        section.scrollIntoView({ behavior: 'instant', block: 'center' });
-        // An instant scrollIntoView does not reliably emit a scroll event, so
-        // the HUD kept showing the previous section's card and progress while
-        // the page had actually moved. Nudge the listeners explicitly.
-        window.dispatchEvent(new Event('scroll'));
-      }
-      stage.setPose(name);
+      if (stage.onPoseSelect) stage.onPoseSelect(name);
+      else stage.setPose(name);
     });
     poseRow.appendChild(b);
     poseButtons[name] = b;
@@ -155,7 +142,6 @@ export function initDevPanel(stage) {
    * Split into two groups purely for scanability: there are ~30 of them and a
    * flat wall of sliders is unusable.
    */
-  const WARDROBE = /skirt|nipple|hide|stocking|tan skin|elf ears|cow ears|short hair|bangs|corrupted body|pubic/i;
   const exprEdits = {};
   const exprEntry = () => (exprEdits[current()] ??= stage.configuredExpressions(current()));
   const applyExpr = () => {
@@ -254,6 +240,7 @@ export function initDevPanel(stage) {
 
   /** Called by the stage on section change so the sliders track the pose. */
   return {
+    dispose() { panel.remove(); style.remove(); },
     onPose(name) {
       poseLabel.textContent = `pose: ${name || 'idle'}`;
       for (const [n, b] of Object.entries(poseButtons)) b.classList.toggle('on', n === name);

@@ -1,17 +1,4 @@
-/**
- * Tests for src/3d/models.js — the outfit registry behind the model swap.
- *
- * These are real behavioural tests, not source-text assertions, because the
- * module was written to be importable outside a browser: `base()` reads
- * `window.location` lazily instead of at module load. That is the difference
- * between testing what the code DOES and testing that a string appears in it.
- *
- * The properties worth pinning:
- *   - a stale or hostile stored key can never break the page
- *   - every model actually exists on the CDN path the page will request
- *   - the default is one of the models, not a dangling name
- */
-
+// Tests for the outfit registry and the loader's private model requests.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -51,18 +38,32 @@ test('normalizeModel passes through every real key', () => {
   }
 });
 
-test('modelUrl resolves an absolute CDN url off a browserless host', () => {
-  // In Node there is no `window`, so base() takes the non-localhost branch.
-  for (const key of modelKeys()) {
-    const url = modelUrl(key);
-    assert.match(url, /^https:\/\/s3\.whykusanagi\.xyz\/models\/.+\.vrm$/, `${key}: ${url}`);
-    assert.ok(url.endsWith(MODELS[key].file));
+test('every outfit requests a fresh same-origin grant without a public fallback', async t => {
+  const upstream = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(options.method, 'POST');
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.credentials, 'same-origin');
+    return Response.json({ url: url + '?exp=123&sig=test' });
+  });
+  for (const key of [...modelKeys(), 'nope']) {
+    assert.equal(await modelUrl(key), '/api/celeste/models/' + normalizeModel(key) + '?exp=123&sig=test');
   }
+  assert.equal(modelLabel('nope'), MODELS[DEFAULT_MODEL].label);
+  upstream.mock.mockImplementation(async () => new Response(null, { status: 403 }));
+  await assert.rejects(modelUrl('queen'), /403/);
+  upstream.mock.mockImplementation(async () => Response.json({ url: 'https://example.org/private' }));
+  await assert.rejects(modelUrl('queen'), /Invalid model grant/);
 });
 
-test('modelUrl and modelLabel are total — an unknown key still yields the default', () => {
-  assert.equal(modelUrl('nope'), modelUrl(DEFAULT_MODEL));
-  assert.equal(modelLabel('nope'), MODELS[DEFAULT_MODEL].label);
+test('loopback preview reads only the registered local model', async t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'location', original);
+    else delete globalThis.location;
+  });
+  Object.defineProperty(globalThis, 'location', { value: new URL('http://127.0.0.1:8100'), configurable: true });
+  assert.equal(await modelUrl('queen'), '/models/' + MODELS.queen.file);
+  assert.equal(await modelUrl('../'), await modelUrl(DEFAULT_MODEL));
 });
 
 test('the page ships the model the registry defaults to', () => {
@@ -75,7 +76,7 @@ test('the page ships the model the registry defaults to', () => {
 });
 
 test('the swap tears the old model down before loading the next', () => {
-  // Two ~36 MiB models resident at once is the spike this page cannot absorb.
+  // Keep only one outfit resident during a swap.
   // Pinning the ORDER, because load-then-swap would still pass a naive test.
   const stage = readFileSync('src/3d/celeste-stage.js', 'utf8');
   const body = stage.slice(stage.indexOf('async setModel('));

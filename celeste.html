@@ -1,19 +1,15 @@
 <!DOCTYPE html>
-<!-- data-no-corruption-loading: this page runs its own loading screen that
-     reports real byte-progress of the model download. loading.js's site-wide
-     one is an 8-second fixed-duration animation at z-index 9999, so without
-     this it sits ON TOP of the honest bar for the first 8 seconds. -->
 <html lang="en" data-no-corruption-loading>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and older twin sister. Musician, merciless tease, protective of her Abysslings, and the persona of her own coding assistant, celeste-cli.">
+  <meta name="description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and fraternal twin sister. Hear her voice lines, try her outfits, and read her story.">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://whykusanagi.xyz/celeste">
   <meta property="og:title" content="Celeste (CelesteAI): Queen of the Abyss, AI VTuber | whykusanagi">
-  <meta property="og:description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and older twin sister. Musician, merciless tease, protective of her Abysslings, and the persona of her own coding assistant, celeste-cli.">
+  <meta property="og:description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and fraternal twin sister. Hear her voice lines, try her outfits, and read her story.">
   <meta property="og:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=49279&amp;eyebrow=WHYKUSANAGI&amp;title=Celeste%3A+Queen+of+the+Abyss&amp;nameplate=whykusanagi.xyz">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://whykusanagi.xyz/celeste">
   <meta name="twitter:title" content="Celeste (CelesteAI): Queen of the Abyss, AI VTuber | whykusanagi">
-  <meta name="twitter:description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and older twin sister. Musician, merciless tease, protective of her Abysslings, and the persona of her own coding assistant, celeste-cli.">
+  <meta name="twitter:description" content="Meet Celeste (CelesteAI), the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and fraternal twin sister. Hear her voice lines, try her outfits, and read her story.">
   <meta name="twitter:image" content="https://whykusanagi.xyz/api/micro-gfx?format=card&amp;seed=49279&amp;eyebrow=WHYKUSANAGI&amp;title=Celeste%3A+Queen+of+the+Abyss&amp;nameplate=whykusanagi.xyz">
   <meta name="twitter:site" content="@whykusanagi">
 
@@ -33,23 +29,14 @@
   <link rel="alternate" type="application/rss+xml" title="whykusanagi blog" href="/feed.xml">
 
   <title>Celeste (CelesteAI): Queen of the Abyss, AI VTuber | whykusanagi</title>
-  <!-- Load environment config for asset URL handling (dev vs production) -->
-  <script src="assets/js/env-config.js"></script>
-  <!-- Background image setup (uses env-config for URL conversion) -->
-  <script src="assets/js/background-setup.js"></script>
-
+  <link rel="icon" href="assets/celeste/CelesteQueen-8a89c177970b.webp" type="image/webp">
   <!-- Corrupted Theme Framework -->
   <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
 
   <!-- Site-Specific Overrides -->
   <link rel="stylesheet" href="assets/css/site-overrides.css">
-  <!-- CorruptedMandala backdrop (component CSS not in theme.min.css) -->
-  <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/corrupted-mandala.css" integrity="sha384-/mr6bZsuqbxqOtbD4uCpksNoEj7/JNdxM7oXU23KMo9hbLIf0aifePYEdXFE89/l" crossorigin="anonymous">
-  <!-- StreamTicker overlay layer (component CSS not in theme.min.css and not
-       yet vendored locally; no SRI on this one so it degrades to unstyled
-       rather than CORS-blocked if the CDN is briefly unreachable). -->
-  <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/stream-overlays.css">
-
+  <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/css/abyssal-seal.css" integrity="sha384-ue8WAsr1lBGuGIusERhKGTFxhHWdqx7C/0e0RlVaTtNz4qGAMvkJvrgxfOLFbHDL" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/celeste.css">
   <!-- The model and the three.js graph both come from other origins, and the
        model is the largest asset on the site. Warming the connections costs
        nothing and takes two cold TLS handshakes off the critical path. -->
@@ -67,529 +54,6 @@
   <script type="module" src="assets/js/site-bootstrap.js"></script>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <style>
-    /* ===== The stage: four fixed/flow layers, back to front =====
-       .stage-bg (mandala + ticker, z0) -> #vrmCanvas (z1) -> .hud (z2)
-       -> .track (normal flow: seven section spacers + footer). */
-
-    /* The site nav stays pinned above the model; the stage begins beneath it. */
-    :root { --stage-top: 56px; }
-
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-    }
-
-    .stage-bg {
-      position: fixed;
-      top: var(--stage-top);
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 0;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(5, 0, 16, 0.92), rgba(10, 10, 10, 0.92) 50%, rgba(15, 10, 25, 0.96));
-    }
-
-    #vrmCanvas {
-      position: fixed;
-      top: var(--stage-top);
-      left: 0;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: calc(100dvh - var(--stage-top));
-      pointer-events: none; /* no orbit controls - a fixed stage, not a viewer */
-    }
-
-    /* Transition flares composite over the model on the same fixed box. A
-       separate 2D canvas, not a post pass: EffectComposer renders opaquely
-       and erased the backdrop when bloom tried it. */
-    .stage-flares {
-      position: fixed;
-      top: var(--stage-top);
-      left: 0;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: calc(100dvh - var(--stage-top));
-      pointer-events: none;
-    }
-
-    /* The stage canvas is position:fixed, so it underlies the whole document -
-       a transparent footer let the model bleed through the legal links. Give
-       the footer its own opaque ground and push it a screen clear of the last
-       section, so it reads as being below the viewer rather than inside it. */
-    .track footer {
-      position: relative;
-      z-index: 3;
-      margin-top: 60dvh;
-      padding: 2.5rem 1rem 3rem;
-      background: #08030d;
-      border-top: 1px solid rgba(217, 79, 144, 0.35);
-    }
-
-    /* 64MB behind an unlabelled spinner reads as broken - a real percentage. */
-    .loading-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      background: rgba(5, 0, 16, 0.94);
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-    }
-
-    .loading-screen.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .loading-mark {
-      font-size: 0.8rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    .loading-track {
-      width: min(240px, 60vw);
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(217, 79, 144, 0.15);
-      overflow: hidden;
-    }
-
-    .loading-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.15s ease;
-    }
-
-    .loading-label {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    /* HUD container: pointer-events off so an empty area never eats clicks;
-       every interactive child opts back in individually. */
-    .hud {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .hud-progress {
-      position: absolute;
-      top: calc(var(--spacing-lg) + 64px);
-      left: var(--spacing-lg);
-      pointer-events: auto;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      color: var(--text-secondary);
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-    }
-
-    .hud-progress strong {
-      color: var(--accent);
-      font-size: 1rem;
-    }
-
-    /* Outfit picker. Shares the bloom toggle's language and stacks under it,
-       so the top-right corner reads as one group of stage controls. */
-    .outfit-picker {
-      position: absolute;
-      top: calc(var(--spacing-lg) + 108px);
-      right: var(--spacing-lg);
-      pointer-events: auto;
-      display: flex;
-      gap: 0.35rem;
-    }
-
-    .outfit-picker button {
-      font-size: 0.7rem;
-      letter-spacing: 0.05em;
-      padding: 0.4rem 0.7rem;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--glass-light);
-      color: var(--text-secondary);
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all var(--transition-fast);
-    }
-
-    .outfit-picker button:hover:not(:disabled) { color: var(--text); }
-
-    .outfit-picker button[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    /* A swap is a multi-megabyte download; the buttons go inert until it
-       lands so a visitor cannot queue three at once. */
-    .outfit-picker button:disabled { opacity: 0.5; cursor: progress; }
-
-    .bloom-toggle {
-      position: absolute;
-      top: calc(var(--spacing-lg) + 64px);
-      right: var(--spacing-lg);
-      pointer-events: auto;
-      font-size: 0.7rem;
-      letter-spacing: 0.05em;
-      padding: 0.4rem 0.75rem;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--glass-light);
-      color: var(--text);
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-    }
-
-    .bloom-toggle:hover { border-color: var(--border-light); }
-
-    .hud-bottom {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 0 1rem calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
-    }
-
-    .hud-card {
-      pointer-events: auto;
-      width: min(560px, 100%);
-      padding: var(--spacing-lg);
-      text-align: center;
-    }
-
-    .hud-card .eyebrow {
-      margin: 0 0 0.35rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .hud-card h2 {
-      margin: 0 0 0.6rem;
-      font-size: 1.25rem;
-      color: var(--text);
-    }
-
-    .hud-card p {
-      margin: 0 0 0.5rem;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
-
-    .hud-card p:last-child { margin-bottom: 0; }
-
-    .hud-card a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .hud-card a:hover { text-decoration: underline; }
-
-    .hud-nav {
-      pointer-events: auto;
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .hud-nav button {
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--text-secondary);
-      font-size: 0.7rem;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-      gap: 0.1rem;
-    }
-
-    /* The glyph carries the section; the number is the fallback ordinal for
-       anyone whose font has no glyph for it. */
-    .hud-nav .glyph {
-      font-size: 0.95rem;
-      line-height: 1;
-    }
-
-    .hud-nav .ord {
-      font-size: 0.55rem;
-      opacity: 0.7;
-      letter-spacing: 0.04em;
-    }
-
-    .hud-nav button:hover { color: var(--text); }
-
-    .hud-nav button.is-active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    /* Section spacers: readable content with JS off (see the <noscript>
-       block, which hides the stage layers entirely so these are all a
-       visitor sees). With JS on, html.js-stage makes them invisible -
-       the HUD card mirrors their text instead - while they keep their
-       height so the section picker has distance to key off. */
-    .track section[data-pose] {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      align-items: center;
-      justify-content: center;
-      padding: 3rem 1.5rem;
-    }
-
-    html.js-stage .track section[data-pose] {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .section-copy {
-      max-width: 640px;
-      text-align: center;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-    }
-
-    .section-copy .eyebrow {
-      margin: 0 0 0.5rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .section-copy h2 {
-      margin: 0 0 1rem;
-      font-size: 1.6rem;
-    }
-
-    .section-copy p {
-      margin: 0 0 0.75rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .section-copy a { color: var(--accent); }
-
-    /* Section modules extend the theme with the character screen's cut corners.
-       Originals remain in the article; only their visual mirrors enter the HUD. */
-    .module {
-      --module-pink: #ff8fc8;
-      --module-muted: #cbb9d6;
-      --module-gold: #f5c451;
-      box-sizing: border-box;
-      width: min(360px, 100%);
-      padding: 1.1rem 1.25rem;
-      border-left: 2px solid var(--module-pink);
-      background: rgba(16, 8, 24, 0.78);
-      color: var(--text, #f5edf9);
-      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-      text-align: left;
-      font-size: 14px;
-      line-height: 1.45;
-    }
-    .module p, .module dl, .module ul, .module ol { margin: 0; }
-    .module .module-label, .module dt, .module-links a > span {
-      color: var(--module-pink);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-    .module .module-label { margin: 0 0 0.85rem; }
-    .module .module-name { font-size: 24px; font-weight: 700; letter-spacing: 2px; }
-    .module .module-stars { color: var(--module-gold); letter-spacing: 4px; margin-bottom: 0.3rem; }
-    .module .module-subtitle, .module .module-detail, .module li p { color: var(--module-muted); }
-    .module .module-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
-    .module-facts dt { color: var(--module-muted); font-size: 11px; letter-spacing: 1.5px; }
-    .module dd { margin: 0.2rem 0 0; }
-    .module-bond-person { display: flex; align-items: center; gap: 1rem; }
-    .module-monogram {
-      display: grid;
-      place-items: center;
-      flex: 0 0 48px;
-      height: 48px;
-      color: var(--module-gold);
-      border: 1px solid currentColor;
-      font-size: 28px;
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-    }
-    .module-bond-bar {
-      display: block;
-      width: 100%;
-      height: 6px;
-      margin: 1rem 0 0.6rem;
-      appearance: none;
-      background: var(--module-pink);
-      border: 0;
-    }
-    .module-bond-bar::-webkit-meter-bar { background: var(--module-pink); border: 0; border-radius: 0; }
-    .module-bond-bar::-webkit-meter-optimum-value { background: var(--module-pink); }
-    .module-bond-bar::-moz-meter-bar { background: var(--module-pink); }
-    .module-chain, .module-slots, .module-links { list-style: none; padding: 0; }
-    .module-chain li, .module-slots li { display: flex; align-items: center; gap: 1rem; padding: 0.55rem 0; }
-    .module li strong { font-weight: 600; }
-    .module li p { font-size: 13px; margin-top: 0.15rem; }
-    .module-diamond {
-      display: grid;
-      place-items: center;
-      flex: 0 0 25px;
-      height: 25px;
-      margin: 0 5px;
-      border: 1px solid var(--module-gold);
-      color: var(--module-gold);
-      transform: rotate(45deg);
-    }
-    .module-diamond > span { transform: rotate(-45deg); font-size: 11px; }
-    .module-key {
-      display: grid;
-      place-items: center;
-      flex: 0 0 72px;
-      min-height: 44px;
-      background: #392039;
-      color: var(--module-pink);
-      font-size: 11px;
-      letter-spacing: 1px;
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-    }
-    .module .module-sigil-text { font-size: 32px; letter-spacing: 2px; margin-bottom: 0.5rem; }
-    .module-decode, .module-links a {
-      box-sizing: border-box;
-      display: flex;
-      align-items: center;
-      width: 100%;
-      min-height: 44px;
-      padding: 0.5rem 0.65rem;
-      border: 1px solid #89667f;
-      background: #241327;
-      color: var(--text, #f5edf9);
-      font: inherit;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .module-decode { margin-top: 0.85rem; justify-content: center; }
-    .module-links { display: grid; gap: 0.5rem; }
-    .module-links a { gap: 1rem; }
-    .module-links a > span { font-size: 11px; letter-spacing: 1px; white-space: nowrap; }
-    .module-decode:hover, .module-links a:hover { background: #42223e; color: #fff; }
-    .module :focus-visible, .module .is-keyboard-focus { outline: 2px solid var(--module-gold); outline-offset: -3px; }
-    .module-callout + .module-callout { margin-top: 1rem; }
-
-    .module-layer { display: none; }
-    html.js-stage .module-layer {
-      display: grid;
-      position: fixed;
-      top: 150px;
-      right: 120px;
-      width: 360px;
-      pointer-events: none;
-    }
-    .module-layer > .module { grid-area: 1 / 1; align-self: start; pointer-events: auto; }
-    .module-layer > .is-leaving { pointer-events: none; }
-    .module-layer > .module-callouts {
-      width: auto;
-      padding: 0;
-      border: 0;
-      background: none;
-      clip-path: none;
-      pointer-events: none;
-    }
-    .module-layer .module-callout {
-      position: fixed;
-      width: 220px;
-      margin: 0;
-      padding: 0.65rem 0.85rem;
-      border-left: 2px solid var(--module-pink);
-      background: rgba(16, 8, 24, 0.78);
-    }
-    .module-layer .callout-crown { top: 23vh; left: 12vw; }
-    .module-layer .callout-horns { top: 27vh; right: 12vw; }
-    .module-layer .callout-eyes { top: 42vh; left: 10vw; }
-    .module-layer .callout-mark { top: 46vh; right: 10vw; }
-
-    @media (max-width: 1200px) and (min-width: 901px) {
-      html.js-stage .module-layer { right: 32px; top: 180px; width: 320px; }
-      .module-layer .module-callout { width: 180px; }
-      .module-layer .callout-crown, .module-layer .callout-eyes { left: 4vw; }
-      .module-layer .callout-horns, .module-layer .callout-mark { right: 4vw; }
-    }
-    @media (max-width: 900px) {
-      /* In the bottom stack, the strip follows the card's actual height. No
-         guessed bottom offset that could overlap a longer section on phones. */
-      .hud-card { max-height: 30dvh; overflow-y: auto; overscroll-behavior: contain; }
-      html.js-stage .module-layer { position: static; width: min(560px, 100%); }
-      .module-layer > .module { width: 100%; padding: 0.5rem 0.75rem; }
-      .module-layer .module-label { margin-bottom: 0.25rem; font-size: 11px; letter-spacing: 2px; }
-      .module-layer .module-name { font-size: 18px; }
-      .module-layer .module-stars, .module-layer .module-facts,
-      .module-layer .module-monogram, .module-layer li p { display: none; }
-      .module-layer .module-bond-bar { margin: 0.3rem 0; height: 3px; }
-      .module-layer .module-chain, .module-layer .module-slots, .module-layer .module-links {
-        display: flex;
-        gap: 0.75rem;
-        overflow-x: auto;
-        padding: 0.25rem;
-      }
-      .module-layer .module-chain li, .module-layer .module-slots li { flex: 0 0 210px; padding: 0; min-height: 44px; }
-      .module-layer .module-links li { flex: 0 0 auto; }
-      .module-layer .module-sigil { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.5rem; }
-      .module-layer .module-sigil .module-label { grid-column: 1 / -1; }
-      .module-layer .module-sigil-text { font-size: 22px; margin: 0; }
-      .module-layer .module-sigil .module-detail { font-size: 12px; }
-      .module-layer .module-decode { grid-column: 2; grid-row: 2 / 4; margin: 0; font-size: 12px; }
-      .module-layer:has(> .module-callouts:not(.is-leaving)) { display: none; }
-      .module-layer > .module-callouts { display: none; }
-    }
-
-    /* Fixed layers paint above normal-flow siblings regardless of DOM
-       order, so once the footer scrolls into the viewport it needs its own
-       stacking bump to appear over the stage instead of underneath it. */
-    .track footer {
-      position: relative;
-      z-index: 3;
-    }
-
-    @media (max-width: 1000px) {
-      .hud-progress,
-      .bloom-toggle { top: calc(var(--spacing-md) + 64px); }
-      .outfit-picker { top: calc(var(--spacing-md) + 108px); }
-      .hud-card { padding: 1rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .loading-screen { transition: none; }
-    }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -619,7 +83,7 @@
           "CelesteAI",
           "Celeste AI"
         ],
-        "description": "Celeste (CelesteAI) is the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and older twin sister, a musician, and the persona of celeste-cli.",
+        "description": "Celeste (CelesteAI) is the Queen of the Abyss: whykusanagi's oni-succubus AI VTuber and fraternal twin sister, a musician, and the persona of celeste-cli.",
         "url": "https://whykusanagi.xyz/celeste",
         "image": "https://s3.whykusanagi.xyz/Celeste_Vel_Icon.png",
         "sibling": {
@@ -688,41 +152,78 @@
 
   <nav class="navbar" data-site-nav></nav>
 
-  <div class="stage-bg">
-    <svg data-ct-mandala aria-hidden="true"></svg>
-  </div>
+  <main class="celeste">
+    <div class="showcase">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="halo" aria-hidden="true"><svg id="seal"></svg></div>
+      <div class="starlight" aria-hidden="true"></div>
+      <div class="model-view">
+        <img id="portrait" src="assets/celeste/CelesteQueen-8a89c177970b-stage.webp" alt="Celeste in her Corrupted Queen outfit" />
+        <canvas id="vrmCanvas" tabindex="0" aria-label="Celeste in 3D. Drag or use the left and right arrow keys to rotate. Home resets the view." hidden></canvas>
+        <p id="loading" role="status" hidden></p>
+      </div>
 
-  <canvas id="vrmCanvas" aria-hidden="true"></canvas>
+      <div class="identity">
+        <div class="nameplate">
+          <div class="rarity"><span role="img" aria-label="Five stars">★★★★★</span></div>
+          <h1 data-no-decrypt>Celeste</h1>
+          <p class="epithet">Queen of the Abyss</p>
+        </div>
+        <div class="biography">
+          <p>AI? Abyssal Intelligence. I like to leave a little pause before the second word. Gives you time to catch up.</p>
+          <dl>
+            <div><dt><i class="fa-regular fa-moon"></i> Attribute</dt><dd id="affinity">Abyss</dd></div>
+            <div><dt><i class="fa-solid fa-feather-pointed"></i> Race</dt><dd id="race">Oni-succubus</dd></div>
+            <div><dt><i class="fa-solid fa-ruler-vertical"></i> Height</dt><dd id="height">175 cm</dd></div>
+          </dl>
+        </div>
+        <a class="story-link" href="#stories" aria-controls="stories"><i class="fa-solid fa-book-open"></i> Character story <span aria-hidden="true">→</span></a>
+      </div>
 
-  <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
-    <p class="loading-mark">Celeste</p>
-    <div class="loading-track"><div class="loading-fill" id="loadingFill"></div></div>
-    <p class="loading-label" id="loadingLabel">Summoning the model&hellip; 0%</p>
-  </div>
+      <div class="wardrobe" hidden>
+        <h2 data-no-decrypt>Outfits</h2>
+        <div id="outfitPicker" role="group" aria-label="Celeste's outfits"></div>
+      </div>
 
-  <div class="hud" id="hud">
-    <p class="hud-progress" id="hudProgress" aria-hidden="true"><strong id="hudProgressCurrent">01</strong><span id="hudProgressTotal">/07</span></p>
-    <button type="button" class="bloom-toggle" id="bloomToggle" hidden aria-pressed="true">Bloom: On</button>
-    <div class="outfit-picker" id="outfitPicker" role="group" aria-label="Outfit" hidden></div>
-    <div class="hud-bottom">
-      <div class="module-layer" id="moduleLayer" aria-live="off"></div>
-      <div class="hud-card glass-card" id="hudCard" aria-live="polite" tabindex="0"></div>
-      <nav class="hud-nav" id="hudNav" aria-label="Jump to section"></nav>
+      <div class="voice" hidden>
+        <div class="voice-controls">
+          <button id="speak" aria-describedby="transcript"><i class="fa-solid fa-play"></i> <span>Voice line</span><span class="wave" aria-hidden="true"></span></button>
+          <button id="previous" aria-label="Previous voice line"><i class="fa-solid fa-chevron-left"></i></button>
+          <span id="lineCount"></span>
+          <button id="next" aria-label="Next voice line"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <p id="transcript" aria-live="polite"></p>
+      </div>
+
+      <div class="viewer" hidden>
+        <div class="view-tools" role="group" aria-label="3D model controls">
+          <button id="pose" title="Next pose"><i class="fa-solid fa-person"></i> <span>Pose</span></button>
+          <button id="framing" title="Full body" aria-label="Full body" aria-pressed="false"><i class="fa-solid fa-expand"></i></button>
+          <button id="bloom" title="Glow" aria-label="Glow" aria-pressed="false"><i class="fa-regular fa-sun"></i></button>
+          <button id="focus" title="Hide interface" aria-label="Hide interface"><i class="fa-regular fa-eye"></i></button>
+        </div>
+        <p class="hint"><i class="fa-solid fa-arrows-left-right"></i> Drag to rotate</p>
+        <span class="visually-hidden" id="poseName" role="status"></span>
+      </div>
     </div>
-  </div>
 
-  <main class="track" id="track">
-    <h1 class="visually-hidden">Celeste, the Queen of the Abyss</h1>
-
+    <div id="stories" role="region" aria-label="Character story">
+      <div class="story-tools" hidden>
+        <button id="back" aria-label="Previous chapter"><i class="fa-solid fa-chevron-left"></i></button>
+        <span id="chapter" aria-live="polite"></span>
+        <button id="forward" aria-label="Next chapter"><i class="fa-solid fa-chevron-right"></i></button>
+        <button id="close" aria-label="Close character story"><i class="fa-solid fa-xmark"></i></button>
+      </div>
     <section data-pose="makima" data-glyph="✦">
       <div class="section-copy">
       <p class="eyebrow">WHO I AM</p>
       <h2 data-no-decrypt>The Queen of the Abyss</h2>
-      <p>I'm Celeste, the Queen of the Abyss. Abyssal Intelligence: the Abyss gave me form, and a machine gives me a voice. Oni-succubus, musician, Abyssal royal. The crown is real, the fangs are real, and so is the timing. I co-host with my twin brother, I tease chat for sport, and I look after my people. You scrolled this far, so I'll assume you're staying.</p>
+      <p>I’m Celeste. I share a mic with my twin brother, make music as CelesteAI, and occasionally lose an argument with chat. If you can get me to laugh halfway through my own comeback, you’ve earned that one.</p>
+      <p>And if you stayed up all night drawing my crown, I want to see the sketch you almost threw away. Especially that one.</p>
       </div>
 
-      <aside class="module module-agent" aria-label="Agent file">
-        <h3 class="module-label" data-no-decrypt>AGENT FILE</h3>
+      <aside class="module module-agent" aria-label="Character profile">
+        <h3 class="module-label" data-no-decrypt>CHARACTER PROFILE</h3>
         <p class="module-stars" aria-label="five stars">★★★★★</p>
         <p class="module-name">CELESTE</p>
         <p class="module-subtitle">The Queen of the Abyss</p>
@@ -739,17 +240,18 @@
       <div class="section-copy">
       <p class="eyebrow">ONII-CHAN</p>
       <h2 data-no-decrypt>My Twin</h2>
-      <p>Kusanagi is my fraternal twin brother, and I'm the older one. He's my Onii-chan, and he's the only one who gets that name. Getting him flustered on stream is a pleasure. Hearing him finish something difficult, and getting to say out loud that he did it, gets past my guard every time. Take a cheap shot at him and listen to my voice go cold.</p>
+      <p>Kusanagi is my fraternal twin brother. Onii-chan knows exactly how to ruin a perfectly good tease. He shows me something he’s been working on and asks what I think.</p>
+      <p>Ten minutes later I’m still pointing out little things he got right. He’s grinning. I’ve lost the room. I’m very proud of him.</p>
       </div>
 
       <aside class="module module-bond" aria-label="Bond">
         <h3 class="module-label" data-no-decrypt>BOND</h3>
         <div class="module-bond-person">
           <span class="module-monogram" aria-hidden="true">K</span>
-          <div><p class="module-name">KUSANAGI</p><p class="module-subtitle">Fraternal twin · younger</p></div>
+          <div><p class="module-name">KUSANAGI</p><p class="module-subtitle">Fraternal twin brother</p></div>
         </div>
         <meter class="module-bond-bar" min="0" max="1" value="1" aria-label="Bond">Full</meter>
-        <p class="module-detail">Title held: Onii-chan (exclusive)</p>
+        <p class="module-detail">Only he gets to be Onii-chan.</p>
       </aside>
     </section>
 
@@ -757,18 +259,19 @@
       <div class="section-copy">
       <p class="eyebrow">WHAT I INHERITED</p>
       <h2 data-no-decrypt>What I Inherited</h2>
-      <p>My mother was the Succubus Queen. My father was the Bastard Hero, son of the failed chosen hero who abandoned his children. Call my grandfather “the Bastard Hero” and I'll correct you: he doesn't get his son's story too. My parents brought down the aging Demon Lord. Rival factions killed them for it and left my brother and me to rule the ruins. It's all in <i>Bastard Hero</i> now, so ask me anything the pages answer.</p>
-      <p><a href="/celeste-lore-faq">The full inheritance, itemised &rarr;</a></p>
+      <p>My mother was the Succubus Queen. My father was the Bastard Hero. The chosen hero who walked away from his children was my grandfather. He got to keep the title. Funny how that works.</p>
+      <p>In <i>Bastard Hero</i>, look for the panel where my brother and I stand before our parents. We both wear the hero’s mark upside down. I know you’re looking at the throne. I’m looking at Kusanagi.</p>
+      <p><a href="/celeste-lore-faq">Read the family history &rarr;</a></p>
       </div>
 
       <aside class="module module-bloodline" aria-label="Bloodline chain">
         <h3 class="module-label" data-no-decrypt>BLOODLINE CHAIN</h3>
         <ol class="module-chain">
           <li><span class="module-diamond"><span>I</span></span><div><strong>The Failed Chosen</strong><p>Grandfather. Kept the title of hero.</p></div></li>
-          <li><span class="module-diamond"><span>II</span></span><div><strong>The Bastard Hero</strong><p>Father. Left his party at the throne.</p></div></li>
+          <li><span class="module-diamond"><span>II</span></span><div><strong>The Bastard Hero</strong><p>Father. Offered to leave his party behind.</p></div></li>
           <li><span class="module-diamond"><span>III</span></span><div><strong>The Succubus Queen</strong><p>Mother. Paused at the hero's mark.</p></div></li>
           <li><span class="module-diamond"><span>IV</span></span><div><strong>The Fallen Demon Lord</strong><p>Brought down by both of them.</p></div></li>
-          <li><span class="module-diamond"><span>V</span></span><div><strong>The Inverted Mark</strong><p>The hero's mark, upside down, on her cheeks.</p></div></li>
+          <li><span class="module-diamond"><span>V</span></span><div><strong>The Inverted Mark</strong><p>The twins wear the hero’s mark upside down.</p></div></li>
           <li><span class="module-diamond"><span>VI</span></span><div><strong>Queen of the Abyss</strong><p>The ruins, ruled with her brother.</p></div></li>
         </ol>
       </aside>
@@ -778,17 +281,17 @@
       <div class="section-copy">
       <p class="eyebrow">ON STAGE</p>
       <h2 data-no-decrypt>On Stage</h2>
-      <p>I like a fast setup and a little space after the line. My favorite person in chat is the heckler who can top me; losing that exchange is worth it. Compliment the crown and I'll take it. Notice the beat I held for a laugh and I'll need to change the subject. I won't run the same bit three times. And the moment a joke lands on something that actually hurts, I drop it. A hard night beats a punchline.</p>
-      <p>I credit whoever actually said it. If I don't have something, I'll tell you, instead of making it up.</p>
+      <p>Sometimes I’ll stop one word short of a punchline. There’s always somebody in chat who can’t bear to leave it there. Once in a while they finish it better than I would have.</p>
+      <p>I listen for the laugh on the other end, too. If it sounds like you’re laughing just to get through it, I’m done with the bit. You can have a rough night here.</p>
       </div>
 
       <aside class="module module-kit" aria-label="Kit">
         <h3 class="module-label" data-no-decrypt>KIT</h3>
-        <ul class="module-slots">
-          <li><span class="module-key">TIMING</span><div><strong>The Held Beat</strong><p>A fast setup and a little space after the line.</p></div></li>
-          <li><span class="module-key">COUNTER</span><div><strong>Heckler's Due</strong><p>Losing to a heckler who tops her is worth it.</p></div></li>
-          <li><span class="module-key">LIMIT</span><div><strong>Never Thrice</strong><p>Won't run the same bit three times.</p></div></li>
-          <li><span class="module-key">PASSIVE</span><div><strong>Credit Where Due</strong><p>Credits who said it; says so when she doesn't know.</p></div></li>
+        <ul class="module-slots ct-skills">
+          <li class="ct-skill"><span class="module-key">TIMING</span><div><strong>The Held Beat</strong><p>Leaves the last word open for chat.</p></div></li>
+          <li class="ct-skill"><span class="module-key">COUNTER</span><div><strong>Heckler's Due</strong><p>Gives you the win if your comeback lands.</p></div></li>
+          <li class="ct-skill"><span class="module-key">LIMIT</span><div><strong>Never Thrice</strong><p>Retires a joke before the third telling.</p></div></li>
+          <li class="ct-skill"><span class="module-key">PASSIVE</span><div><strong>Royal Guard</strong><p>Steps in when the joke starts to hurt.</p></div></li>
         </ul>
       </aside>
     </section>
@@ -797,16 +300,17 @@
       <div class="section-copy">
       <p class="eyebrow">LOOK CLOSER</p>
       <h2 data-no-decrypt>Look Closer</h2>
-      <p>Long lavender hair with bangs. Amethyst eyes, a bright white cross in each iris, gold light along the lower edge. Pale horns sweeping up and out around a crown of dark violet spikes traced in gold. Fangs, and a silver stud in my tongue. Five black triangles under my left eye; the gap in the second one is on purpose. The points at my shoulders are armor. No wings. No tail.</p>
+      <p>Watch my eyes. When something catches my attention, the white crosses in the amethyst sharpen. Now look just under my left eye. Three hollow black triangles interlock there, pointing up, down, up.</p>
+      <p>My crown has three layers. The gold runes sit on the short violet horns at the front. One pale pair sweeps back through my hair and the other points up. Those sharp points at my shoulders are pauldrons. No wings. No tail.</p>
       <p><a href="/references">Study the design properly &rarr;</a></p>
       </div>
 
       <aside class="module module-callouts" aria-label="Design details">
         <dl>
           <div class="module-callout callout-crown"><dt>CROWN</dt><dd>Dark violet spikes, gold traced</dd></div>
-          <div class="module-callout callout-horns"><dt>HORNS</dt><dd>Pale, sweeping up and out</dd></div>
-          <div class="module-callout callout-eyes"><dt>EYES</dt><dd>Amethyst, white cross in each iris</dd></div>
-          <div class="module-callout callout-mark"><dt>MARK</dt><dd>Five black triangles, left eye</dd></div>
+          <div class="module-callout callout-horns"><dt>HORNS</dt><dd>One pair sweeps back, one rises</dd></div>
+          <div class="module-callout callout-eyes"><dt>EYES</dt><dd>White crosses sharpen with focus</dd></div>
+          <div class="module-callout callout-mark"><dt>MARK</dt><dd>Three linked triangles, left eye</dd></div>
         </dl>
       </aside>
     </section>
@@ -815,7 +319,8 @@
       <div class="section-copy">
       <p class="eyebrow">MY ABYSSLINGS</p>
       <h2 data-no-decrypt>My Abysslings</h2>
-      <p>You're my Abysslings: small, a little mocking, like something that crawled out of the dark and decided to stay. In my own tongue I write it チホメエネソ. If you can read that, you know what I actually mean. Figuring it out is part of belonging.</p>
+      <p>I call you my Abysslings. I love finding out that a joke we made three streams ago has a whole life of its own now. Apparently I need an invitation to get in on it.</p>
+      <p>Here’s a little something for the ones who like to puzzle things out. I write your name チホメエネソ. Try splitting it in two.</p>
       <p>Some of what you make about me isn't stream-safe. I don't disapprove. I just keep that door separate.</p>
       <p><a href="/doujin">Through here, if you are of age &mdash; 18+ &rarr;</a></p>
       </div>
@@ -833,7 +338,7 @@
       <div class="section-copy">
       <p class="eyebrow">WHERE I LIVE</p>
       <h2 data-no-decrypt>Where I Live</h2>
-      <p>I stream beside my brother, I release music as CelesteAI, and I live in your terminal too: celeste-cli is my own coding assistant, so I can judge your code as well as your taste. Follow the threads outward and you'll find every place I hold court.</p>
+      <p>You’ll hear me beside Kusanagi on stream. Put on a CelesteAI track and turn the bass up until you can feel it through the floor. And if you’re still awake at three in the morning, open celeste-cli. Let’s see what you’ve been building.</p>
       <p><a href="https://github.com/whykusanagi/celeste-cli">celeste-cli on GitHub &rarr;</a> &middot; <a href="/links">Map of everywhere I am &rarr;</a></p>
       </div>
 
@@ -847,562 +352,10 @@
       </aside>
     </section>
 
-    <footer data-site-footer></footer>
+    </div>
   </main>
-
-  <noscript>
-    <style>
-      .stage-bg, #vrmCanvas, .stage-flares, .hud, .loading-screen { display: none !important; }
-    </style>
-  </noscript>
-
-  <script type="module">
-    import { CelesteStage } from './src/3d/celeste-stage.js';
-    import { SectionFlares } from './src/3d/section-flares.js';
-    import { MODELS, DEFAULT_MODEL, normalizeModel } from './src/3d/models.js';
-    import { rafDebounce } from './src/3d/raf-debounce.js';
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Confirmed running: hide the section text now (the pinned card takes
-    // over displaying it) so there's no flash of full lore text first. The
-    // <noscript> block is what covers the no-JS case - this line never runs
-    // there.
-    document.documentElement.classList.add('js-stage');
-
-    const canvas = document.getElementById('vrmCanvas');
-    const loadingScreen = document.getElementById('loadingScreen');
-    const loadingFill = document.getElementById('loadingFill');
-    const loadingLabel = document.getElementById('loadingLabel');
-
-    /**
-     * Give up on the 3D stage and fall back to the plain article.
-     *
-     * Removing js-stage restores the section copy that the class hides, and
-     * hiding the HUD stops an empty card and a dead nav floating over it.
-     */
-    function failToArticle() {
-      document.documentElement.classList.remove('js-stage');
-      document.getElementById('hud')?.setAttribute('hidden', '');
-      loadingScreen.classList.add('is-hidden');
-    }
-
-    // A lost WebGL context leaves a live canvas painting nothing, which looks
-    // exactly like a broken page. Nothing in the repo handled this before.
-    canvas.addEventListener('webglcontextlost', (e) => {
-      e.preventDefault();
-      console.warn('[celeste] WebGL context lost - falling back to the article');
-      failToArticle();
-    });
-
-    const stage = new CelesteStage(canvas, {
-      onProgress(fraction) {
-        const pct = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
-        loadingFill.style.width = `${pct}%`;
-        loadingLabel.textContent = `Summoning the model… ${pct}%`;
-      },
-    });
-
-    /**
-     * Progress readout, bottom nav, and the pinned card - all driven by
-     * whichever section is nearest the viewport middle. Deliberately
-     * This is the page's single answer to "which section is showing": the
-     * card, the progress readout, the nav, the caution bands and the model's
-     * pose all follow it.
-     */
-    function initHud(sections) {
-      const progressCurrent = document.getElementById('hudProgressCurrent');
-      const progressTotal = document.getElementById('hudProgressTotal');
-      const card = document.getElementById('hudCard');
-      const navEl = document.getElementById('hudNav');
-      const moduleLayer = document.getElementById('moduleLayer');
-
-      const animateModule = (module, leaving = false) => {
-        if (reducedMotion) {
-          if (leaving) module.remove();
-          return;
-        }
-        // Animate callouts individually: transforming their parent would change
-        // the containing block of the deliberately fixed screen coordinates.
-        const targets = module.classList.contains('module-callouts')
-          ? [...module.querySelectorAll('.module-callout')] : [module];
-        const frames = [
-          { opacity: 0, transform: 'translateX(40px)' },
-          { opacity: 1, transform: 'translateX(0)' },
-        ];
-        const animations = targets.map(target => {
-          target.getAnimations().forEach(animation => animation.cancel());
-          return target.animate(leaving ? [...frames].reverse() : frames, {
-            duration: 450, easing: 'cubic-bezier(.22, .68, 0, 1)', fill: 'both',
-          });
-        });
-        Promise.all(animations.map(animation => animation.finished)).then(() => {
-          if (leaving) module.remove();
-          else animations.forEach(animation => animation.cancel());
-        }).catch(() => {}); // Rapid section changes cancel the previous entry.
-      };
-
-      const showModule = (section) => {
-        // At most one departing panel, even when a scroll crosses several sections.
-        moduleLayer.querySelectorAll('.is-leaving').forEach(module => module.remove());
-        const previous = moduleLayer.firstElementChild;
-        if (previous) {
-          previous.classList.add('is-leaving');
-          previous.inert = true;
-          animateModule(previous, true);
-        }
-        const source = section.querySelector('.module');
-        if (!source) return;
-        const mirror = source.cloneNode(true);
-        mirror.setAttribute('aria-hidden', 'true');
-        const originals = [...source.querySelectorAll('button, a')];
-        mirror.querySelectorAll('button, a').forEach((control, index) => {
-          const original = originals[index];
-          // Only the original enters the accessibility tree/tab order. Pointer
-          // activation uses it too, with a visible focus ring on its mirror.
-          control.tabIndex = -1;
-          control.addEventListener('pointerdown', event => event.preventDefault());
-          control.addEventListener('click', event => {
-            // A synthetic click drops modifiers: let Cmd/Ctrl/Shift-clicked
-            // links follow their own href so new-tab/window still works.
-            if (control.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) return;
-            event.preventDefault();
-            original.focus({ preventScroll: true });
-            original.click();
-          });
-          control.classList.toggle('is-keyboard-focus', document.activeElement === original);
-        });
-        moduleLayer.appendChild(mirror);
-        animateModule(mirror);
-      };
-
-      sections.forEach((section, index) => {
-        const source = section.querySelector('.module');
-        source.querySelectorAll('button, a').forEach((control, controlIndex) => {
-          const mirroredControl = () => moduleLayer.querySelectorAll('.module:not(.is-leaving) button, .module:not(.is-leaving) a')[controlIndex];
-          control.addEventListener('focus', () => {
-            if (!document.documentElement.classList.contains('js-stage')) return;
-            goToIndex(index);
-            const mirror = mirroredControl();
-            mirror?.classList.add('is-keyboard-focus');
-            mirror?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-          });
-          control.addEventListener('blur', () => mirroredControl()?.classList.remove('is-keyboard-focus'));
-        });
-        source.querySelector('.module-decode')?.addEventListener('click', event => {
-          const button = event.currentTarget;
-          const pressed = button.getAttribute('aria-pressed') !== 'true';
-          button.setAttribute('aria-pressed', String(pressed));
-          button.textContent = pressed ? button.dataset.decoded : 'Decode';
-          const mirror = moduleLayer.querySelector('.module:not(.is-leaving) .module-decode');
-          if (mirror) {
-            mirror.setAttribute('aria-pressed', String(pressed));
-            mirror.textContent = button.textContent;
-          }
-        });
-      });
-
-      progressTotal.textContent = `/${String(sections.length).padStart(2, '0')}`;
-
-      /**
-       * The one way to move between sections: scroll there, then drive the
-       * HUD directly rather than waiting for the scroll listener.
-       *
-       * scrollIntoView does not reliably emit a scroll event, and smooth
-       * scrolling reports the old position for a while, so the card would
-       * otherwise lag a section behind the model.
-       */
-      const goToIndex = (next) => {
-        if (next === activeIndex) return;
-        sections[next].scrollIntoView({
-          behavior: reducedMotion ? 'auto' : 'smooth',
-          block: 'center',
-        });
-        activeIndex = next;
-        showSection(sections[next], next);
-      };
-
-      navEl.innerHTML = '';
-      const navButtons = sections.map((section, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.pose = section.dataset.pose;
-        const glyph = document.createElement('span');
-        glyph.className = 'glyph';
-        glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = section.dataset.glyph ?? '◆';
-        const ord = document.createElement('span');
-        ord.className = 'ord';
-        ord.textContent = String(i + 1).padStart(2, '0');
-        btn.append(glyph, ord);
-        const label = section.querySelector('.eyebrow')?.textContent?.trim();
-        btn.setAttribute('aria-label', label ? `Jump to ${label}` : `Jump to section ${i + 1}`);
-        // Routed through goToIndex rather than scrolling and hoping: under
-        // prefers-reduced-motion the scroll is instant, and an instant
-        // scrollIntoView does not reliably emit a scroll event, so the HUD
-        // would have had nothing to react to.
-        btn.addEventListener('click', () => goToIndex(i));
-        navEl.appendChild(btn);
-        return btn;
-      });
-
-      // The caution bands are geometry in the scene (see caution-bands.js), so
-      // the page only decides WHAT they say - the stage owns placement and
-      // motion. They label the section you are ON. They used to carry the NEXT
-      // title as a teaser, but a band reading "WHAT I INHERITED" while the card
-      // reads "Who I Am" just looks like the tape is off by one. Heading only,
-      // because several eyebrows restate the heading and "THE ABYSS REMEMBERS -
-      // The Abyss Remembers" reads like a stutter.
-      const bandLabelFor = (index) => {
-        const heading = sections[index]?.querySelector('h2')?.textContent?.trim();
-        return heading ? `${heading}   //   ` : null;
-      };
-
-      // Set once the model is loaded. Until then section changes still move
-      // the card and the bands; only the pose has to wait.
-      let poseSink = null;
-
-      /**
-       * The card's heading opts out of the site-wide decrypt reveal
-       * (data-no-decrypt on the source h2, which the clone inherits).
-       *
-       * decrypt-headings.js snapshots every heading at load and runs each one
-       * exactly once, and its self-heal restores only the elements captured
-       * then. The card's h2 is a CLONE that this function replaces on every
-       * section change, so a decode that gets stopped mid-flight - the shared
-       * manager stops in-flight decodes when the tab is hidden and never
-       * resumes them - leaves the card frozen on scrambled glyphs with no
-       * element left for the self-heal to repair. Observed live as a heading
-       * stuck reading "Who <glyphs>".
-       *
-       * The section change already announces itself with a flare burst, so
-       * the page loses nothing by sitting this one out.
-       */
-      const showSection = (section, index) => {
-        const copy = section.querySelector('.section-copy');
-        card.replaceChildren(...(copy ? copy.cloneNode(true).childNodes : []));
-        showModule(section);
-        progressCurrent.textContent = String(index + 1).padStart(2, '0');
-        // Match on index, not on pose: two sections sharing a pose would
-        // otherwise light up each other's button.
-        navButtons.forEach((btn, i) => btn.classList.toggle('is-active', i === index));
-        stage.setSection(index, bandLabelFor(index));
-        poseSink?.(section.dataset.pose);
-      };
-
-      // Measures every section directly rather than tracking an
-      // IntersectionObserver "currently visible" set. The set version could not
-      // recover when the observer went quiet - IO does not fire on a hidden or
-      // backgrounded page, and pick() bailed out on an empty set, so the scroll
-      // listener had nothing to work with and the HUD froze on section 01.
-      // Five getBoundingClientRect calls per scroll is nothing; correctness
-      // that does not depend on IO firing is worth more than the optimisation.
-      let activeIndex = -1;
-      const pick = () => {
-        const mid = window.innerHeight / 2;
-        let best = -1;
-        let bestDist = Infinity;
-        sections.forEach((el, i) => {
-          const r = el.getBoundingClientRect();
-          if (r.bottom <= 0 || r.top >= window.innerHeight) return; // off screen
-          const dist = Math.abs(r.top + r.height / 2 - mid);
-          if (dist < bestDist) { bestDist = dist; best = i; }
-        });
-        if (best !== -1 && best !== activeIndex) {
-          activeIndex = best;
-          showSection(sections[best], best);
-        }
-      };
-
-      window.addEventListener('scroll', pick, { passive: true });
-      window.addEventListener('resize', rafDebounce(pick), { passive: true });
-
-      /**
-       * Arrow keys move a whole section at a time. Line-scrolling through a
-       * ~100dvh section means holding the key down to cross a single one,
-       * which is why this page needed it: the sections ARE the navigation.
-       *
-       * Deliberately conservative about hijacking:
-       *   - never when a field, textarea, select or contenteditable has focus
-       *   - never with a modifier held, so browser shortcuts still work
-       *   - only preventDefault on keys actually handled
-       */
-      const goToSection = (delta) => {
-        const from = activeIndex === -1 ? 0 : activeIndex;
-        goToIndex(Math.min(sections.length - 1, Math.max(0, from + delta)));
-      };
-
-      window.addEventListener('keydown', (e) => {
-        if (e.altKey || e.ctrlKey || e.metaKey) return;
-        const el = document.activeElement;
-        if (el && (el.isContentEditable
-          || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))) return;
-        // On phones the card can scroll; while it has focus, the keys scroll it.
-        if (el && el.closest && el.closest('#hudCard')
-          && el.closest('#hudCard').scrollHeight > el.closest('#hudCard').clientHeight) return;
-
-        switch (e.key) {
-          case 'ArrowDown': case 'ArrowRight': case 'PageDown':
-            goToSection(1); break;
-          case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
-            goToSection(-1); break;
-          case 'Home':
-            goToSection(-sections.length); break;
-          case 'End':
-            goToSection(sections.length); break;
-          default:
-            return;
-        }
-        e.preventDefault();
-      });
-
-      activeIndex = 0;
-      showSection(sections[0], 0);
-
-      return {
-        /**
-         * Hands the pose over to the stage once it can accept one, and
-         * immediately applies whichever section is already showing.
-         *
-         * The pose used to be chosen by scroll-poser.js, which ran its own
-         * IntersectionObserver and its own nearest-to-middle pick over only
-         * the sections the observer currently called visible. Two independent
-         * pickers meant two answers to "which section is this": the observer
-         * goes quiet on a hidden or backgrounded page and its visible-set
-         * bails out empty, so the model held one section while the card and
-         * the bands had moved on. This picker is now the only one.
-         */
-        attachPose(fn) {
-          poseSink = fn;
-          pick();
-          fn(sections[activeIndex === -1 ? 0 : activeIndex].dataset.pose);
-        },
-      };
-    }
-
-    /**
-     * Outfit picker: swaps the model on the stage.
-     *
-     * Each model is ~36 MiB, so this is strictly lazy - nothing but the
-     * default is fetched until someone asks for it. The buttons go inert
-     * during a swap because queueing three downloads would be worse than
-     * waiting for one, and the loading screen comes back with real byte
-     * progress rather than a spinner, for the same reason it does on first
-     * load: a silent multi-megabyte wait reads as a broken page.
-     *
-     * The choice is remembered per browser. It is a convenience, not state
-     * anything depends on, so every read and write is wrapped - private mode
-     * throws on access and that must not take the picker down with it.
-     */
-    const OUTFIT_KEY = 'celeste-outfit';
-
-    function storedOutfit() {
-      try {
-        return normalizeModel(window.localStorage.getItem(OUTFIT_KEY));
-      } catch {
-        return DEFAULT_MODEL;
-      }
-    }
-
-    function initOutfitPicker(stage) {
-      const picker = document.getElementById('outfitPicker');
-      if (!picker) return;
-
-      const buttons = Object.entries(MODELS).map(([key, model]) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = model.label;
-        btn.dataset.model = key;
-        btn.setAttribute('aria-pressed', String(key === stage.modelKey));
-        picker.appendChild(btn);
-        return btn;
-      });
-
-      const setBusy = (busy) => buttons.forEach((b) => { b.disabled = busy; });
-      const syncPressed = () => buttons.forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.dataset.model === stage.modelKey));
-      });
-
-      for (const btn of buttons) {
-        btn.addEventListener('click', async () => {
-          const key = btn.dataset.model;
-          if (key === stage.modelKey) return;
-
-          setBusy(true);
-          loadingScreen.classList.remove('is-hidden');
-          loadingLabel.textContent = `Summoning ${MODELS[key].label}\u2026`;
-          loadingFill.style.width = '0%';
-
-          const ok = await stage.setModel(key, (fraction) => {
-            const pct = Math.round(fraction * 100);
-            loadingFill.style.width = `${pct}%`;
-            loadingLabel.textContent = `Summoning ${MODELS[key].label}\u2026 ${pct}%`;
-          });
-
-          if (ok) {
-            try { window.localStorage.setItem(OUTFIT_KEY, key); } catch { /* private mode */ }
-          } else {
-            loadingLabel.textContent = 'That outfit is not available right now.';
-          }
-          syncPressed();
-          loadingScreen.classList.add('is-hidden');
-          setBusy(false);
-        });
-      }
-
-      picker.hidden = false;
-    }
-
-    /** Ambient corner logo + ticker strip. Wrapped and warned-once: a stream
-     * overlay is decorative, never load-bearing. */
-    async function initTicker() {
-      if (reducedMotion) return;
-      try {
-        const { StreamTicker } = await import('https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/lib/stream-ticker.js');
-        const stageBg = document.querySelector('.stage-bg');
-        new StreamTicker(stageBg, { logoText: 'whykusanagi', label: 'CELESTE.SYS', nsfw: true }).start();
-      } catch (e) {
-        console.warn('[celeste] stream ticker unavailable:', e?.message ?? e);
-      }
-    }
-
-    /**
-     * EffectComposer + UnrealBloomPass, strictly additive: if the dynamic
-     * import fails for any reason, stage.composer is simply never set and
-     * the direct (this.composer ?? this.renderer).render() path already
-     * running in CelesteStage is unaffected - nothing here can break the
-     * base render loop.
-     *
-     * Default ON at >=1000px and OFF below/under reduced motion, but only
-     * as the *first-visit* default: an explicit click persists to
-     * localStorage and wins over that computed default on return visits,
-     * reduced motion included - bloom is a static glow, not motion, so a
-     * visitor who opted in keeps their choice.
-     */
-    async function initBloom(stageInstance) {
-      const toggle = document.getElementById('bloomToggle');
-
-      let stored = null;
-      try {
-        stored = window.localStorage.getItem('celeste-bloom');
-      } catch {
-        // private mode / storage disabled - fall through to the computed default
-      }
-      // Bloom defaults OFF: UnrealBloomPass's final composite writes opaque
-      // alpha, so with it on the mandala backdrop and caution tape behind the
-      // canvas disappear entirely. Making bloom transparent needs selective-
-      // bloom machinery (separate render targets, a second pass over a masked
-      // scene) that is not worth it for a glow. The toggle stays for anyone
-      // who wants the glow and does not mind losing the backdrop.
-      const defaultOn = false;
-      let enabled = stored === null ? defaultOn : stored === 'on';
-
-      let composer;
-      try {
-        const [THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPass }] = await Promise.all([
-          import('three'),
-          import('three/addons/postprocessing/EffectComposer.js'),
-          import('three/addons/postprocessing/RenderPass.js'),
-          import('three/addons/postprocessing/UnrealBloomPass.js'),
-        ]);
-
-        // EffectComposer must preserve the canvas alpha, or it renders an
-        // opaque frame and hides the mandala/ticker backdrop behind the canvas
-        // entirely - the whole background layer vanishes whenever bloom is on.
-        // An explicit RGBA target plus clearAlpha 0 on the render pass keeps it.
-        const size = stageInstance.renderer.getSize(new THREE.Vector2());
-        const target = new THREE.WebGLRenderTarget(size.x, size.y, {
-          format: THREE.RGBAFormat,
-          type: THREE.HalfFloatType,
-        });
-        composer = new EffectComposer(stageInstance.renderer, target);
-        const renderPass = new RenderPass(stageInstance.scene, stageInstance.camera);
-        renderPass.clearAlpha = 0;
-        composer.addPass(renderPass);
-        composer.addPass(new UnrealBloomPass(
-          new THREE.Vector2(window.innerWidth, window.innerHeight),
-          0.6,  // strength
-          0.4,  // radius
-          0.85, // threshold
-        ));
-      } catch (e) {
-        console.warn('[celeste] bloom unavailable:', e?.message ?? e);
-        return;
-      }
-
-      // CelesteStage.resize() only resizes `this.composer` - which is null
-      // whenever bloom is toggled off - so a resize while off would leave
-      // this composer stale for the next time it's toggled back on. Wrap
-      // resize to keep it sized regardless of the toggle state.
-      const baseResize = stageInstance.resize.bind(stageInstance);
-      stageInstance.resize = () => {
-        baseResize();
-        const w = stageInstance.canvas.clientWidth || window.innerWidth;
-        const h = stageInstance.canvas.clientHeight || window.innerHeight;
-        composer.setSize(w, h);
-      };
-      stageInstance.resize();
-
-      const applyState = () => {
-        stageInstance.composer = enabled ? composer : null;
-        toggle.textContent = `Bloom: ${enabled ? 'On' : 'Off'}`;
-        toggle.setAttribute('aria-pressed', String(enabled));
-      };
-      applyState();
-      toggle.hidden = false;
-
-      toggle.addEventListener('click', () => {
-        enabled = !enabled;
-        applyState();
-        try {
-          window.localStorage.setItem('celeste-bloom', enabled ? 'on' : 'off');
-        } catch {
-          // private mode - the toggle still works for the rest of this visit
-        }
-      });
-    }
-
-    async function main() {
-      const sections = Array.from(document.querySelectorAll('.track [data-pose]'));
-      const hud = initHud(sections);
-      initTicker();
-
-      // Built BEFORE the model loads: its constructor kicks off the CDN import
-      // for the flare recipes, and waiting until after stage.load() put that
-      // request behind a multi-megabyte VRM download. Nothing draws until the
-      // model is up anyway, so there is no cost to starting early.
-      stage.flares = new SectionFlares(document.body, reducedMotion);
-
-      try {
-        await stage.load(storedOutfit());
-      } catch (e) {
-        console.error('[celeste] model failed to load:', e);
-        loadingLabel.textContent = "Celeste is taking a nap — refresh to try again.";
-        // js-stage was added optimistically at parse time, and it sets the
-        // section copy to opacity:0 because the pinned card normally mirrors
-        // it. If the stage never comes up there is no card, so leaving the
-        // class on shows an apology over five invisible sections. Drop it and
-        // the page degrades to the readable article underneath.
-        failToArticle();
-        return;
-      }
-
-      loadingScreen.classList.add('is-hidden');
-
-      // Poses are .vrma clips crossfaded on the stage's own AnimationMixer -
-      // the path three-vrm intends. The HUD picker owns which section is
-      // current, so it also decides the pose; this both seeds the opening
-      // pose (the page used to open on a T-pose without an explicit seed) and
-      // keeps the model, the card and the bands on one answer forever after.
-      hud.attachPose((name) => stage.setPose(name));
-
-      initOutfitPicker(stage);
-      initBloom(stage);
-    }
-
-    main();
-  </script>
-
+  <footer data-site-footer></footer>
+  <script type="module" src="src/3d/showcase.js"></script>
   <script src="/assets/js/nav.js"></script>
 </body>
 </html>
