@@ -27,10 +27,14 @@ Thumbs.db
 .env.*.local
 .env.docker
 .secrets/
+*.key
 
 # Temporary Files
 *.tmp
 CLAUDE_temp.md
+docker-compose.override.yml
+*.coverage
+*.pytest_cache/
 
 # Video files (upload to R2, don't commit to git)
 *.mp4

@@ -47,7 +47,8 @@ body.has-video-bg::before {
 }
 
 body.has-video-bg::after {
-  display: none; /* Hide background image when video is present */
+  display: none;
+  background-image: none; /* WebKit can fetch the hidden fallback image. */
 }
 
 /* Package structure: .background-media and .glass-backdrop */
@@ -84,6 +85,40 @@ body.has-video-bg::after {
   position: relative;
   z-index: 1;
   padding: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* The theme's boot animation fills the viewport but provides no skip control. */
+.intro-controls {
+  inset: 60% 0 auto;
+  margin: 0 auto;
+  padding: .5rem;
+  border: 0;
+  background: transparent;
+}
+.intro-controls::backdrop { background: transparent; }
+html:has(.intro-controls[open]) { overflow: hidden; }
+
+@media (max-width: 768px) {
+  /* Fit the boot line into the shorter phone sequence and keep it legible
+     over the random phrases, which otherwise fill the whole screen. */
+  #corruption-loading-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: linear-gradient(transparent 20%, var(--bg) 50% 65%, transparent 90%);
+    pointer-events: none;
+  }
+  #corruption-loading-screen .typing-large {
+    z-index: 11;
+    font-size: min(4.5vw, 1.8rem);
+    letter-spacing: .03em;
+    animation-duration: 1.3s, .8s;
+  }
+  #corruption-loading-screen .floating-text:not(:nth-child(3n)),
+  #corruption-loading-screen .grow-text {
+    display: none;
+  }
 }
 
 /* ========== HOMEPAGE SPECIFIC LAYOUTS ========== */
@@ -168,6 +203,8 @@ body.has-video-bg::after {
   margin-bottom: 2.5rem;
 }
 
+.home-page .logo { height: auto; }
+
 /* Glitch effects and fade/slide keyframes come from the theme. */
 
 /* ========== RESPONSIVE ========== */
@@ -177,6 +214,63 @@ body.has-video-bg::after {
 @media screen and (max-width: 768px) {
   .container {
     padding-top: 4rem; /* Adjust for mobile navbar */
+  }
+
+  /* The sticky nav already reserves its own height. Keep a single outer
+     gutter on these landing pages instead of stacking shell + theme padding. */
+  .home-page,
+  .tools-page {
+    padding: 1rem;
+  }
+  :is(.home-page, .tools-page) > .container {
+    padding: 0;
+  }
+  .home-page .content {
+    display: flex;
+    flex-direction: column;
+    reading-flow: flex-visual;
+    padding: 1.25rem 1rem;
+  }
+  /* The theme stretches a 16:9 SVG to its parent. On phones, center the rings
+     behind the signature alone and leave the biography clear. */
+  .home-page .content > [data-ct-mandala] {
+    top: 3.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(19rem, 100%);
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .home-page .mandala-grp-frame { display: none; }
+  .home-page h1 {
+    margin-bottom: 0;
+  }
+  .home-page .logo {
+    width: min(100%, 200px);
+    margin-bottom: .5rem;
+  }
+  .home-page .buttons {
+    gap: .5rem;
+    margin-bottom: 1.25rem;
+  }
+  .home-page .buttons .btn {
+    flex: 1;
+    padding-inline: .375rem;
+    gap: .375rem;
+  }
+  .home-page .intro,
+  .home-page .social-icons {
+    order: 1; /* Put the three main links directly under the signature. */
+  }
+  .home-page .intro {
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .home-page .social-icons {
+    gap: .75rem;
+    max-width: 14rem;
+    align-self: center;
   }
 
   /* Theme defaults navbar-content to column; keep logo-left + hamburger-right
@@ -343,7 +437,7 @@ body.has-video-bg::after {
 }
 
 .doujin-card h3,
-.tool-card h3 {
+.tool-card h2 {
   font-size: 1.75rem;
   margin-bottom: var(--spacing-sm);
   color: var(--text);
@@ -701,6 +795,51 @@ body.has-video-bg::after {
   color: var(--accent);
   margin-bottom: 1rem;
   text-align: center;
+}
+
+@media (max-width: 768px) {
+  /* The tools already have glass cards. Use their outer edge as the mobile
+     margin rather than adding another padded panel around the entire grid. */
+  .tools-page .content {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .tools-page .page-title {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    margin-bottom: .5rem;
+  }
+  .tools-page .intro {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .tools-page .character img {
+    max-width: 100%;
+  }
+  .tools-grid { gap: 1rem; }
+  .tool-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: .75rem;
+    padding: 1.25rem;
+    border-radius: var(--panel-radius);
+  }
+  .tool-card h2,
+  .tool-icon {
+    font-size: 1.375rem;
+    margin-bottom: .75rem;
+    line-height: 1.2;
+  }
+  .tool-card p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .tool-card p,
+  .tool-button {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Social link-item accent borders (were inline hex on links.html). */

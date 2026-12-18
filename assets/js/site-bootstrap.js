@@ -38,7 +38,7 @@ import './decrypt-headings.js';
 // The boot screen uses the package corruption-loading module via loading.js.
 
 // === Index-only: CRTEffects ambient layer + TerminalBoot/TitleDecoder hero ===
-if (document.body.classList.contains('crt-on')) {
+if (!reduceMotion && document.body.classList.contains('crt-on')) {
   import('https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/lib/crt-effects.js').then(({ CRTEffects }) => {
     new CRTEffects(document.body, {
       autoStart:        true,
@@ -70,7 +70,7 @@ if (mandalaEl) {
 }
 
 const heroEl = document.querySelector('[data-ct-animation="hero-boot"]');
-if (heroEl) {
+if (!reduceMotion && heroEl) {
   import('https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/lib/animation-blocks.js').then(async ({ TerminalBoot, TitleDecoder }) => {
     const finalText = heroEl.textContent.trim();
 
