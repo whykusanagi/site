@@ -69,7 +69,7 @@ jobs:
       # transitive dependency at deploy time, with the Cloudflare token in env.
       - name: Setup Node
         if: steps.creds.outputs.configured == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
