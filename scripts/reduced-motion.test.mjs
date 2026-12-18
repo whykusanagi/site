@@ -30,3 +30,20 @@ test('loading.js gates the boot animation on reduced motion', () => {
   assert.match(src, /if\s*\(\s*!reduceMotion\s*&&/,
     'the boot-screen guard does not consult reduceMotion');
 });
+
+test('the intro can be skipped without forcing playback or resetting the theme timer', () => {
+  const src = readFileSync('assets/js/loading.js', 'utf8');
+  assert.match(src, /!root\.hasAttribute\('data-no-corruption-loading'\)/);
+  assert.doesNotMatch(src, /\b(?:force|checkInterval|resetLoadingTimer|localStorage)\b/);
+  assert.match(src, /if \(!screen\) return;[\s\S]*?controls\.showModal\(\)/,
+    'a throttled visit must not open a dialog');
+  assert.match(src, /createElement\('button'\)/);
+  assert.match(src, /skip\.addEventListener\('click', cancelLoading\)/);
+  assert.match(src, /controls\.addEventListener\('cancel', cancelLoading\)/);
+});
+
+test('the homepage skips its animated title and CRT effect on reduced motion', () => {
+  const src = readFileSync('assets/js/site-bootstrap.js', 'utf8');
+  assert.match(src, /if \(!reduceMotion && heroEl\)/);
+  assert.match(src, /if \(!reduceMotion && document\.body\.classList\.contains\('crt-on'\)\)/);
+});

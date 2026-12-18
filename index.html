@@ -132,13 +132,13 @@
 
   <nav class="navbar" data-site-nav></nav>
 
-  <main class="app-shell">
+  <main class="app-shell home-page">
     <div class="container container--with-bg">
     <div class="content">
       <!-- Sacred-geometry backdrop; mounted + activated by site-bootstrap.js -->
       <svg data-ct-mandala aria-hidden="true"></svg>
       <h1 data-ct-animation="hero-boot" style="position:relative;overflow:hidden;">whykusanagi</h1>
-      <img src="https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png" alt="whykusanagi logo" class="logo">
+      <img src="https://s3.whykusanagi.xyz/art/idol_signature/idol-sig.png" alt="whykusanagi logo" class="logo" width="2307" height="2000">
       <p class="intro" id="glitch-intro">
         草薙 (Kusanagi) is a <span class="glitch-word">Virtual Streamer</span>, <span class="glitch-word">Digital Artist</span>, and <span class="glitch-word">mischievous Creator</span> joined by their chaotic AI(?) sister, Celeste. Together they build <span class="glitch-word">corrupted worlds</span>, <span class="glitch-word">lewd tools</span>, and <span class="glitch-word">cursed content</span>.<br><br>
         🎮 Expect <span class="glitch-word">gacha summons</span>, <span class="glitch-word">chaotic commentary</span>, <span class="glitch-word">custom mods</span>, and <span class="glitch-word">cursed software tools</span>.<br>
@@ -175,6 +175,21 @@
   <script src="assets/js/video-background.js"></script>
 
   <script>
+    // Keep keyboard navigation in visual order on browsers without reading-flow.
+    if (!CSS.supports('reading-flow', 'flex-visual')) {
+      const phone = window.matchMedia('(max-width: 768px)');
+      const intro = document.getElementById('glitch-intro');
+      const actions = document.querySelector('.home-page .buttons');
+      const placeActions = () => {
+        // Move the unfocused sibling to preserve focus on viewport changes.
+        const [first, second] = phone.matches ? [actions, intro] : [intro, actions];
+        if (first.contains(document.activeElement)) first.after(second);
+        else second.before(first);
+      };
+      if (phone.matches) placeActions();
+      phone.addEventListener('change', placeActions);
+    }
+
     // Set up glitch effect data attributes
     document.querySelectorAll('.glitch-word').forEach(el => {
       el.setAttribute('data-text', el.textContent);
