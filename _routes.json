@@ -1,6 +1,10 @@
 {
   "version": 1,
   "include": [
+    "/tools/thumbnail-generator",
+    "/tools/thumbnail-generator/",
+    "/tools/thumbnail-generator/index",
+    "/tools/thumbnail-generator/index.html",
     "/tools/thumbnail-generator/studio",
     "/tools/thumbnail-generator/studio/*"
   ],

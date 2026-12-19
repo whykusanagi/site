@@ -333,7 +333,7 @@
   </div>
 
   <script type="module">
-  import { LEWD_PHRASES_SFW, LEWD_PHRASES_NSFW } from '../thumbnail-generator/js/lewd-frame.js';
+  import { LEWD_PHRASES_SFW, LEWD_PHRASES_NSFW } from './phrases.js';
   function rollPhrase(nsfw) {
     const pool = nsfw ? LEWD_PHRASES_NSFW : LEWD_PHRASES_SFW;
     return pool[Math.floor(Math.random() * pool.length)];
@@ -491,7 +491,7 @@
   }
 
   function starPathD(s) {
-    const o = s, i = s / 4;                       // 4-point star, from iconography-mode.js
+    const o = s, i = s / 4;                       // 4-point star
     return `M 0,${-o} L ${i},${-i} L ${o},0 L ${i},${i} L 0,${o} L ${-i},${i} L ${-o},0 L ${-i},${-i} Z`;
   }
   function buildSparkles(svg) {

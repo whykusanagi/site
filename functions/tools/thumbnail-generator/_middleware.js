@@ -1,4 +1,6 @@
-const root = '/tools/thumbnail-generator/studio/';
+const generator = '/tools/thumbnail-generator';
+const root = generator + '/studio/';
+const legacy = new Set([generator, generator + '/', generator + '/index', generator + '/index.html']);
 const cookieName = '__Secure-thumbnail-studio';
 const lifetime = 12 * 60 * 60;
 const encoder = new TextEncoder();
@@ -100,6 +102,13 @@ async function authorized(request, env, host, now) {
 
 async function serve({ request, env, next }) {
   const url = new URL(request.url);
+  // Fixed destinations discard the retired editor's query parameters.
+  // Never forward a saved title, image URL or warning text to the login page.
+  if (legacy.has(url.pathname) || (url.pathname === root && url.search)) {
+    if (request.method !== 'GET' && request.method !== 'HEAD')
+      return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+    return new Response(null, { status: 308, headers: { Location: root } });
+  }
   const path = url.pathname.slice(root.length);
   const action = path === 'unlock' || path === 'lock';
   const post = request.method === 'POST';
@@ -112,7 +121,10 @@ async function serve({ request, env, next }) {
   if (url.protocol !== 'https:' || url.pathname === root.slice(0, -1)) {
     if (post) return new Response('HTTPS required', { status: 403 });
     url.protocol = 'https:';
-    if (url.pathname === root.slice(0, -1)) url.pathname = root;
+    if (url.pathname === root.slice(0, -1)) {
+      url.pathname = root;
+      url.search = '';
+    }
     return Response.redirect(url.href, 308);
   }
   if (!env.THUMBNAIL_STUDIO_PASSWORD || !env.THUMBNAIL_STUDIO_SESSION_KEY) {

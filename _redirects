@@ -21,3 +21,8 @@
 # Celeste's story now lives on the character page.
 /celeste-lore-faq       /celeste  301
 /celeste-lore-faq.html  /celeste  301
+
+# Shared files once served from the retired thumbnail editor.
+/tools/thumbnail-generator/assets/Womb_Tattoo.png  /assets/refresh/sigil.png  301
+/tools/thumbnail-generator/fonts/:file  /tools/micro-gfx/fonts/:file  301
+/tools/thumbnail-generator/js/lewd-frame.js  /tools/background-generator/phrases.js  301
