@@ -1,3 +1,4 @@
+import { filterArtwork, filters } from './art-filters.js';
 import { hostedImage, hostedRows, storedIds } from './hosted.js';
 import { library, importArt, heroCatalog, selectVibe, defaultFraming, isLocal } from './heroes.js';
 import { indexVibes, vibeFile } from './naming.js';
@@ -6,7 +7,6 @@ const box = $('#library'),
   grid = $('#art-grid'),
   status = $('#load-status');
 const fields = ['mode', 'zoom', 'x', 'y'];
-const filters = ['outfit', 'expression', 'vibe', 'crop'];
 const indexed = new Map();
 const pageSize = 24;
 const favorites = new Set(storedIds('favorites'));
@@ -35,20 +35,17 @@ const all = () =>
     .filter((item) => !indexed.has(item.key) && !hosted.has(item.key))
     .concat([...indexed.values()], [...hosted.values()]);
 
-function refreshFilters() {
-  const rows = all();
-  for (const key of filters) {
-    const field = $('#' + key + '-filter'),
-      selected = field.value;
-    const values = new Map();
-    for (const row of rows) {
-      if (row[key]) values.set(row[key], key === 'outfit' ? row.outfitLabel || row.outfit : row[key]);
-    }
+function refreshFilters(rows, visible) {
+  const fields = filters.map((key) => [key, $('#' + key + '-filter')]);
+  const selection = Object.fromEntries(fields.map(([key, field]) => [key, field.value]));
+  const { active, options, hits } = filterArtwork(rows, $('#group-filter').value, selection, visible);
+  for (const [key, field] of fields) {
     field.options.length = 1;
-    for (const [id, title] of [...values].sort((a, b) => a[1].localeCompare(b[1])))
-      field.add(new Option(title, id));
-    field.value = values.has(selected) ? selected : '';
+    for (const [id, title] of options[key]) field.add(new Option(title, id));
+    field.value = active[key] || '';
+    field.disabled = !options[key].length;
   }
+  return hits;
 }
 
 // Only open visible stills. Bound concurrent reads on network shares.
@@ -110,13 +107,11 @@ function show(next = 0) {
   observer?.disconnect();
   const token = ++generation;
   const search = $('#find').value.toLowerCase().trim().split(/\s+/);
-  const rows = all(),
-    terms = ['group', ...filters].map((k) => [k, $('#' + k + '-filter').value]).filter(([, v]) => v);
+  const rows = all();
   const view = $('#art-view').value;
-  const hits = rows.filter((row) => {
+  const hits = refreshFilters(rows, (row) => {
     if (view === 'star' && !favorites.has(row.id)) return false;
     if (view === 'recent' && !recent.includes(row.id)) return false;
-    if (terms.some(([key, value]) => row[key] !== value)) return false;
     if (!search[0]) return true;
     const words = [label(row), row.outfit, row.variant, row.modelLabel, row.pose, row.words]
       .join(' ')
@@ -126,7 +121,7 @@ function show(next = 0) {
   if (view === 'recent') hits.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
   const outfit = $('#outfit-filter');
   if (!outfit.value) locked = false;
-  outfit.disabled = locked;
+  if (locked) outfit.disabled = true;
   $('#lock-outfit').disabled = !outfit.value;
   $('#lock-outfit').textContent = locked ? 'Unlock outfit' : 'Lock outfit';
   $('#lock-outfit').setAttribute('aria-pressed', String(locked));
@@ -236,7 +231,6 @@ export function setupLibrary(change, save) {
       for (const row of rows) hosted.set(row.key, row);
       summary.textContent = rows.length.toLocaleString() + ' hosted · private drafts';
       if (box.open) {
-        refreshFilters();
         show();
       }
     } catch {
@@ -252,7 +246,6 @@ export function setupLibrary(change, save) {
     show(page);
   };
   $('#browse').onclick = () => {
-    refreshFilters();
     show();
     box.showModal();
     if (!hosted.size && !reload.disabled) connect();
@@ -305,7 +298,6 @@ export function setupLibrary(change, save) {
       ]
         .slice(0, 4)
         .join('\n');
-      refreshFilters();
       if (box.open) show();
     } catch (e) {
       status.textContent = e.message;
@@ -344,7 +336,6 @@ export function setupLibrary(change, save) {
         ...errors.slice(0, 4),
       ].join('\n');
       clearFilters();
-      refreshFilters();
     } finally {
       busy(false);
       if (box.open) show();
