@@ -1,0 +1,150 @@
+Thumbnail Studio | thumbnail-week/1
+==================================
+
+Make review drafts from an approved schedule and finished stills. Return the ZIP
+and a short review of the contact sheet. Do not publish, upload the source art,
+change the calendar, create a recurring job or render a 3D model.
+
+Studio     https://whykusanagi.xyz/tools/thumbnail-generator/studio/
+Schema     https://whykusanagi.xyz/tools/thumbnail-generator/studio/schema.json
+Example    https://whykusanagi.xyz/tools/thumbnail-generator/studio/week.json
+Module     https://whykusanagi.xyz/tools/thumbnail-generator/studio/api.js
+
+Quick test with a Unity still
+-----------------------------
+1. Open the Studio in desktop Chrome. Export the sample week as a baseline.
+2. Open a card, then Hero library. Choose Queen, Princess or Commissioned art
+   and add approved PNG, WebP or JPEG stills (at most 40 MiB and 50 MP each).
+   Outfit__Pose__Expression.png makes the image searchable. Use the existing
+   Unity workflow to choose the expression before importing the finished still.
+3. Select a card in the library. Use cutout for a transparent character or
+   illustration for full art. Adjust side, zoom and offsets. Check the face,
+   title and wordmark at feed size. Automation > Save JSON keeps the framing.
+4. Export the week. Reload, add the exact same images to the library, close
+   the library and import the exported week.json. Compare with the first ZIP.
+   Switching back to a built-in portrait removes custom framing.
+
+Images stay in the browser tab. After a reload, supply the original files again.
+Save catalog JSON exports a private hero-catalog/1 lookup with collection,
+outfit, pose, expression, portrait ID and default framing. Copy only portrait
+and framing to a stream. Edited framing lives in week.json. The ZIP contains
+composited artwork and the schedule. Keep it private until approved.
+
+Building the week
+-----------------
+Use the authorized schedule. Resolve edits and cancellations before selecting
+the week. Convert confirmed starts to UTC before choosing the date. Include
+adjacent local days when checking week boundaries. Ask about ambiguous times.
+Never put local zones, source offsets, locations, paths, private notes or keys
+in the manifest. Omit time when only the UTC date is known. No streams means
+no render. Keep one event per session, with distinct confirmed start times.
+
+Minimal example
+
+{
+  "version": "thumbnail-week/1",
+  "weekOf": "2026-12-21",
+  "timeZone": "UTC",
+  "events": [
+    {
+      "id": "story-01", "type": "stream", "date": "2026-12-21",
+      "headline": "Into the abyss", "series": "Story night",
+      "portrait": "queen", "portraitSide": "right",
+      "preset": "corrupted", "seed": 421
+    },
+    {"id": "off-02", "type": "rest", "date": "2026-12-22"}
+  ]
+}
+
+* JSON up to 64 KiB, UTC Monday weekOf, 1 to 28 entries in that Monday through
+  Sunday. IDs are unique opaque slugs, 1 to 48 lowercase ASCII letters, digits,
+  hyphens or underscores, starting with a letter or digit. Keep IDs stable.
+* Use stream, special or subathon. Optional time uses 24-hour UTC HH:MM.
+  Rest entries have only id, date and type. Never combine rest and stream on
+  the same date. Unconfirmed days may be omitted.
+* Headline up to 30 characters, series up to 22. Use trimmed printable ASCII.
+  Keep copy short. The layout can reject wide text. Only weekday and date are
+  printed. Supply a stable seed from 0 through 4294967295. For a new event,
+  one convention is the first 8 hex digits of SHA-256 of its UTF-8 ID as a
+  base-16 integer. Preserve it on edits.
+* Presets are corrupted (brand), pearl, jade, sapphire, amethyst, gold, amber
+  and orchid. Choose left or right for portraitSide.
+* Built-in portraits are queen, bodycon and bunny. Omit framing for these.
+  For custom art use "art-" plus the lowercase SHA-256 hex of the original file
+  bytes. Renaming is safe. Re-encoding changes the ID. Supply framing, e.g.
+  "framing": {"mode":"cutout","zoom":100,"x":0,"y":0}
+  Mode is cutout or illustration. Integer zoom is 60 to 400 percent, x is
+  -100 to 100 and y is -200 to 100. Positive values move right and down.
+  There are no URL fields or remote artwork lookups. Missing art is an error.
+
+Browser API and repeatable runs
+-------------------------------
+Run inside the Studio page on HTTPS. This is a browser module. There is no
+HTTP POST endpoint. Use a fresh browser context for each batch.
+
+  const { check, portraitId, renderWeek } = await import('./api.js')
+  const errors = check(week)                 // [] or field errors
+  const id = await portraitId(file)           // File to art-... ID
+  const { archive, receipt } = await renderWeek(week, files)
+
+files is optional for stock art. Supply an array or FileList of the approved
+stills for a custom week. check validates fields and calendar rules. renderWeek
+also decodes art, checks text fit and verifies JPEG dimensions and size. It
+rejects on failure. Report the error, preserve prior output and never substitute
+a different portrait without approval. archive is a ZIP Blob.
+
+Example for Node 22 with Playwright and installed Chrome
+Save the code block as week.mjs in a private folder with Playwright available.
+Run node week.mjs week.json output.zip and append any required image paths as
+separate arguments. Use a fresh output filename. The same code handles stock art.
+
+```js
+import { chromium } from 'playwright'
+import { readFile, writeFile } from 'node:fs/promises'
+const [input, output, ...paths] = process.argv.slice(2)
+const week = JSON.parse(await readFile(input, 'utf8'))
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  const page = await browser.newPage()
+  const url = 'https://whykusanagi.xyz/tools/thumbnail-generator/studio/'
+  await page.goto(url)
+  if (page.url() !== url) throw Error('Unexpected Studio URL')
+  await page.locator('#import:enabled').waitFor()
+  const picker = await page.evaluateHandle(() => {
+    const input = document.createElement('input')
+    input.type = 'file'
+    input.multiple = true
+    return input
+  })
+  if (paths.length) await picker.asElement().setInputFiles(paths)
+  const receipt = await page.evaluate(async ({ week, picker }) => {
+    const { renderWeek } = await import('./api.js')
+    const { archive, receipt } = await renderWeek(week, picker.files)
+    const link = document.createElement('a')
+    link.download = 'thumbnails.zip'
+    link.href = URL.createObjectURL(archive)
+    window.saveDraft = () => link.click()
+    return receipt
+  }, { week, picker })
+  const [download] = await Promise.all([
+    page.waitForEvent('download'), page.evaluate(() => window.saveDraft())
+  ])
+  const stream = await download.createReadStream()
+  await writeFile(output, stream, { flag: 'wx' })
+  console.log(JSON.stringify(receipt))
+} finally {
+  await browser.close()
+}
+```
+
+Acceptance
+----------
+Unzip the archive. Require receipt.json state needs_review, one dated JPEG per
+active ID, matching SHA-256, bytes below 2,000,000 and dimensions 1920 by 1080.
+Check skipped against explicit rest IDs. Timed items include startUTC and clocks
+for UTC, US Eastern, US Pacific and Japan, with seasonal changes and date shifts.
+Review contact-sheet.png at 320 by 180 per card. Check titles, dates, framing,
+expression, legibility and duplicates. Keep week.json, originals and receipt
+for revisions. For exact visual comparisons use the same browser, OS and fonts
+(Impact, Georgia and Arial). Hashes verify a particular export. They can differ
+between systems.

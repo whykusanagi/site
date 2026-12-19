@@ -1,0 +1,329 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "weekOf",
+    "timeZone",
+    "events"
+  ],
+  "properties": {
+    "version": {
+      "const": "thumbnail-week/1"
+    },
+    "weekOf": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+    },
+    "timeZone": {
+      "const": "UTC",
+      "description": "All dates and times are UTC, including weekOf. Convert the source instant before selecting its date."
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 28,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "date",
+              "type",
+              "headline",
+              "series",
+              "portraitSide",
+              "portrait",
+              "preset",
+              "seed"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$"
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+              },
+              "type": {
+                "enum": [
+                  "stream",
+                  "special",
+                  "subathon"
+                ]
+              },
+              "time": {
+                "type": "string",
+                "description": "Optional 24-hour UTC start, HH:MM. Omit until confirmed.",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              "headline": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30,
+                "pattern": "^[!-~](?:[ -~]*[!-~])?$"
+              },
+              "series": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 22,
+                "pattern": "^[!-~](?:[ -~]*[!-~])?$"
+              },
+              "portraitSide": {
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              },
+              "portrait": {
+                "type": "string",
+                "pattern": "^(queen|bodycon|bunny|art-[a-f0-9]{64})$",
+                "maxLength": 68,
+                "description": "Built-in portrait or art- followed by SHA-256 of a local image"
+              },
+              "preset": {
+                "enum": [
+                  "corrupted",
+                  "pearl",
+                  "jade",
+                  "sapphire",
+                  "amethyst",
+                  "gold",
+                  "amber",
+                  "orchid",
+                  "eclipse",
+                  "frost",
+                  "flare"
+                ],
+                "description": "Use corrupted, pearl, jade, sapphire, amethyst, gold, amber, orchid. Accepted for older drafts only: eclipse, frost, flare."
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "framing": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode",
+                  "zoom",
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "cutout",
+                      "illustration"
+                    ]
+                  },
+                  "zoom": {
+                    "type": "integer",
+                    "minimum": 60,
+                    "maximum": 400
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": -200,
+                    "maximum": 100
+                  }
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "portrait": {
+                  "pattern": "^art-",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "framing"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "framing"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "date",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$"
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+              },
+              "type": {
+                "const": "rest"
+              }
+            }
+          }
+        ]
+      },
+      "contains": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "date",
+          "type",
+          "headline",
+          "series",
+          "portraitSide",
+          "portrait",
+          "preset",
+          "seed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "type": {
+            "enum": [
+              "stream",
+              "special",
+              "subathon"
+            ]
+          },
+          "time": {
+            "type": "string",
+            "description": "Optional 24-hour UTC start, HH:MM. Omit until confirmed.",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "pattern": "^[!-~](?:[ -~]*[!-~])?$"
+          },
+          "series": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 22,
+            "pattern": "^[!-~](?:[ -~]*[!-~])?$"
+          },
+          "portraitSide": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "portrait": {
+            "type": "string",
+            "pattern": "^(queen|bodycon|bunny|art-[a-f0-9]{64})$",
+            "maxLength": 68,
+            "description": "Built-in portrait or art- followed by SHA-256 of a local image"
+          },
+          "preset": {
+            "enum": [
+              "corrupted",
+              "pearl",
+              "jade",
+              "sapphire",
+              "amethyst",
+              "gold",
+              "amber",
+              "orchid",
+              "eclipse",
+              "frost",
+              "flare"
+            ],
+            "description": "Use corrupted, pearl, jade, sapphire, amethyst, gold, amber, orchid. Accepted for older drafts only: eclipse, frost, flare."
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "framing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode",
+              "zoom",
+              "x",
+              "y"
+            ],
+            "properties": {
+              "mode": {
+                "enum": [
+                  "cutout",
+                  "illustration"
+                ]
+              },
+              "zoom": {
+                "type": "integer",
+                "minimum": 60,
+                "maximum": 400
+              },
+              "x": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -200,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "portrait": {
+              "pattern": "^art-",
+              "type": "string"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "framing"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "framing"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
