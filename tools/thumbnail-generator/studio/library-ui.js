@@ -1,5 +1,5 @@
 import { library, importArt, heroCatalog, selectVibe, defaultFraming, isLocal } from './heroes.js';
-import { indexVibes } from './naming.js';
+import { indexVibes, vibeFile } from './naming.js';
 const $ = (s) => document.querySelector(s);
 const box = $('#library'),
   grid = $('#art-grid'),
@@ -37,13 +37,46 @@ function refreshFilters() {
   }
 }
 
-// Only decode one page at a time. Abandon obsolete work as the user types.
-async function preview(list, token) {
-  for (const [row, im] of list) {
-    if (token !== generation) return;
+// Only open visible stills. Bound concurrent reads on network shares.
+let observer;
+function preview(list, token) {
+  const pending = new Map(list.map(([row, im]) => [im, row]));
+  const queue = new Set();
+  let active = 0;
+  observer = new IntersectionObserver(
+    (entries) => {
+      if (token !== generation) return;
+      for (const entry of entries) {
+        if (entry.isIntersecting) queue.add(entry.target);
+        else queue.delete(entry.target);
+      }
+      pump();
+    },
+    { root: grid },
+  );
+  for (const im of pending.keys()) observer.observe(im);
+  function pump() {
+    while (token === generation && active < 4 && queue.size) {
+      const im = queue.values().next().value;
+      queue.delete(im);
+      observer.unobserve(im);
+      const row = pending.get(im);
+      pending.delete(im);
+      if (!row) continue;
+      active++;
+      draw(row, im).finally(() => {
+        active--;
+        pump();
+      });
+    }
+  }
+  async function draw(row, im) {
     try {
-      const img = await createImageBitmap(row.file, { resizeHeight: 240, resizeQuality: 'high' });
+      const file = await vibeFile(row);
+      if (token !== generation) return;
+      const img = await createImageBitmap(file, { resizeHeight: 240, resizeQuality: 'high' });
       try {
+        if (token !== generation) return;
         const canvas = document.createElement('canvas');
         canvas.width = Math.min(img.width, 480);
         canvas.height = img.height;
@@ -52,13 +85,15 @@ async function preview(list, token) {
       } finally {
         img.close();
       }
-    } catch {
-      im.alt = 'Preview unavailable';
+    } catch (e) {
+      im.alt = 'Unavailable · retry after refresh';
+      im.title = e.message;
     }
   }
 }
 
 function show(next = 0) {
+  observer?.disconnect();
   const token = ++generation;
   const search = $('#find').value.toLowerCase().trim().split(/\s+/);
   const rows = all(),
@@ -138,6 +173,7 @@ export function setupLibrary(change, save) {
     box.showModal();
   };
   box.onclose = () => {
+    observer?.disconnect();
     generation++;
   };
   $('#find').oninput = () => show();
@@ -145,54 +181,86 @@ export function setupLibrary(change, save) {
   $('#previous-art').onclick = () => show(page - 1);
   $('#next-art').onclick = () => show(page + 1);
   $('#pick').onclick = () => $('#pictures').click();
-  $('#pick-folder').onclick = () => $('#folder').click();
-  $('#pick-folder').hidden = !('webkitdirectory' in $('#folder'));
-  $('#pictures').onchange = $('#folder').onchange = async (ev) => {
-    const files = [...ev.target.files],
-      group = $('#group').value,
-      folder = ev.target.id === 'folder';
-    ev.target.value = '';
-    if (!files.length) return;
-    loading = $('#pick').disabled = $('#pick-folder').disabled = $('#index').disabled = true;
+  const open = $('#pick-folder'),
+    refresh = $('#refresh-folder');
+  let lastFolder;
+  if (!window.showDirectoryPicker) {
+    open.hidden = true;
+    $('#folder-help').textContent =
+      'Use desktop Chrome or Edge for read-only Unity folders. You can add individual images here.';
+  }
+  function busy(value) {
+    loading = $('#pick').disabled = open.disabled = refresh.disabled = value;
+    $('#index').disabled = value || !library.size;
+  }
+  function clearFilters() {
+    $('#find').value = $('#group-filter').value = '';
+    for (const key of filters) $('#' + key + '-filter').value = '';
+  }
+  async function loadDirectory(root) {
+    busy(true);
+    status.textContent = 'Reading the Unity index…';
     try {
-      if (folder) {
-        status.textContent = 'Reading the render index…';
-        const { rows, errors, models, registered } = await indexVibes(files);
-        for (const [k, r] of indexed) if (models.has(r.model)) indexed.delete(k);
-        for (const row of rows) indexed.set(row.key, row);
-        status.textContent = [
-          (registered ? 'Registry loaded. ' : 'Source names only. ') +
-            rows.length +
-            ' indexed · ' +
-            errors.length +
-            ' skipped',
-          ...new Set(errors.map((e) => e.message)),
-        ]
-          .slice(0, 4)
-          .join('\n');
-      } else {
-        const before = library.size,
-          errors = [];
-        for (const [i, file] of files.entries()) {
-          status.textContent = 'Reading ' + (i + 1) + ' of ' + files.length + '…';
-          try {
-            await importArt(file, group);
-          } catch (e) {
-            errors.push(file.name + ' — ' + e.message);
-          }
-        }
-        status.textContent = [
-          library.size - before + ' added · ' + errors.length + ' skipped',
-          ...errors.slice(0, 4),
-        ].join('\n');
-      }
-      $('#find').value = $('#group-filter').value = '';
-      for (const key of filters) $('#' + key + '-filter').value = '';
+      const { rows, errors, models, registered } = await indexVibes(root);
+      for (const [k, r] of indexed) if (models.has(r.model)) indexed.delete(k);
+      for (const row of rows) indexed.set(row.key, row);
+      if (root !== lastFolder) clearFilters();
+      lastFolder = root;
+      refresh.hidden = false;
+      refresh.title = 'Reread ' + root.name;
+      status.textContent = [
+        root.name +
+          ' · ' +
+          rows.length.toLocaleString() +
+          ' indexed · ' +
+          (registered ? 'Shared names' : 'Unity names') +
+          (errors.length ? ' · ' + errors.length + ' skipped' : ''),
+        ...new Set(errors.map((e) => e.message)),
+      ]
+        .slice(0, 4)
+        .join('\n');
       refreshFilters();
+      if (box.open) show();
     } catch (e) {
       status.textContent = e.message;
     } finally {
-      loading = $('#pick').disabled = $('#pick-folder').disabled = false;
+      busy(false);
+    }
+  }
+  open.onclick = async () => {
+    try {
+      const root = await window.showDirectoryPicker({ id: 'unity-exports', mode: 'read' });
+      await loadDirectory(root);
+    } catch (e) {
+      if (e.name !== 'AbortError') status.textContent = e.message;
+    }
+  };
+  refresh.onclick = () => loadDirectory(lastFolder);
+  $('#pictures').onchange = async (ev) => {
+    const files = [...ev.target.files],
+      group = $('#group').value;
+    ev.target.value = '';
+    if (!files.length) return;
+    busy(true);
+    try {
+      const before = library.size,
+        errors = [];
+      for (const [i, file] of files.entries()) {
+        status.textContent = 'Reading ' + (i + 1) + ' of ' + files.length + '…';
+        try {
+          await importArt(file, group);
+        } catch (e) {
+          errors.push(file.name + ' — ' + e.message);
+        }
+      }
+      status.textContent = [
+        library.size - before + ' added · ' + errors.length + ' skipped',
+        ...errors.slice(0, 4),
+      ].join('\n');
+      clearFilters();
+      refreshFilters();
+    } finally {
+      busy(false);
       if (box.open) show();
     }
   };

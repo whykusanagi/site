@@ -42,10 +42,13 @@ composited artwork and the schedule. Keep it private until approved.
 
 Indexed render folders
 ----------------------
-Use Hero library > Add folder in desktop Chrome. Select the folder that
-contains vibes.json and the vibes subfolder. The picker gives Studio access
-only to files you choose. Reopen the folder to refresh after syncing.
-The browser reads metadata first and previews up to 24 stills per page.
+In desktop Chrome or Edge choose Hero library > Open Unity folder. Grant
+read access to the existing model folder containing index.json. Choose
+vibes for both models or its parent for shared names from vibes.json.
+Leave the Unity output in place. No upload, staging or renaming is needed.
+Studio reads the indexes, then opens visible stills as you scroll. Use
+Refresh index to reread the last folder after an export. Reopen the folder
+after a page reload. Other browsers can use Add images for individual stills.
 
   root/vibes.json
   root/vibes/<model-folder>/index.json
@@ -55,8 +58,9 @@ The browser reads metadata first and previews up to 24 stills per page.
 Each exporter index identifies its character by folder name. Its items carry
 key (relative to root), outfit (source name), vibe, face, pose, crop (full
 or bust) and bytes. Optional pose_name and vibes[].words improve search.
-An index key is matched only to a selected local file. Incomplete items
-are skipped. Never send a whole folder to renderWeek.
+Studio validates each key against the selected model. It checks the file
+size when opening a still. Refresh after a missing or changed file finishes
+exporting. Reselect recuts to get their new IDs. Never pass a folder to renderWeek.
 
 vibes.json is a private mapping file. Keep an outfit ID across models.
 Use variants to separate different versions of the same outfit. An example
@@ -89,18 +93,21 @@ catalog exports loose imports and chosen stills, excluding unselected rows.
 To reload a saved week, add the original chosen images with Add images
 before importing week.json. Folder browsing alone does not hash the library.
 
-For automation inside Studio, use the FileList from a directory picker.
+For automation inside Studio, pass an approved read-only directory handle.
+Obtain it in a button click handler. The example uses the shared names above.
+For a single model folder, match the exact Unity outfit and face instead.
 
+  const folder = await window.showDirectoryPicker({mode:'read'})
   const { indexVibes, selectVibe, heroCatalog } = await import('./api.js')
-  const { rows, errors, registered } = await indexVibes(picker.files)
+  const { rows, errors, registered } = await indexVibes(folder)
   if (!registered || errors.length) throw Error('Check folder and registry')
   const row = rows.find(r => r.model === 'queen' && r.outfit === 'gala'
     && r.variant === 'base' && r.expression === 'happy' && r.crop === 'bust')
   if (!row) throw Error('No matching still')
-  const { id } = await selectVibe(row)
+  const { id, file } = await selectVibe(row)
   const chosen = heroCatalog().items.find(item => item.portrait === id)
 
-Use chosen.portrait and chosen.framing in the week and supply row.file to
+Use chosen.portrait and chosen.framing in the week and supply file to
 renderWeek alongside any other chosen files. Select a specific pose and vibe
 for a repeatable match. Keep raw rows, filenames and source metadata private.
 

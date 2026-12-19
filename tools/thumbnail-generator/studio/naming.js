@@ -43,8 +43,9 @@ export function validateRegistry(data) {
 
 async function readConfig(file, limit) {
   if (file.size > limit * 1024 * 1024) throw Error(file.name + ' exceeds ' + limit + ' MiB');
+  const source = await file.text();
   try {
-    return JSON.parse(await file.text());
+    return JSON.parse(source);
   } catch {
     throw Error('Check the JSON syntax in ' + file.name);
   }
@@ -68,29 +69,80 @@ function sources(registry, model) {
 const component = (value) => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,160}$/.test(value);
 const pathOf = (f) => f.webkitRelativePath || f.name;
 
-// Resolve only handles from the user's picker. Never fetch an index key.
-export async function indexVibes(files) {
+async function optional(lookup) {
+  try {
+    return await lookup();
+  } catch (error) {
+    if (error.name !== 'NotFoundError') throw error;
+    return null;
+  }
+}
+
+async function readFile(dir, name) {
+  return (await dir.getFileHandle(name)).getFile();
+}
+
+// Stop at each model's index. Never enumerate its mood or outfit folders.
+async function directorySources(root) {
+  const direct = await optional(() => readFile(root, 'index.json'));
+  if (direct) return { indexes: [{ index: direct, dir: root }] };
+  const config = await optional(() => readFile(root, 'vibes.json'));
+  const parent = (await optional(() => root.getDirectoryHandle('vibes'))) ?? root;
+  const indexes = [];
+  for await (const dir of parent.values()) {
+    if (dir.kind !== 'directory' || dir.name === 'sheets' || !component(dir.name)) continue;
+    const index = await optional(() => readFile(dir, 'index.json'));
+    if (index) indexes.push({ index, dir });
+  }
+  return { config, indexes };
+}
+
+// Keep compatibility with automation that already supplies a FileList.
+function fileSources(files) {
   const input = Array.from(files);
   const configs = input.filter((f) => f.name === 'vibes.json');
   if (configs.length > 1) throw Error('Choose just one vibes.json');
-  const registry = configs.length ? validateRegistry(await readConfig(configs[0], 1)) : null;
+  const handles = new Map(input.map((f) => [pathOf(f), f]));
+  const indexes = input
+    .filter((f) => f.name === 'index.json' && !pathOf(f).split('/').includes('sheets'))
+    .map((index) => ({ index, prefix: pathOf(index).split('/').slice(0, -1) }));
+  return { config: configs[0], handles, indexes };
+}
+
+export async function vibeFile(row) {
+  return row.file ?? row.openFile();
+}
+
+async function openStill(dir, vibe, outfit, name, bytes) {
+  try {
+    const mood = await dir.getDirectoryHandle(vibe);
+    const folder = await mood.getDirectoryHandle(outfit);
+    const file = await readFile(folder, name);
+    if (file.size === bytes) return file;
+  } catch (error) {
+    if (error.name !== 'NotFoundError') throw error;
+  }
+  throw Error('Still missing or changed. Refresh after the export finishes.');
+}
+
+export async function indexVibes(input) {
+  const { config, handles, indexes } =
+    input.kind === 'directory' ? await directorySources(input) : fileSources(input);
+  const registry = config ? validateRegistry(await readConfig(config, 1)) : null;
   const folders = new Map();
   if (registry)
     for (const [id, profile] of Object.entries(registry.models)) {
       folders.set(profile.folder, { model: id, modelLabel: profile.label, ...sources(registry, id) });
     }
-  const handles = new Map(input.map((f) => [pathOf(f), f]));
-  const indexes = input.filter((f) => f.name === 'index.json' && !pathOf(f).split('/').includes('sheets'));
   if (!indexes.length) throw Error('Choose a model folder containing index.json or its parent folder.');
   const models = new Set();
   const rows = [],
     errors = [],
     seen = new Set();
-  for (const index of indexes) {
+  for (const { index, dir, prefix } of indexes) {
     const data = await readConfig(index, 32);
     const character = data?.character;
-    const prefix = pathOf(index).split('/').slice(0, -1);
-    if (!component(character) || !Array.isArray(data.items) || prefix.at(-1) !== character)
+    if (!component(character) || !Array.isArray(data.items) || (dir?.name ?? prefix.at(-1)) !== character)
       throw Error('Index character must match its model folder.');
     const profile = folders.get(character);
     if (registry && !profile) throw Error('Add ' + character + ' to vibes.json before loading this folder.');
@@ -134,8 +186,13 @@ export async function indexVibes(files) {
         fail('Invalid dimensions or over 50 megapixels.');
         continue;
       }
-      const file = handles.get([...prefix, ...parts.slice(2)].join('/'));
-      if (!file || file.size !== bytes || !bytes || bytes > 40 * 1024 * 1024) {
+      const file = handles?.get([...prefix, ...parts.slice(2)].join('/'));
+      if (
+        (!dir && file?.size !== bytes) ||
+        !Number.isSafeInteger(bytes) ||
+        bytes < 1 ||
+        bytes > 40 * 1024 * 1024
+      ) {
         fail('Missing, oversized or incomplete still. Check the sync.');
         continue;
       }
@@ -151,7 +208,7 @@ export async function indexVibes(files) {
         continue;
       }
       rows.push({
-        file,
+        ...(dir ? { openFile: () => openStill(dir, vibe, parts[3], parts[4], bytes) } : { file }),
         key,
         group: collections[model],
         model,

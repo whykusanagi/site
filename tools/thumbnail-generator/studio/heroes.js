@@ -1,3 +1,5 @@
+import { vibeFile } from './naming.js';
+
 // Original files are supplied locally. Only a digest and framing go into the week.
 export const library = new Map();
 export const isLocal = (id) => id?.startsWith('art-');
@@ -29,6 +31,7 @@ export async function importArt(file, group = 'Queen', metadata) {
   const id = await digest(file);
   const known = library.get(id);
   if (known) {
+    known.file = file;
     if (metadata) Object.assign(known, metadata);
     return known;
   }
@@ -114,8 +117,8 @@ export function placeArt(x, art, e, accent) {
 }
 
 export async function selectVibe(row) {
+  const file = await vibeFile(row);
   const {
-    file,
     group,
     key,
     model,
