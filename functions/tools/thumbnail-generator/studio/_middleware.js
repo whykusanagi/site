@@ -22,6 +22,10 @@ function protect(response) {
 }
 
 export async function onRequest({ request, env, next }) {
+  // Exports are generated entirely in the browser. No writes are needed.
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return protect(new Response('Read only', { status: 405, headers: { Allow: 'GET, HEAD' } }));
+  }
   const url = new URL(request.url);
   if (url.protocol !== 'https:' || url.pathname === root.slice(0, -1)) {
     url.protocol = 'https:';

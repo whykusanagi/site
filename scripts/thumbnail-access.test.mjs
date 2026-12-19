@@ -80,3 +80,14 @@ test('Verify credentials and strip them before serving private assets', async (t
   assert.equal(response.headers.get('cache-control'), 'private, no-store');
   assert.equal(response.headers.get('x-frame-options'), 'SAMEORIGIN');
 });
+
+test('Write methods are never served, even with credentials', async () => {
+  for (const method of ['PUT', 'POST', 'PATCH', 'DELETE']) {
+    for (const headers of [{}, { Authorization: basic(password) }]) {
+      const request = new Request(base + '/week.json', { method, headers });
+      const response = await onRequest({ request, env, next: denied });
+      assert.equal(response.status, 405);
+      assert.equal(response.headers.get('allow'), 'GET, HEAD');
+    }
+  }
+});
