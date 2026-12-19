@@ -1,0 +1,77 @@
+{
+  "version": "thumbnail-week/1",
+  "weekOf": "2026-12-21",
+  "timeZone": "UTC",
+  "events": [
+    {
+      "id": "abyss-01",
+      "date": "2026-12-21",
+      "type": "stream",
+      "time": "01:00",
+      "headline": "Into the abyss",
+      "series": "Story night",
+      "portrait": "queen",
+      "preset": "corrupted",
+      "seed": 421,
+      "portraitSide": "right"
+    },
+    {
+      "id": "build-02",
+      "date": "2026-12-22",
+      "type": "stream",
+      "time": "02:00",
+      "headline": "Building Celeste",
+      "series": "Live coding",
+      "portrait": "bodycon",
+      "preset": "sapphire",
+      "seed": 487,
+      "portraitSide": "left"
+    },
+    {
+      "id": "off-03",
+      "date": "2026-12-23",
+      "type": "rest"
+    },
+    {
+      "id": "pulls-04",
+      "date": "2026-12-24",
+      "type": "special",
+      "time": "00:00",
+      "headline": "Last ten pulls",
+      "series": "Gacha night",
+      "portrait": "bunny",
+      "preset": "gold",
+      "seed": 846,
+      "portraitSide": "right"
+    },
+    {
+      "id": "off-05",
+      "date": "2026-12-25",
+      "type": "rest"
+    },
+    {
+      "id": "raid-06",
+      "date": "2026-12-26",
+      "type": "stream",
+      "time": "23:00",
+      "headline": "Boss rush",
+      "series": "Co-op raids",
+      "portrait": "queen",
+      "preset": "orchid",
+      "seed": 234,
+      "portraitSide": "left"
+    },
+    {
+      "id": "after-07",
+      "date": "2026-12-27",
+      "type": "stream",
+      "time": "03:00",
+      "headline": "After hours",
+      "series": "Just chatting",
+      "portrait": "bodycon",
+      "preset": "amethyst",
+      "seed": 662,
+      "portraitSide": "right"
+    }
+  ]
+}

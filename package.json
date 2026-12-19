@@ -9,7 +9,7 @@
     "check:worker": "npm test && wrangler deploy --dry-run",
     "deploy": "npm ci --include=dev --no-audit --no-fund && npm run check:worker && wrangler deploy",
     "build": "echo 'No build required for Cloudflare Workers'",
-    "theme:sync": "node scripts/sync-theme-pin.mjs",
+    "theme:sync": "node scripts/sync-theme-pin.mjs && node scripts/studio-theme.mjs",
     "sitemap": "node scripts/gen-sitemap.mjs",
     "feed": "node scripts/gen-feed.mjs",
     "warm-og": "node scripts/warm-og.mjs",
@@ -25,6 +25,7 @@
   "license": "MIT",
   "devDependencies": {
     "@whykusanagi/corrupted-theme": "0.4.0",
+    "esbuild": "0.28.2",
     "wrangler": "^4.176.0"
   },
   "engines": {
