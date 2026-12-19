@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thumbnail Studio · whykusanagi</title>
+    <link rel="icon" href="/assets/refresh/mark.webp" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="/assets/css/navigation.css" />
+    <script type="module" src="/assets/js/nav.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#studio">Skip to Thumbnail Studio</a>
+    <header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools" aria-current="location">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+    <div class="toolbar" id="studio">
+      <div class="studio-bar">
+        <div class="brand"><span>Thumbnail </span>Studio</div>
+        <nav class="tabs" aria-label="Workspace">
+          <a href="#week" id="weekTab">Week</a><a href="#editor" id="editorTab">Editor</a
+          ><a href="#agent" id="agentTab">Automation</a>
+        </nav>
+        <div class="actions">
+          <button id="import" disabled><i data-icon="in"></i> Import JSON</button
+          ><button class="primary" id="export" disabled><i data-icon="out"></i> Export week</button>
+        </div>
+      </div>
+    </div>
+    <main>
+      <div id="notice" role="status">Loading Thumbnail Studio…</div>
+      <noscript>Enable JavaScript to make thumbnails.</noscript>
+      <section id="week">
+        <div class="schedule">
+          <div>
+            <div class="eyebrow">Stream schedule</div>
+            <h1 id="range"></h1>
+            <div class="meta">
+              <span id="count"></span><span id="zone"></span><span id="mode">Sample week</span>
+            </div>
+          </div>
+          <div class="seg">
+            <button id="gridBtn" aria-pressed="true"><i data-icon="grid"></i> Gallery</button
+            ><button id="feedBtn" aria-pressed="false"><i data-icon="fit"></i> 320 × 180</button>
+          </div>
+        </div>
+        <div id="days"></div>
+        <div class="line">
+          <h2>Thumbnails</h2>
+          <span>1920 × 1080 &nbsp; / &nbsp; JPEG</span>
+        </div>
+        <div id="gallery"></div>
+      </section>
+      <section id="editor" hidden>
+        <div class="line"><button id="back">← &nbsp; Back to week</button><span id="slot"></span></div>
+        <div class="workspace">
+          <div class="stage">
+            <div class="line">
+              <h2>Preview</h2>
+              <button id="size" aria-pressed="false"><i data-icon="fit"></i> Feed size</button>
+            </div>
+            <div id="preview"></div>
+            <div id="clocks" aria-label="Stream start times" aria-live="polite"></div>
+            <div id="strip"></div>
+          </div>
+          <aside>
+            <div class="eyebrow">Stream details</div>
+            <h2 id="selected"></h2>
+            <label>Headline<input id="headline" maxlength="30" /></label>
+            <label>Series<input id="series" maxlength="22" /></label>
+            <div class="start">
+              <label>Date (UTC)<input id="date" type="date" required /></label
+              ><label>Time (UTC)<input id="time" type="time" aria-describedby="time-help" /></label>
+            </div>
+            <p id="time-help">Optional. Only the weekday and date appear on the thumbnail.</p>
+            <fieldset>
+              <legend>Hero image</legend>
+              <div id="people"></div>
+              <button id="browse">＋ &nbsp; Hero library</button>
+              <div id="crop" hidden>
+                <div class="line">
+                  <strong id="art-name"></strong><button id="reset-crop">Reset</button>
+                </div>
+                <label
+                  >Framing<select id="art-mode">
+                    <option value="cutout">Transparent cutout</option>
+                    <option value="illustration">Full illustration</option>
+                  </select></label
+                >
+                <label
+                  >Zoom <output id="val-zoom"></output
+                  ><input id="art-zoom" type="range" min="60" max="400"
+                /></label>
+                <label
+                  >Horizontal <output id="val-x"></output
+                  ><input id="art-x" type="range" min="-100" max="100"
+                /></label>
+                <label
+                  >Vertical <output id="val-y"></output
+                  ><input id="art-y" type="range" min="-200" max="100"
+                /></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Portrait position</legend>
+              <div id="sides"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Accent color</legend>
+              <div id="presets"></div>
+              <output id="accent"></output>
+            </fieldset>
+            <details>
+              <summary>Render seed</summary>
+              <input id="seed" aria-label="Render seed" type="number" min="0" max="4294967295" />
+            </details>
+            <div id="error" role="alert"></div>
+            <button class="primary" id="one"><i data-icon="out"></i> Download JPEG</button>
+          </aside>
+        </div>
+      </section>
+      <section id="agent" hidden>
+        <div class="eyebrow">Automation &nbsp; / &nbsp; thumbnail-week/1</div>
+        <h1>Schedule to thumbnails</h1>
+        <p>
+          Give your agent the automation guide, schema and sample week. The editor and browser API use
+          the same renderer.
+        </p>
+        <div class="workspace">
+          <div class="code">
+            <div class="line">
+              <h2>Current week</h2>
+              <button id="save">Save JSON</button>
+            </div>
+            <pre id="manifest"></pre>
+          </div>
+          <aside>
+            <h2>Weekly run</h2>
+            <ol>
+              <li>
+                Use Monday through Sunday in UTC. Convert confirmed starts to UTC. If only the UTC date
+                is known, omit the time. Keep each event ID and skip rest days.
+              </li>
+              <li>
+                Choose a distinct hook, portrait, preset and stable seed per stream. For custom images,
+                load the originals in Hero library first. Check the week against the schema.
+              </li>
+              <li>
+                Import the JSON here or call the browser API. Review the contact sheet and download the
+                files. Nothing is posted.
+              </li>
+            </ol>
+            <a class="button" href="schema.json">JSON Schema ↗</a
+            ><a class="button" href="week.json" download>Sample week ↓</a
+            ><a class="button" href="contract.txt" download>Automation guide ↓</a>
+          </aside>
+        </div>
+      </section>
+      <div class="draft-note">
+        <span>Drafts and artwork last until reload. Export your week to keep changes.</span
+        ><a href="contract.txt" target="_blank" rel="noopener">API contract ↗</a>
+      </div>
+    </main>
+    <dialog>
+      <form method="dialog">
+        <div class="line">
+          <h2>Import week</h2>
+          <button>Cancel</button>
+        </div>
+      </form>
+      <p>Paste a manifest or choose a JSON file. Import replaces this draft after validation.</p>
+      <input type="file" id="file" accept=".json" />
+      <textarea id="json" rows="14" aria-label="Weekly manifest"></textarea>
+      <div id="invalid" role="alert"></div>
+      <button id="apply" class="primary">Validate and load</button>
+    </dialog>
+    <dialog id="library" aria-labelledby="lib-title">
+      <form method="dialog" class="line">
+        <h2 id="lib-title">Hero library</h2>
+        <button>Close</button>
+      </form>
+      <p>
+        Add finished renders or commissioned artwork for this session. The originals stay on your device.
+        Add the same files again after a reload.
+      </p>
+      <div class="upload-row">
+        <label
+          >Collection<select id="group">
+            <option>Queen</option>
+            <option>Princess</option>
+            <option>Commissioned art</option>
+          </select></label
+        >
+        <button id="pick" class="primary">＋ Add images</button>
+        <input id="pictures" type="file" hidden multiple accept="image/png,image/webp,image/jpeg" />
+      </div>
+      <p class="help">
+        PNG, WebP or JPEG · Select several at once. Optional naming
+        <code>Outfit__Pose__Expression.png</code>
+      </p>
+      <div id="load-status" role="status"></div>
+      <div class="library-controls">
+        <input
+          type="search"
+          id="find"
+          aria-label="Find artwork"
+          placeholder="Search outfit, pose or expression"
+        />
+        <select id="group-filter" aria-label="Filter collection">
+          <option value="">All collections</option>
+          <option>Queen</option>
+          <option>Princess</option>
+          <option>Commissioned art</option>
+        </select>
+      </div>
+      <div class="art-grid" id="art-grid"></div>
+      <div class="line library-footer">
+        <span id="art-count"></span><button id="index" disabled>Save catalog JSON</button>
+      </div>
+    </dialog>
+    <footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
+    <script type="module">
+      import('./ui.js').catch(() => {
+        document.querySelector('#notice').textContent =
+          'Could not start Thumbnail Studio. Check your connection and reload.';
+        document.querySelector('#export').disabled = true;
+      });
+    </script>
+  </body>
+</html>
