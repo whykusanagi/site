@@ -88,21 +88,26 @@ test('retired thumbnail requests never reach storage or Browser Run', async t =>
 });
 
 test('Micro GFX still uses the fixed embed and the first requested format', async t => {
-  mockCache(t, {});
+  const put = t.mock.fn(async () => {});
+  mockCache(t, { match: async () => undefined, put });
+  const limit = t.mock.fn(async () => ({ success: true }));
   const quickAction = t.mock.fn(async () => new Response('image'));
   const response = await worker.fetch(
     api('micro-gfx?nocache=1&format=banner&format=card&embed=0'),
-    { BROWSER: { quickAction } }
+    { BROWSER: { quickAction }, GFX_CLIENT_LIMIT: { limit }, GFX_RENDER_LIMIT: { limit } },
+    { waitUntil() {} }
   );
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Content-Type'), 'image/png');
-  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  assert.match(response.headers.get('Cache-Control'), /public/);
+  assert.equal(put.mock.calls[0].arguments[0].url, api('micro-gfx?format=banner').url);
+  assert.equal(limit.mock.callCount(), 2);
   const [action, options] = quickAction.mock.calls[0].arguments;
   const target = new URL(options.url);
   assert.equal(action, 'screenshot');
   assert.equal(target.pathname, '/tools/micro-gfx/index.html');
   assert.equal(target.searchParams.get('embed'), '1');
-  assert.deepEqual(target.searchParams.getAll('format'), ['banner', 'card']);
+  assert.deepEqual(target.searchParams.getAll('format'), ['banner']);
   assert.deepEqual(options.viewport, { width: 1500, height: 500 });
 });
 
@@ -110,8 +115,58 @@ test('Micro GFX cache hits still serve existing links without taking a screensho
   const match = t.mock.fn(async () => new Response('cached'));
   mockCache(t, { match });
   const quickAction = t.mock.fn();
-  const response = await worker.fetch(api('micro-gfx?seed=42&format=card'), { BROWSER: { quickAction } });
+  const response = await worker.fetch(api('micro-gfx?seed=42&format=card&nocache=1&unused=1&_cb=random'), { BROWSER: { quickAction } });
   assert.equal(await response.text(), 'cached');
   assert.equal(match.mock.calls[0].arguments[0].url, api('micro-gfx?format=card&seed=42').url);
   assert.equal(quickAction.mock.callCount(), 0);
+});
+
+test('Micro GFX rejects writes and invalid input before rendering and never renders HEAD', async t => {
+  const match = t.mock.fn(async () => undefined);
+  mockCache(t, { match });
+  const quickAction = t.mock.fn();
+  const env = { BROWSER: { quickAction } };
+  for (const method of ['POST', 'PUT', 'DELETE', 'PATCH']) {
+    assert.equal((await worker.fetch(api('micro-gfx', { method }), env)).status, 405);
+  }
+  assert.equal((await worker.fetch(api('micro-gfx?format=constructor'), env)).status, 400);
+  assert.equal((await worker.fetch(api('micro-gfx?title=' + 't'.repeat(4097)), env)).status, 414);
+  assert.equal(match.mock.callCount(), 0);
+  assert.equal((await worker.fetch(api('micro-gfx', { method: 'HEAD' }), env)).status, 200);
+  assert.equal((await worker.fetch(api('micro-gfx'), env)).status, 503);
+  assert.equal(quickAction.mock.callCount(), 0);
+});
+
+test('Micro GFX throttles cold renders at both limits', async t => {
+  mockCache(t, { match: async () => undefined });
+  const quickAction = t.mock.fn();
+  for (const success of [false, true]) {
+    const limit = t.mock.fn(async () => ({ success: false }));
+    const response = await worker.fetch(api('micro-gfx?seed=123'), {
+      BROWSER: { quickAction }, GFX_CLIENT_LIMIT: { limit: async () => ({ success }) },
+      GFX_RENDER_LIMIT: { limit },
+    });
+    assert.equal(response.status, 429);
+    assert.equal(response.headers.get('Retry-After'), '60');
+    assert.equal(limit.mock.callCount(), Number(success));
+  }
+  assert.equal(quickAction.mock.callCount(), 0);
+});
+
+test('YAP slug cards preserve their cache keys and get a repeatable numeric embed seed', async t => {
+  const put = t.mock.fn(async () => {});
+  mockCache(t, { match: async () => undefined, put });
+  const quickAction = t.mock.fn(async () => new Response('image'));
+  const limit = async () => ({ success: true });
+  const path = 'micro-gfx?format=card&polarity=dark&seed=stream-01&title=My+show';
+  for (const suffix of ['', '&nocache=1&embed=0&title=other']) {
+    await worker.fetch(api(path + suffix), {
+      BROWSER: { quickAction }, GFX_CLIENT_LIMIT: { limit }, GFX_RENDER_LIMIT: { limit },
+    }, { waitUntil() {} });
+  }
+  for (const call of put.mock.calls) assert.equal(call.arguments[0].url, api(path).url);
+  const [a,b] = quickAction.mock.calls.map(call => new URL(call.arguments[1].url));
+  assert.match(a.searchParams.get('seed'), /^\d+$/);
+  assert.equal(a.href, b.href);
+  assert.equal(a.searchParams.get('title'), 'My show');
 });

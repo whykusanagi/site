@@ -26,3 +26,9 @@
 /tools/thumbnail-generator/assets/Womb_Tattoo.png  /assets/refresh/sigil.png  301
 /tools/thumbnail-generator/fonts/:file  /tools/micro-gfx/fonts/:file  301
 /tools/thumbnail-generator/js/lewd-frame.js  /tools/background-generator/phrases.js  301
+
+# Retired portrait editor and old tools directory bookmarks.
+/tools/neo-deco-portrait     /tools 301
+/tools/neo-deco-portrait/    /tools 301
+/tools/neo-deco-portrait/index.html /tools 301
+/tools/index.html /tools 301

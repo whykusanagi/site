@@ -18,7 +18,6 @@ export const EXCLUDED = new Set([
   'subathon-tracker.html',                   // OBS overlay
   'subathon.html',                           // between events
   'tools/thumbnail-generator/studio/index.html', // unlisted authoring workspace
-  'tools/neo-deco-portrait/index.html',      // render target, no inbound links
   'celeste-cli-presentation.html',           // pitch deck, not an article
   'celeste-ops-presentation.html',           // pitch deck, not an article
 ]);

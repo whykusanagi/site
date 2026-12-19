@@ -6,7 +6,6 @@ import { layout } from './lib/layout.mjs';
 
 // These surfaces are embedded in captures or streaming software.
 const renderTargets = new Set([
-  'tools/neo-deco-portrait/index.html',
   'subathon-tracker.html',
 ]);
 const links = (markup) => [...markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]);
@@ -60,4 +59,9 @@ test('Homepage pins link to the featured public projects listed in the directory
     ]),
   );
   for (const pin of pins) assert.ok(directory.has(pin), pin);
+});
+
+test('Background generator uses the pinned theme phrase pools offline', async () => {
+  const { backgroundPhrases } = await import('./background-phrases.mjs');
+  assert.equal(readFileSync('tools/background-generator/phrases.js', 'utf8'), backgroundPhrases());
 });

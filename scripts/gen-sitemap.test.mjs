@@ -18,7 +18,6 @@ test('excludes the error page, template, inactive event and render targets', () 
     'subathon.html',
     'subathon-tracker.html',
     'tools/thumbnail-generator/studio/index.html',
-    'tools/neo-deco-portrait/index.html',
   ]) {
     assert.ok(!pages.includes(gone), `${gone} should be excluded`);
   }
