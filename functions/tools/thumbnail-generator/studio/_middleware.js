@@ -1,5 +1,5 @@
 // Scope the browser's Basic challenge to the studio directory. The sibling
-// screenshot surface is used by /api/thumbnail and must stay public.
+// static generator still accepts saved Celeste Ops links.
 const root = '/tools/thumbnail-generator/studio/';
 const challenge = 'Basic realm="Thumbnail Studio", charset="UTF-8"';
 const encoder = new TextEncoder();

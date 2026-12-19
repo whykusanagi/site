@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=1920, height=1080">
-    <!-- Screenshot surface for /api/thumbnail, not a page for humans: fixed
+    <!-- Legacy capture surface for saved generator links. Fixed
          non-responsive viewport, no nav, no content of its own. -->
     <meta name="robots" content="noindex, nofollow">
     <title>YouTube Thumbnail Generator - Corrupted Theme</title>
@@ -22,7 +22,7 @@
     <style>
         /* Self-hosted so it renders identically everywhere. The page previously
            relied on 'Courier New', a macOS/Windows system font absent from
-           Cloudflare's headless Linux Chrome — so /api/thumbnail fell back to a
+           headless Linux Chrome, so captures fell back to a
            different monospace while the live page (on a Mac) looked correct.
            Courier Prime (OFL) is a metric-compatible free equivalent; 'self'
            in the CSP font-src covers these same-origin files. */
@@ -4013,7 +4013,6 @@
                 // Signal render-complete for headless capture. Without this a
                 // screenshot can fire before loadState() runs and silently
                 // capture page defaults instead of the requested state.
-                // /api/thumbnail waits on this selector.
                 try {
                     await Promise.all([...document.images]
                         .filter(img => !img.complete)

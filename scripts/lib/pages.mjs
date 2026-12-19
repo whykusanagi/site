@@ -17,7 +17,7 @@ export const EXCLUDED = new Set([
   'blog/_template.html',                     // authoring template
   'subathon-tracker.html',                   // OBS overlay
   'subathon.html',                           // between events
-  'tools/thumbnail-generator/index.html',    // /api/thumbnail render target
+  'tools/thumbnail-generator/index.html',    // legacy capture page for saved links
   'tools/thumbnail-generator/studio/index.html', // unlisted authoring workspace
   'tools/neo-deco-portrait/index.html',      // render target, no inbound links
   'celeste-cli-presentation.html',           // pitch deck, not an article

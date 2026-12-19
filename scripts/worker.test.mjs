@@ -64,20 +64,54 @@ test('live status and the subathon bot remain available', async t => {
   assert.equal(body.subs, 10);
 });
 
-test('the Browser binding still renders each generator', async t => {
+function mockCache(t, cache) {
   const previous = globalThis.caches;
-  globalThis.caches = { default: {} };
+  globalThis.caches = { default: cache };
   t.after(() => {
     if (previous === undefined) delete globalThis.caches;
     else globalThis.caches = previous;
   });
-  const quickAction = t.mock.fn(async () => new Response('image'));
-  for (const [tool, generator] of [['thumbnail', 'thumbnail-generator'], ['micro-gfx', 'micro-gfx']]) {
-    const response = await worker.fetch(api(tool + '?nocache=1'), { BROWSER: { quickAction } });
-    assert.equal(response.status, 200);
-    assert.equal(response.headers.get('Content-Type'), 'image/png');
-    const [action, options] = quickAction.mock.calls.at(-1).arguments;
-    assert.equal(action, 'screenshot');
-    assert.equal(new URL(options.url).pathname, '/tools/' + generator + '/index.html');
+}
+
+test('retired thumbnail requests never reach storage or Browser Run', async t => {
+  const quickAction = t.mock.fn();
+  const match = t.mock.fn();
+  mockCache(t, { match });
+  for (const method of ['GET', 'HEAD', 'PUT', 'POST', 'OPTIONS']) {
+    for (const path of ['thumbnail', 'thumbnail?nocache=1', 'thumbnail/']) {
+      const response = await worker.fetch(api(path, { method }), { BROWSER: { quickAction } });
+      assert.equal(response.status, 404);
+    }
   }
+  assert.equal(match.mock.callCount(), 0);
+  assert.equal(quickAction.mock.callCount(), 0);
+});
+
+test('Micro GFX still uses the fixed embed and the first requested format', async t => {
+  mockCache(t, {});
+  const quickAction = t.mock.fn(async () => new Response('image'));
+  const response = await worker.fetch(
+    api('micro-gfx?nocache=1&format=banner&format=card&embed=0'),
+    { BROWSER: { quickAction } }
+  );
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Content-Type'), 'image/png');
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  const [action, options] = quickAction.mock.calls[0].arguments;
+  const target = new URL(options.url);
+  assert.equal(action, 'screenshot');
+  assert.equal(target.pathname, '/tools/micro-gfx/index.html');
+  assert.equal(target.searchParams.get('embed'), '1');
+  assert.deepEqual(target.searchParams.getAll('format'), ['banner', 'card']);
+  assert.deepEqual(options.viewport, { width: 1500, height: 500 });
+});
+
+test('Micro GFX cache hits still serve existing links without taking a screenshot', async t => {
+  const match = t.mock.fn(async () => new Response('cached'));
+  mockCache(t, { match });
+  const quickAction = t.mock.fn();
+  const response = await worker.fetch(api('micro-gfx?seed=42&format=card'), { BROWSER: { quickAction } });
+  assert.equal(await response.text(), 'cached');
+  assert.equal(match.mock.calls[0].arguments[0].url, api('micro-gfx?format=card&seed=42').url);
+  assert.equal(quickAction.mock.callCount(), 0);
 });

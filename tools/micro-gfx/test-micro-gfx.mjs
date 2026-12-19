@@ -85,8 +85,8 @@ const decode = p => decodeState(p, FORMATS, THEMES);
 //    own format table. A mismatch produces letterboxed or cropped PNGs rather
 //    than an error, so nothing else would catch it.
 {
-  const { TOOLS } = await import('../../src/lib/render-api.js');
-  const registry = TOOLS['micro-gfx'].sizes;
+  const { MICRO_GFX } = await import('../../src/lib/render-api.js');
+  const registry = MICRO_GFX.sizes;
   assert.deepEqual(
     Object.keys(registry).sort(), FORMATS.slice().sort(),
     'registry must list exactly the theme\'s formats',
@@ -98,36 +98,13 @@ const decode = p => decodeState(p, FORMATS, THEMES);
     );
   }
 
-  // 6a. Same drift check for the *other* tool. render-api.js's TOOLS comment
-  //     claims both tables are asserted against their source pages — this is
-  //     what makes that claim true for thumbnail (whose own test file,
-  //     test-url-params.mjs, never references this table). Extracted from
-  //     tools/thumbnail-generator/index.html's own ASPECT_RATIOS the same way
-  //     test-url-params.mjs extracts its specs, so this can't drift from the
-  //     page either.
-  const thumbHtml = readFileSync(join(HERE, '../thumbnail-generator/index.html'), 'utf8');
-  const aspectRatiosMatch = thumbHtml.match(/const ASPECT_RATIOS = \{[\s\S]*?\n {8}\};/);
-  if (!aspectRatiosMatch) throw new Error('could not extract ASPECT_RATIOS from thumbnail-generator/index.html');
-  const { ASPECT_RATIOS } = new Function(`${aspectRatiosMatch[0]}\nreturn { ASPECT_RATIOS };`)();
-  const thumbRegistry = TOOLS.thumbnail.sizes;
-  assert.deepEqual(
-    Object.keys(thumbRegistry).sort(), Object.keys(ASPECT_RATIOS).sort(),
-    'thumbnail registry must list exactly the page\'s aspect ratios',
-  );
-  for (const [key, dims] of Object.entries(ASPECT_RATIOS)) {
-    assert.deepEqual(
-      thumbRegistry[key], dims,
-      `thumbnail registry size for "${key}" must match ASPECT_RATIOS`,
-    );
-  }
-
-  // 6b. defaultSize / DEFAULTS.format coupling: encodeState omits `format`
+  // 6a. defaultSize / DEFAULTS.format coupling: encodeState omits `format`
   //     when it equals the default, so the API URL for a default-format
   //     state relies on these two agreeing. A divergence silently
   //     letterboxes that URL's render.
   assert.equal(
-    TOOLS['micro-gfx'].defaultSize, DEFAULTS.format,
-    'TOOLS[micro-gfx].defaultSize must equal DEFAULTS.format',
+    MICRO_GFX.defaultSize, DEFAULTS.format,
+    'MICRO_GFX.defaultSize must equal DEFAULTS.format',
   );
   assert.ok(
     Object.hasOwn(MicroGfx.formats, DEFAULTS.format),
@@ -138,52 +115,12 @@ const decode = p => decodeState(p, FORMATS, THEMES);
     'DEFAULTS.theme must be a real MicroGfx theme',
   );
 
-  // 6c. Ready-selector coupling: TOOLS[tool].ready is a body[data-*]
-  //     attribute selector that waitForSelector polls for. If the page's own
-  //     dataset write ever drifts from the registry's selector, the selector
-  //     never appears — 55s hang, then a 502 on every uncached request. Tie
-  //     each registry selector to the attribute its page actually sets.
-  const assertReadySelectorMatchesPage = (toolName, htmlPath) => {
-    const selector = TOOLS[toolName].ready;
-    const m = selector.match(/^body\[data-([a-z0-9-]+)\]$/);
-    assert.ok(m, `TOOLS[${toolName}].ready must be a body[data-*] selector, got "${selector}"`);
-    const camel = m[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-    const html = readFileSync(htmlPath, 'utf8');
-    assert.ok(
-      // Requires an assignment (`=`), not just a mention, so a stray comment
-      // referencing the old name can't make this pass vacuously after a rename.
-      new RegExp(`dataset\\.${camel}\\s*=`).test(html),
-      `${toolName}'s page must set document.body.dataset.${camel} to match registry selector "${selector}"`,
-    );
-  };
-  assertReadySelectorMatchesPage('micro-gfx', join(HERE, 'index.html'));
-  assertReadySelectorMatchesPage('thumbnail', join(HERE, '../thumbnail-generator/index.html'));
-}
-
-// 7. handleRender's target-building step (new URL(cfg.url) +
-//    searchParams.append per caller param) is pure URL-building with no env
-//    dependency, but has no test elsewhere because handleRender itself needs
-//    a Worker runtime (env.BROWSER) to run. This mirrors that construction
-//    rather than importing it, pinning the subtlest decision on the branch:
-//    forwarding with .append() rather than .set(), so duplicate keys survive
-//    and a caller cannot override a tool's baked-in query (e.g. embed=1).
-{
-  // Duplicate keys survive, in relative order, onto a no-query base — and
-  // .get() (what both the page and handleRender's own size lookup read)
-  // returns the first occurrence.
-  const params = new URLSearchParams('aspectRatio=16:9&aspectRatio=9:16');
-  const target = new URL('https://whykusanagi.xyz/tools/thumbnail-generator/index.html');
-  for (const [k, v] of params) target.searchParams.append(k, v);
-  assert.equal(target.searchParams.toString(), params.toString());
-  assert.equal(target.searchParams.get('aspectRatio'), '16:9');
-
-  // A caller cannot override a tool's baked-in query default: appending
-  // embed=0 onto a base already carrying ?embed=1 leaves the baked-in
-  // occurrence winning on .get().
-  const overrideAttempt = new URLSearchParams('embed=0');
-  const embedTarget = new URL('https://whykusanagi.xyz/tools/micro-gfx/index.html?embed=1');
-  for (const [k, v] of overrideAttempt) embedTarget.searchParams.append(k, v);
-  assert.equal(embedTarget.searchParams.get('embed'), '1');
+  // The embed must set the ready attribute used by Browser Run.
+  const match = MICRO_GFX.ready.match(/^body\[data-([a-z0-9-]+)\]$/);
+  assert.ok(match, 'Expected a body data attribute selector');
+  const key = match[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  const html = readFileSync(join(HERE, 'index.html'), 'utf8');
+  assert.match(html, new RegExp(`dataset\\.${key}\\s*=`));
 }
 
 console.log('✅ micro-gfx url round-trip + registry OK');
