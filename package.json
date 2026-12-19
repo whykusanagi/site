@@ -9,7 +9,7 @@
     "check:worker": "npm test && wrangler deploy --dry-run",
     "deploy": "npm ci --include=dev --no-audit --no-fund && npm run check:worker && wrangler deploy",
     "build": "echo 'No build required for Cloudflare Workers'",
-    "theme:sync": "node scripts/sync-theme-pin.mjs && node scripts/studio-theme.mjs",
+    "theme:sync": "node scripts/sync-theme-pin.mjs && node scripts/studio-theme.mjs && node scripts/background-phrases.mjs",
     "sitemap": "node scripts/gen-sitemap.mjs",
     "feed": "node scripts/gen-feed.mjs",
     "warm-og": "node scripts/warm-og.mjs",

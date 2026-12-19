@@ -15,7 +15,6 @@ are discarded. Use the weekly JSON format for new drafts.
 
 - [Micro GFX](https://whykusanagi.xyz/tools/micro-gfx/) creates social cards, banners and posters.
 - [Background Generator](https://whykusanagi.xyz/tools/background-generator/) exports layered backgrounds. [User guide](docs/background-generator.md)
-- [Neo-Deco Portrait](https://whykusanagi.xyz/tools/neo-deco-portrait/) creates vertical graphics. [User guide](docs/neo-deco-portrait.md)
 
 ## 📝 License
 
@@ -69,10 +68,3 @@ A missing pose name or a malformed pose file is **not an error** — the page
 falls back to the idle animation clip. This is deliberate: the shipped file
 is `{"blend": 12, "poses": {}}`, empty on purpose, and the page must work
 correctly with zero poses authored. Validate the schema with `npm test`.
-
----
-
-**Created**: 2025-01-20
-**Updated**: 2026-06-29 (added Background Generator)
-**Version**: 1.1.0
-**Maintained By**: whykusanagi

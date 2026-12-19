@@ -6,7 +6,6 @@ Allow: /
 Disallow: /api/
 Allow: /api/micro-gfx
 Disallow: /tools/thumbnail-generator/
-Disallow: /tools/neo-deco-portrait/
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # AI training crawlers — disallowed (ai-train=no)

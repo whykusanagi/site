@@ -1,3 +1,5 @@
+import { decodeState, DEFAULTS } from '../../tools/micro-gfx/state.js';
+
 // Only the public Micro GFX embed needs a server-side screenshot.
 // Keep these dimensions in sync with MicroGfx.formats (test-micro-gfx.mjs).
 export const MICRO_GFX = {
@@ -20,43 +22,61 @@ function json(body, status) {
   });
 }
 
+// Use the same bounded inputs as the editor. A slug from YAP gets a stable
+// numeric seed instead of a random pattern on every cold render.
+function renderParams(query) {
+  const state = decodeState(query, Object.keys(MICRO_GFX.sizes), ['magenta', 'violet', 'mono', 'void']);
+  const raw = query.get('seed');
+  if (raw && state.seed === undefined) {
+    let seed = 0;
+    for (const c of raw) seed = (Math.imul(seed, 31) + c.codePointAt(0)) >>> 0;
+    state.seed = seed;
+  }
+  const params = new URLSearchParams({ format: state.format ?? MICRO_GFX.defaultSize });
+  for (const [key, value] of Object.entries(state)) {
+    if (value !== DEFAULTS[key]) params.set(key, key === 'nsfw' ? '1' : String(value));
+  }
+  params.sort();
+  return params;
+}
+
 export async function handleMicroGfx(request, env, ctx) {
-  if (!env.BROWSER) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
+  const url = new URL(request.url);
+  if (url.search.length > 4096) return json({ error: 'Query too long' }, 414);
+  const format = url.searchParams.get('format') ?? MICRO_GFX.defaultSize;
+  if (!Object.hasOwn(MICRO_GFX.sizes, format)) {
+    return json({ error: 'Unknown format', supported: Object.keys(MICRO_GFX.sizes) }, 400);
+  }
+
+  const params = renderParams(url.searchParams);
+  const cache = caches.default;
+  // Keep existing YAP cache entries warm while normalizing the embed seed.
+  const cacheParams = new URLSearchParams(params);
+  const slug = url.searchParams.get('seed');
+  if (/^[a-z0-9]+(-[a-z0-9]+)+$/.test(slug) && slug.length <= 128) cacheParams.set('seed', slug);
+  const cacheKey = new Request(`${url.origin}/api/micro-gfx?${cacheParams}`);
+  const hit = await cache.match(cacheKey);
+  if (request.method === 'HEAD') {
+    return new Response(null, { headers: hit?.headers ?? { 'Content-Type': 'image/png', 'Cache-Control': 'no-store' } });
+  }
+  if (hit) return hit;
+
+  // Only cache misses spend Browser Run time. Keep enough room for a cold
+  // YAP archive (25 cards) and bound bursts from many different clients.
+  if (!env.BROWSER || !env.GFX_CLIENT_LIMIT || !env.GFX_RENDER_LIMIT) {
     return json({ error: 'Rendering is not configured' }, 503);
   }
-
-  const url = new URL(request.url);
-  const params = new URLSearchParams(url.search);
-
-  // A refresh must bypass both the edge cache and the browser screenshot cache.
-  const bust = params.has('nocache');
-  params.delete('nocache');
-  params.sort(); // canonical key: callers passing params in any order share an entry
-  const cache = caches.default;
-  const cacheKey = new Request(`${url.origin}/api/micro-gfx?${params}`);
-  if (!bust) {
-    const hit = await cache.match(cacheKey);
-    if (hit) return hit;
+  const key = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!(await env.GFX_CLIENT_LIMIT.limit({ key })).success ||
+      !(await env.GFX_RENDER_LIMIT.limit({ key: 'micro-gfx' })).success) {
+    return new Response(null, { status: 429, headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' } });
   }
-
-  const size = params.get('format') || MICRO_GFX.defaultSize;
-  // Only named formats from the table may select a viewport.
-  const viewport = Object.hasOwn(MICRO_GFX.sizes, size) ? MICRO_GFX.sizes[size] : undefined;
-  if (!viewport) {
-    return json({
-      error: 'Unknown format',
-      supported: Object.keys(MICRO_GFX.sizes),
-    }, 400);
-  }
-
-  // Keep embed=1 first. The page and the viewport lookup both use the
-  // first occurrence of a key, including when callers provide duplicates.
+  const viewport = MICRO_GFX.sizes[format];
   const target = new URL(MICRO_GFX.url);
-  for (const [k, v] of params) target.searchParams.append(k, v);
-
-  if (bust) {
-    target.searchParams.set('_cb', Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
-  }
+  for (const [k, v] of params) target.searchParams.set(k, v);
 
   // quickAction("screenshot", ...) takes the same options as the REST
   // /screenshot endpoint and returns a Response whose body is the image.
@@ -71,27 +91,23 @@ export async function handleMicroGfx(request, env, ctx) {
       gotoOptions: { waitUntil: 'domcontentloaded', timeout: 55000 },
     });
   } catch (err) {
-    console.error('Browser Rendering binding threw:', err?.stack || err);
-    return json({ error: 'Render failed', detail: String(err) }, 502);
+    console.error('Browser Rendering failed', err?.name);
+    return json({ error: 'Render failed' }, 502);
   }
 
   if (!rendered.ok) {
-    // Body may be JSON or text depending on where it failed; log verbatim.
-    console.error('Browser Rendering failed:', rendered.status, await rendered.clone().text());
+    console.error('Browser Rendering failed:', rendered.status);
     return json({ error: 'Render failed', status: rendered.status }, 502);
   }
 
   const response = new Response(rendered.body, {
     headers: {
       'Content-Type': 'image/png',
-      'Content-Disposition': `inline; filename="micro-gfx-${size}.png"`,
-      // Keep previews fast for social crawlers, but never cache a forced refresh.
-      'Cache-Control': bust ? 'no-store' : 'public, max-age=2592000',
+      'Content-Disposition': `inline; filename="micro-gfx-${format}.png"`,
+      'Cache-Control': 'public, max-age=2592000',
     },
   });
 
-  if (!bust) {
-    ctx.waitUntil(cache.put(cacheKey, response.clone()));
-  }
+  ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
 }

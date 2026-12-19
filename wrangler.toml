@@ -36,3 +36,14 @@ bucket_name = "whykusanagi-celeste-models"
 name = "CELESTE_MODEL_LIMIT"
 namespace_id = "482301"
 simple = { limit = 20, period = 60 }
+
+# Approximate per-location limits for uncached Micro GFX screenshots.
+[[ratelimits]]
+name = "GFX_CLIENT_LIMIT"
+namespace_id = "482302"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "GFX_RENDER_LIMIT"
+namespace_id = "482303"
+simple = { limit = 60, period = 60 }
