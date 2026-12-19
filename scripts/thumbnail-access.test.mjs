@@ -1,91 +1,142 @@
-import test from 'node:test';
+import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { onRequest } from '../functions/tools/thumbnail-generator/studio/_middleware.js';
 
 const root = '/tools/thumbnail-generator/studio';
-const base = 'https://example.com' + root;
+const origin = 'https://example.com';
+const base = origin + root + '/';
 const password = randomUUID();
-const env = { THUMBNAIL_STUDIO_PASSWORD: password };
-const basic = (value) => 'Basic ' + btoa('studio:' + value);
+const env = { THUMBNAIL_STUDIO_PASSWORD: password, THUMBNAIL_STUDIO_SESSION_KEY: randomUUID() };
 const denied = () => assert.fail('Private files must not be fetched before authorization');
+const request = (req, overrides = {}) => onRequest({ request: req, env, next: denied, ...overrides });
+const get = (file, options, overrides) => request(new Request(base + file, options), overrides);
+function submit(fields, options = {}) {
+  const body = new URLSearchParams(fields);
+  const headers = {
+    Origin: origin,
+    'Content-Length': String(body.toString().length),
+    ...options.headers,
+  };
+  return get(options.path ?? 'unlock', { method: 'POST', body, headers });
+}
+
+// Node's equivalent of the Workers runtime extension.
+before(() =>
+  Object.defineProperty(crypto.subtle, 'timingSafeEqual', {
+    value: timingSafeEqual,
+    configurable: true,
+  }),
+);
+after(() => {
+  delete crypto.subtle.timingSafeEqual;
+});
 
 test('Only the studio and its files run the Pages login', () => {
   const routes = JSON.parse(readFileSync('_routes.json', 'utf8'));
   assert.deepEqual(routes, { version: 1, include: [root, root + '/*'], exclude: [] });
 });
 
-test('Unauthenticated studio requests cannot return cached content', async () => {
-  const files = ['', ...readdirSync('.' + root)];
-  for (const file of files) {
+test('The locked editor and downloads show one inline password field without a browser challenge', async () => {
+  for (const file of ['', ...readdirSync('.' + root)]) {
     for (const method of ['GET', 'HEAD']) {
-      const request = new Request(base + '/' + file + '?v=1', { method });
-      const response = await onRequest({ request, env, next: denied });
+      const response = await get(file + '?v=1', { method });
       assert.equal(response.status, 401);
-      assert.match(response.headers.get('www-authenticate'), /^Basic realm=/);
+      assert.equal(response.headers.has('www-authenticate'), false);
       assert.match(response.headers.get('cache-control'), /no-store/);
+      const html = await response.text();
+      if (
+        method === 'GET' &&
+        ['', 'index.html', 'week.json', 'contract.txt', 'schema.json'].includes(file)
+      ) {
+        assert.match(html, /method="post"/);
+        assert.equal(html.match(/type="password"/g)?.length, 1);
+        assert.doesNotMatch(html, /username|ui\.js/);
+        assert.equal(html.includes(password), false);
+      } else assert.equal(html, '');
     }
   }
 });
 
-test('A missing secret disables the studio even with a supplied credential', async () => {
-  const request = new Request(base + '/', { headers: { Authorization: basic('undefined') } });
-  const response = await onRequest({ request, env: {}, next: denied });
-  assert.equal(response.status, 403);
-  assert.equal(response.headers.has('www-authenticate'), false);
+test('Missing deployment secrets disable the studio', async () => {
+  for (const name of Object.keys(env)) {
+    const response = await get('', {}, { env: { ...env, [name]: undefined } });
+    assert.equal(response.status, 403);
+  }
 });
 
-test('The browser is challenged only on HTTPS under the studio directory', async () => {
-  for (const url of [base, base.replace('https:', 'http:') + '/']) {
-    const response = await onRequest({ request: new Request(url), env, next: denied });
+test('Redirect to the HTTPS directory before showing the form', async () => {
+  for (const url of [base.slice(0, -1), base.replace('https:', 'http:')]) {
+    const response = await request(new Request(url));
     assert.equal(response.status, 308);
-    assert.equal(response.headers.get('location'), base + '/');
-    assert.equal(response.headers.has('www-authenticate'), false);
+    assert.equal(response.headers.get('location'), base);
   }
 });
 
-test('Verify credentials and strip them before serving private assets', async (t) => {
-  // Node's equivalent of the Workers runtime extension.
-  Object.defineProperty(crypto.subtle, 'timingSafeEqual', {
-    value: timingSafeEqual,
-    configurable: true,
-  });
-  t.after(() => delete crypto.subtle.timingSafeEqual);
-  const request = (value) => new Request(base + '/week.json', { headers: { Authorization: value } });
-  for (const value of [
-    'Bearer token',
-    'Basic !!!',
-    basic(''),
-    basic(randomUUID()),
-    'Basic ' + btoa('nobody:' + password),
-  ]) {
-    const result = await onRequest({ request: request(value), env, next: denied });
-    assert.equal(result.status, 401);
-  }
-  const response = await onRequest({
-    request: request(basic(password)),
-    env,
+test('Only the same-origin login form can grant access', async () => {
+  const bad = await submit({ password: 'wrong' });
+  assert.equal(bad.status, 401);
+  assert.match(await bad.text(), /Incorrect password/);
+  assert.equal(bad.headers.has('set-cookie'), false);
+  assert.equal(
+    (await submit({ password }, { headers: { Origin: 'https://other.example' } })).status,
+    403,
+  );
+  assert.equal((await submit({ password }, { headers: { 'Content-Length': '6000' } })).status, 413);
+  assert.equal((await submit({ password }, { headers: { 'Content-Type': 'text/plain' } })).status, 415);
+  assert.equal(
+    (await submit({ password, file: 'https://other.example' })).headers.get('location'),
+    root + '/',
+  );
+  assert.equal((await get('?password=' + password)).status, 401);
+});
+
+test('Signed access is scoped to this host and studio, expires and can be cleared', async (t) => {
+  const res = await submit({ password, file: 'contract.txt' });
+  assert.equal(res.status, 303);
+  assert.equal(res.headers.get('location'), root + '/contract.txt');
+  const header = res.headers.get('set-cookie');
+  assert.match(
+    header,
+    /Path=\/tools\/thumbnail-generator\/studio\/; Max-Age=43200; HttpOnly; Secure; SameSite=Lax/,
+  );
+  assert.equal(header.includes(password), false);
+  const cookie = header.split(';')[0];
+  const options = { headers: { Cookie: cookie } };
+  const ok = await get('contract.txt', options, {
     next: async (req) => {
-      assert.equal(req.headers.has('authorization'), false);
-      assert.equal(req.url, base + '/week.json');
-      return Response.json(
-        { ok: true },
-        { headers: { 'Cache-Control': 'public', 'X-Frame-Options': 'SAMEORIGIN' } },
-      );
+      assert.equal(req.headers.has('cookie'), false);
+      assert.equal(req.url, base + 'contract.txt');
+      return new Response('guide', {
+        headers: { 'Cache-Control': 'public', 'X-Frame-Options': 'SAMEORIGIN' },
+      });
     },
   });
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { ok: true });
-  assert.equal(response.headers.get('cache-control'), 'private, no-store');
-  assert.equal(response.headers.get('x-frame-options'), 'SAMEORIGIN');
+  assert.equal(await ok.text(), 'guide');
+  assert.equal(ok.headers.get('cache-control'), 'private, no-store');
+  assert.equal(ok.headers.get('x-frame-options'), 'SAMEORIGIN');
+  assert.equal(
+    (await request(new Request(base.replace('example.com', 'other.example'), options))).status,
+    401,
+  );
+  assert.equal(
+    (await get('week.json', options, { env: { ...env, THUMBNAIL_STUDIO_PASSWORD: randomUUID() } }))
+      .status,
+    401,
+  );
+  const lock = await submit({}, { path: 'lock', headers: options.headers });
+  assert.match(lock.headers.get('set-cookie'), /Max-Age=0/);
+  const future = Date.now() + 13 * 60 * 60 * 1000;
+  t.mock.method(Date, 'now', () => future);
+  assert.equal((await get('week.json', options)).status, 401);
 });
 
-test('Write methods are never served, even with credentials', async () => {
+test('The studio files remain read-only, even with a session', async () => {
+  const cookie = (await submit({ password })).headers.get('set-cookie').split(';')[0];
   for (const method of ['PUT', 'POST', 'PATCH', 'DELETE']) {
-    for (const headers of [{}, { Authorization: basic(password) }]) {
-      const request = new Request(base + '/week.json', { method, headers });
-      const response = await onRequest({ request, env, next: denied });
+    for (const headers of [{}, { Cookie: cookie }]) {
+      const response = await get('week.json', { method, headers });
       assert.equal(response.status, 405);
       assert.equal(response.headers.get('allow'), 'GET, HEAD');
     }
