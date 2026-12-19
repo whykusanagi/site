@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "include": [
+    "/tools/thumbnail-generator/studio",
+    "/tools/thumbnail-generator/studio/*"
+  ],
+  "exclude": []
+}
