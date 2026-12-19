@@ -6,7 +6,6 @@ import { layout } from './lib/layout.mjs';
 
 // These surfaces are embedded in captures or streaming software.
 const renderTargets = new Set([
-  'tools/thumbnail-generator/index.html',
   'tools/neo-deco-portrait/index.html',
   'subathon-tracker.html',
 ]);

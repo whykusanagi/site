@@ -2,8 +2,7 @@
 
 Generate branded, **character-free** background images in the **Corrupted Theme**
 aesthetic, then drop your character art / text on top in Canva (or any editor).
-Unlike the Thumbnail Generator, this tool produces *backgrounds* — every layer is
-optional and the canvas is left clean for you to compose over.
+Each layer is optional, leaving space for your artwork.
 
 Live: <https://whykusanagi.xyz/tools/background-generator/>
 
@@ -20,24 +19,7 @@ Live: <https://whykusanagi.xyz/tools/background-generator/>
 
 ## 🚀 Getting Started
 
-### ⚠️ Must be served from the repo root (not the tool folder)
-
-This tool is an **ES module** that imports its phrase pools from
-`../thumbnail-generator/js/lewd-frame.js`. That relative path only resolves when
-the server root is the **repo root** (the same way Cloudflare Pages serves the
-live site). Serving from inside `tools/background-generator/` will 404 the import
-and the page will render blank.
-
-```bash
-# From the repository root:
-cd /path/to/site
-python3 -m http.server 8000
-# then open:
-#   http://localhost:8000/tools/background-generator/index.html
-```
-
-Opening `index.html` directly via `file://` will **not** work (ES module imports
-are blocked on `file://`). Always use an HTTP server.
+[Open Background Generator](https://whykusanagi.xyz/tools/background-generator/), choose a preset and adjust the layers before exporting.
 
 ## 🧱 The Layers
 
@@ -118,20 +100,6 @@ verifying changes; has no effect on normal use.
 
 - Modern browser with **ES module** support (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
 - Canvas API (for PNG export)
-- Served over HTTP (not `file://`), from the repo/site root (see Getting Started)
-
-## 🔧 Technical Details
-
-- **Single self-contained file**: `tools/background-generator/index.html`
-  (inline CSS + JS). corrupted-theme CDN CSS is loaded only for the control panel.
-- **No build system, no dependencies.** Reuses the four-point star shape from
-  `thumbnail-generator/js/iconography-mode.js` and the phrase pools from
-  `thumbnail-generator/js/lewd-frame.js`.
-- **Architecture**: a `state.layers` object drives a `rebuild()` that clears and
-  redraws an `<svg id="stage">`; each layer is a small builder reading only its own
-  `state.layers[name]` entry. See `docs/superpowers/specs/2026-06-27-background-generator-design.md`
-  for the full design.
-
 ---
 
 **Created**: 2026-06-29

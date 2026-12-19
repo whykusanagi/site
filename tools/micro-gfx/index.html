@@ -117,10 +117,9 @@
   <!-- Preload the display font so the fetch is already underway before the
        ready gate checks it. crossorigin is required even same-origin:
        browsers fetch fonts in CORS mode, so a preload without it mismatches
-       the @font-face fetch and double-loads (same fix as
-       tools/thumbnail-generator/index.html). -->
-  <link rel="preload" href="../thumbnail-generator/fonts/CourierPrime-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="../thumbnail-generator/fonts/CourierPrime-Bold.ttf" as="font" type="font/ttf" crossorigin>
+       the @font-face fetch and double-loads. -->
+  <link rel="preload" href="./fonts/CourierPrime-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/CourierPrime-Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/dist/theme.min.css" integrity="sha384-QGXe3A+InCX/x1cMDJ6w0KqqQ/iDVk9ZQUG1TqoNCAwoqtErX3s7bqXYnlzzI3IO" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
@@ -160,24 +159,23 @@
 
     /* Courier New does not exist on Cloudflare's headless Linux Chrome, which
        would silently substitute and make /api/micro-gfx renders disagree with
-       the page. Reuse the thumbnail generator's self-hosted Courier Prime and
+       the page. Use the self-hosted Courier Prime files and
        override MicroGfx's font-family presentation attribute (a CSS rule beats
        a presentation attribute, so no module change is needed). */
     @font-face {
       font-family: 'Courier Prime';
-      src: url('../thumbnail-generator/fonts/CourierPrime-Regular.ttf') format('truetype');
+      src: url('./fonts/CourierPrime-Regular.ttf') format('truetype');
       font-weight: 400;
       font-display: block;
     }
     @font-face {
       font-family: 'Courier Prime';
-      src: url('../thumbnail-generator/fonts/CourierPrime-Bold.ttf') format('truetype');
+      src: url('./fonts/CourierPrime-Bold.ttf') format('truetype');
       font-weight: 700;
       font-display: block;
     }
     /* Courier Prime first; Courier New kept as the metric-compatible middle
-       fallback (same stack as tools/thumbnail-generator/index.html) so a
-       Courier Prime load failure degrades to a font shaped like it rather
+       fallback so a Courier Prime load failure degrades to a font shaped like it rather
        than straight to DejaVu Sans Mono on headless Linux. */
     #stage svg text { font-family: 'Courier Prime', 'Courier New', monospace; }
   </style>
@@ -406,25 +404,18 @@
   render();
 
   // /api/micro-gfx blocks on body[data-gfx-ready]. Without this gate the
-  // screenshot races state application and silently captures page defaults —
-  // the same failure the thumbnail generator hit (fixed there in #56/#59).
+  // screenshot races state application and silently captures page defaults.
   // Plain `document.fonts.ready` is not enough on its own: mount() just
   // inserted the <text> nodes via replaceChildren with no forced layout, so
   // the browser's own "this text needs a font" detection only runs on the
   // next render update — after this script finishes — meaning `.ready` can
   // resolve before Courier Prime is even requested. document.fonts.load()
   // explicitly triggers (and waits for) the fetch instead of relying on that
-  // detection, same as the thumbnail generator's fix for the identical race.
+  // detection.
   // A load failure is logged, not swallowed, then flagged ready anyway: a
   // screenshot in the fallback font beats blocking forever, but a silent
-  // catch here means nobody ever finds out it happened. This repo has been
-  // burned twice by fonts that reported success while rendering wrong (see
-  // the CourierPrime-latin-ext-subset comment above in
-  // tools/thumbnail-generator/index.html) — document.fonts.load() itself
-  // makes that easy: it *resolves* with an empty array rather than rejecting
-  // when no @font-face matches the requested family/weight, so a typo here
-  // would set the ready gate immediately with nothing in any log, and
-  // /api/micro-gfx would cache a fallback-font PNG at the edge for an hour.
+  // catch here would hide a mismatch. document.fonts.load() resolves with
+  // an empty array when no face matches the requested family and weight.
   (async () => {
     try {
       const loaded = await Promise.all([

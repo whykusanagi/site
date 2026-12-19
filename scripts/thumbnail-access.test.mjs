@@ -2,7 +2,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
-import { onRequest } from '../functions/tools/thumbnail-generator/studio/_middleware.js';
+import { onRequest } from '../functions/tools/thumbnail-generator/_middleware.js';
 
 const root = '/tools/thumbnail-generator/studio';
 const origin = 'https://example.com';
@@ -33,15 +33,26 @@ after(() => {
   delete crypto.subtle.timingSafeEqual;
 });
 
-test('Only the studio and its files run the Pages login', () => {
+test('Legacy editor links go directly to Studio without forwarding query settings', async () => {
   const routes = JSON.parse(readFileSync('_routes.json', 'utf8'));
-  assert.deepEqual(routes, { version: 1, include: [root, root + '/*'], exclude: [] });
+  const old = '/tools/thumbnail-generator';
+  const paths = [old, old + '/', old + '/index', old + '/index.html'];
+  assert.deepEqual(routes, { version: 1, include: [...paths, root, root + '/*'], exclude: [] });
+  for (const path of [...paths, root + '/']) {
+    const url = origin + path + '?glowColor=red&bgTheme=tyrant-crimson&warnEnabled=1&warnTop=old';
+    for (const method of ['GET', 'HEAD']) {
+      const response = await request(new Request(url, { method }));
+      assert.equal(response.status, 308);
+      assert.equal(response.headers.get('location'), root + '/');
+    }
+    assert.equal((await request(new Request(url, { method: 'PUT' }))).status, 405);
+  }
 });
 
 test('The locked editor and downloads show one inline password field without a browser challenge', async () => {
   for (const file of ['', ...readdirSync('.' + root)]) {
     for (const method of ['GET', 'HEAD']) {
-      const response = await get(file + '?v=1', { method });
+      const response = await get(file ? file + '?v=1' : '', { method });
       assert.equal(response.status, 401);
       assert.equal(response.headers.has('www-authenticate'), false);
       assert.match(response.headers.get('cache-control'), /no-store/);
@@ -89,7 +100,7 @@ test('Only the same-origin login form can grant access', async () => {
     (await submit({ password, file: 'https://other.example' })).headers.get('location'),
     root + '/',
   );
-  assert.equal((await get('?password=' + password)).status, 401);
+  assert.equal((await get('?password=' + password)).status, 308);
 });
 
 test('Signed access is scoped to this host and studio, expires and can be cleared', async (t) => {

@@ -72,7 +72,7 @@ import('https://cdn.whykusanagi.xyz/corrupted-theme/@0.4.0/src/lib/abyssal-seal.
     tagline: 'SIG.VERIFIED // ABYSSAL.AUTHORITY',
     dataRing: ' NOTHING IS BEYOND HER REACH ⚠ THE ABYSS WATCHES ⚠ 001011 ⚠ NOTHING IS BEYOND HER REACH ⚠ THE ABYSS WATCHES ⚠ 001011 ⚠',
     hiddenRing: '▋ツコル サンタ◄ ロヘク◄ ヒウネ',
-    sigilHref: '/tools/thumbnail-generator/assets/Womb_Tattoo.png',
+    sigilHref: '/assets/refresh/sigil.png',
     seed: 0x2f6e2b1, size: .94,
   });
   seal.init().setActive(true);
