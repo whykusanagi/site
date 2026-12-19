@@ -12,11 +12,13 @@ Module     https://whykusanagi.xyz/tools/thumbnail-generator/studio/api.js
 
 Access
 ------
-Use HTTP Basic over HTTPS with username studio. Get the shared password from
-the owner via a private channel. Set THUMBNAIL_STUDIO_PASSWORD in the local
-process environment for automation. Never put credentials in a URL, schedule,
-screenshot, log or saved browser profile. Close the browser context after use.
-Stop on a 401 or 403 and confirm access with the owner before retrying.
+Open the Studio over HTTPS. Enter the shared password and choose Unlock.
+No username is required. The browser keeps a session for up to 12 hours.
+Export before locking the studio or closing the tab. Supply the password
+privately through THUMBNAIL_STUDIO_PASSWORD for automation. Keep credentials
+out of URLs, screenshots, logs, saved profiles and exported schedules.
+The locked page returns HTTP 401 with the form. Stop after a rejected
+password, or on HTTP 403. Do not retry automatically.
 
 Quick test with a Unity still
 -----------------------------
@@ -116,11 +118,14 @@ if (!password) throw Error('Set THUMBNAIL_STUDIO_PASSWORD privately')
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
   const url = 'https://whykusanagi.xyz/tools/thumbnail-generator/studio/'
-  const page = await browser.newPage({
-    httpCredentials: { username: 'studio', password, origin: new URL(url).origin }
-  })
+  const page = await browser.newPage()
   const response = await page.goto(url)
-  if (page.url() !== url || !response?.ok()) throw Error('Studio unavailable or access denied')
+  if (page.url() !== url || response?.status() !== 401) throw Error('Expected the Studio login')
+  await page.getByLabel('Password').fill(password)
+  const [result] = await Promise.all([
+    page.waitForNavigation(), page.getByRole('button', { name: 'Unlock' }).click()
+  ])
+  if (page.url() !== url || !result?.ok()) throw Error('Studio access denied')
   await page.locator('#import:enabled').waitFor()
   const picker = await page.evaluateHandle(() => {
     const input = document.createElement('input')
