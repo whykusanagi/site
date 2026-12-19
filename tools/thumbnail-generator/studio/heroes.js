@@ -1,6 +1,7 @@
+import { hostedImage } from './hosted.js';
 import { vibeFile } from './naming.js';
 
-// Original files are supplied locally. Only a digest and framing go into the week.
+// Local and hosted originals share the same content ID.
 export const library = new Map();
 export const isLocal = (id) => id?.startsWith('art-');
 export const builtins = {
@@ -71,13 +72,12 @@ export async function importArt(file, group = 'Queen', metadata) {
 }
 export async function readArt(id) {
   if (!/^art-[a-f0-9]{64}$/.test(id)) throw Error('Invalid artwork ID');
-  const row = library.get(id);
-  if (!row)
-    throw Error(
-      'Missing artwork ' +
-        id.slice(0, 14) +
-        '… Open Hero library and add the original image before importing the week.',
-    );
+  let row = library.get(id);
+  if (!row) {
+    const file = await hostedImage(id);
+    if ((await digest(file)) !== id) throw Error('Hosted image failed integrity verification.');
+    row = await importArt(file, 'Hosted art');
+  }
   return createImageBitmap(row.file);
 }
 // Handle rectangular art on its own side with a soft boundary at the type.
@@ -118,6 +118,8 @@ export function placeArt(x, art, e, accent) {
 
 export async function selectVibe(row) {
   const file = await vibeFile(row);
+  if (row.hosted && (await digest(file)) !== row.id)
+    throw Error('Hosted image failed integrity verification.');
   const {
     group,
     key,

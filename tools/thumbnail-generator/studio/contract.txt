@@ -20,7 +20,70 @@ out of URLs, screenshots, logs, saved profiles and exported schedules.
 The locked page returns HTTP 401 with the form. Stop after a rejected
 password, or on HTTP 403. Do not retry automatically.
 
-Quick test with a Unity still
+Private artwork API · thumbnail-art/1
+------------------------------------
+Hero library automatically reads the hosted catalog. Filter by collection,
+vibe, crop, outfit and expression. Search by pose or variant. Lock outfit
+keeps the active outfit filter while choosing art across days. Favorites
+and the last 50 selections store portrait IDs in this browser. Random match
+prefers unused selections. Refresh catalog after a new release.
+
+All collections are available for private drafts, including mature artwork.
+The owner reviews every thumbnail before posting. Never auto-publish.
+
+Use the authenticated browser session, or send a read-only credential as
+Authorization: Bearer <THUMBNAIL_ART_READ_TOKEN> on these GET requests only.
+Base URL: https://whykusanagi.xyz/tools/thumbnail-generator/studio/api/
+
+  contract                 Version, filter fields, resolved week schema
+  catalog                  Revision, counts and valid filter values
+  search?model=queen&vibe=smug&crop=bust&limit=6
+  preview/{id}             Small WebP for visual shortlisting
+  original/{id}            Full image for final rendering
+
+Search fields are exact and case-sensitive. Use model, outfit, variant,
+expression, vibe, crop and pose. Read items and use next as offset until
+next is null. Limit is 1–48. Keep the revision consistent across pages.
+The legacy model uses vibe legacy and crop illustration, tarot or headshot.
+A portrait may appear under more than one search result. Deduplicate by id.
+On 429 wait one minute. Never include credentials in URLs or saved files.
+The reader token cannot unlock the editor or modify the catalog. For browser
+rendering use the Studio login. There is no public rendering endpoint.
+
+Weekly outfit selection
+-----------------------
+A resolved thumbnail-week/1 uses item.id as portrait and a framing object.
+The original is retrieved and verified automatically. For automatic selection,
+supply artDirection at the week level, omit portrait for those events, and
+supply vibe or art filters on each event. Example input follows.
+
+{
+  "version":"thumbnail-week/1", "timeZone":"UTC", "weekOf":"2026-12-21",
+  "artDirection":{"model":"queen","outfit":"evil-fall","variant":"re","avoidRecent":true},
+  "events":[
+    {"id":"story","type":"stream","date":"2026-12-21","headline":"Story Night",
+     "series":"Into the abyss","vibe":"curious","art":{"crop":"bust"},
+     "portraitSide":"right","preset":"corrupted","seed":421},
+    {"id":"pulls","type":"stream","date":"2026-12-22","headline":"Gacha Time",
+     "series":"Weekly pulls","vibe":"hype","portraitSide":"right","preset":"gold","seed":487}
+  ]
+}
+
+Import directly in Studio or use the browser module. recentIds is an optional
+array of portrait IDs from previous week files. Pass it explicitly for agents.
+
+  const { resolveWeek, renderWeek } = await import('./api.js')
+  const week = await resolveWeek(input, recentIds)
+  const { archive, receipt } = await renderWeek(week)
+
+The resolver applies exact weekly filters to events without portraits,
+rejects conflicting filters and uses the seed to pick a distinct portrait.
+An explicit portrait takes priority. If nothing matches, report the conflict.
+Save the resolved week.json from the ZIP to replay the selection independently
+of catalog ordering. The schema validates this resolved form. Keep the ZIP and
+contact sheet private for owner review. Only the owner posts the final images.
+
+Quick test with a local still
 -----------------------------
 1. Open the Studio in desktop Chrome. Export the sample week as a baseline.
 2. Open a card, then Hero library. Choose Queen, Princess or Commissioned art
@@ -34,7 +97,7 @@ Quick test with a Unity still
    the library and import the exported week.json. Compare with the first ZIP.
    Switching back to a built-in portrait removes custom framing.
 
-Images stay in the browser tab. After a reload, supply the original files again.
+Loose images stay in this tab. Supply them again after a reload. Hosted images reopen by ID.
 Save selected catalog exports a private hero-catalog/1 lookup with collection,
 outfit, pose, expression, portrait ID and default framing. Copy only portrait
 and framing to a stream. Edited framing lives in week.json. The ZIP contains
@@ -156,7 +219,7 @@ Minimal example
   "framing": {"mode":"cutout","zoom":100,"x":0,"y":0}
   Mode is cutout or illustration. Integer zoom is 60 to 400 percent, x is
   -100 to 100 and y is -200 to 100. Positive values move right and down.
-  There are no URL fields or remote artwork lookups. Missing art is an error.
+  Only Studio catalog IDs can resolve remotely. Arbitrary URLs are rejected.
 
 Browser API and repeatable runs
 -------------------------------
@@ -168,7 +231,7 @@ HTTP POST endpoint. Use a fresh browser context for each batch.
   const id = await portraitId(file)           // File to art-... ID
   const { archive, receipt } = await renderWeek(week, files)
 
-files is optional for stock art. Supply an array or FileList of the approved
+files is optional for stock and hosted art. Supply an array or FileList of the approved
 stills for a custom week. check validates fields and calendar rules. renderWeek
 also decodes art, checks text fit and verifies JPEG dimensions and size. It
 rejects on failure. Report the error, preserve prior output and never substitute

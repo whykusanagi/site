@@ -1,3 +1,4 @@
+import { hostedImage, hostedRows, storedIds } from './hosted.js';
 import { library, importArt, heroCatalog, selectVibe, defaultFraming, isLocal } from './heroes.js';
 import { indexVibes, vibeFile } from './naming.js';
 const $ = (s) => document.querySelector(s);
@@ -8,6 +9,17 @@ const fields = ['mode', 'zoom', 'x', 'y'];
 const filters = ['outfit', 'expression', 'vibe', 'crop'];
 const indexed = new Map();
 const pageSize = 24;
+const favorites = new Set(storedIds('favorites'));
+let recent = storedIds('recent'),
+  locked = false;
+function store(key, ids) {
+  try {
+    localStorage.setItem('studio.' + key, JSON.stringify([...ids]));
+  } catch {
+    /* Session only. */
+  }
+}
+const hosted = new Map();
 let current,
   commit,
   page = 0,
@@ -19,7 +31,9 @@ const detail = (row) =>
   [row.group, row.vibe, row.expression, row.crop, row.poseLabel || row.pose].filter(Boolean).join(' · ');
 const label = (row) => name(row) + ' · ' + detail(row);
 const all = () =>
-  [...library.values()].filter((item) => !indexed.has(item.key)).concat([...indexed.values()]);
+  [...library.values()]
+    .filter((item) => !indexed.has(item.key) && !hosted.has(item.key))
+    .concat([...indexed.values()], [...hosted.values()]);
 
 function refreshFilters() {
   const rows = all();
@@ -72,7 +86,7 @@ function preview(list, token) {
   }
   async function draw(row, im) {
     try {
-      const file = await vibeFile(row);
+      const file = row.hosted ? await hostedImage(row.id, true) : await vibeFile(row);
       if (token !== generation) return;
       const img = await createImageBitmap(file, { resizeHeight: 240, resizeQuality: 'high' });
       try {
@@ -98,13 +112,24 @@ function show(next = 0) {
   const search = $('#find').value.toLowerCase().trim().split(/\s+/);
   const rows = all(),
     terms = ['group', ...filters].map((k) => [k, $('#' + k + '-filter').value]).filter(([, v]) => v);
+  const view = $('#art-view').value;
   const hits = rows.filter((row) => {
+    if (view === 'star' && !favorites.has(row.id)) return false;
+    if (view === 'recent' && !recent.includes(row.id)) return false;
     if (terms.some(([key, value]) => row[key] !== value)) return false;
+    if (!search[0]) return true;
     const words = [label(row), row.outfit, row.variant, row.modelLabel, row.pose, row.words]
       .join(' ')
       .toLowerCase();
     return search.every((q) => words.includes(q));
   });
+  if (view === 'recent') hits.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
+  const outfit = $('#outfit-filter');
+  if (!outfit.value) locked = false;
+  outfit.disabled = locked;
+  $('#lock-outfit').disabled = !outfit.value;
+  $('#lock-outfit').textContent = locked ? 'Unlock outfit' : 'Lock outfit';
+  $('#lock-outfit').setAttribute('aria-pressed', String(locked));
   page = Math.max(0, Math.min(Math.ceil(hits.length / pageSize) - 1, next));
   const start = page * pageSize,
     end = Math.min(hits.length, start + pageSize);
@@ -123,22 +148,52 @@ function show(next = 0) {
     title.textContent = name(row);
     sub.textContent = detail(row);
     b.append(im, title, sub);
-    b.onclick = async () => {
-      b.disabled = true;
-      try {
-        const entry = row.key ? await selectVibe(row) : row;
-        if (token !== generation) return;
-        row.id = entry.id;
-        box.close();
-        commit('portrait', entry.id);
-      } catch (e) {
-        status.textContent = e.message;
-      } finally {
-        b.disabled = false;
-      }
-    };
-    grid.append(b);
+    b.onclick = () => choose(row, b);
+    const card = document.createElement('div');
+    card.className = 'art-card';
+    card.append(b);
+    if (row.hosted) {
+      const star = document.createElement('button');
+      star.className = 'art-star';
+      star.setAttribute('aria-label', 'Favorite ' + label(row));
+      const paint = () => {
+        star.textContent = favorites.has(row.id) ? '★' : '☆';
+        star.setAttribute('aria-pressed', String(favorites.has(row.id)));
+      };
+      paint();
+      star.onclick = () => {
+        if (!favorites.delete(row.id)) favorites.add(row.id);
+        store('favorites', favorites);
+        if (view === 'star') show(page);
+        else paint();
+      };
+      card.append(star);
+    }
+    grid.append(card);
   }
+  async function choose(row, b) {
+    b.disabled = true;
+    try {
+      const entry = row.key ? await selectVibe(row) : row;
+      if (token !== generation) return;
+      row.id = entry.id;
+      recent = [row.id, ...recent.filter((id) => id !== row.id)].slice(0, 50);
+      store('recent', recent);
+      box.close();
+      commit('portrait', entry.id);
+    } catch (e) {
+      status.textContent = e.message;
+    } finally {
+      b.disabled = false;
+    }
+  }
+  const shuffle = $('#shuffle-art');
+  shuffle.disabled = !hits.length;
+  shuffle.onclick = () => {
+    const fresh = hits.filter((row) => !recent.includes(row.id));
+    const pool = fresh.length ? fresh : hits;
+    return choose(pool[Math.floor(Math.random() * pool.length)], shuffle);
+  };
   if (!hits.length) {
     const p = document.createElement('p');
     p.textContent = rows.length ? 'No matching artwork.' : 'Choose a folder or add individual artwork.';
@@ -153,7 +208,10 @@ function show(next = 0) {
 export function updateLibrary(selected) {
   current = selected;
   const custom = isLocal(current.portrait);
-  const total = library.size + indexed.size - [...library.values()].filter((e) => indexed.has(e.key)).length;
+  const total =
+    hosted.size +
+    indexed.size +
+    [...library.values()].filter((e) => !indexed.has(e.key) && !hosted.has(e.key)).length;
   $('#crop').hidden = !custom;
   $('#browse').textContent = custom
     ? 'Change artwork · ' + total
@@ -167,10 +225,37 @@ export function updateLibrary(selected) {
 }
 export function setupLibrary(change, save) {
   commit = change;
+  const reload = $('#reload-art'),
+    summary = $('#catalog-status');
+  async function connect() {
+    reload.disabled = true;
+    summary.textContent = 'Loading private catalog…';
+    try {
+      const rows = await hostedRows(true);
+      hosted.clear();
+      for (const row of rows) hosted.set(row.key, row);
+      summary.textContent = rows.length.toLocaleString() + ' hosted · private drafts';
+      if (box.open) {
+        refreshFilters();
+        show();
+      }
+    } catch {
+      summary.textContent = 'Catalog unavailable. Refresh or add local artwork.';
+    } finally {
+      reload.disabled = false;
+    }
+  }
+  reload.onclick = connect;
+  $('#art-view').onchange = () => show();
+  $('#lock-outfit').onclick = () => {
+    locked = !locked;
+    show(page);
+  };
   $('#browse').onclick = () => {
     refreshFilters();
     show();
     box.showModal();
+    if (!hosted.size && !reload.disabled) connect();
   };
   box.onclose = () => {
     observer?.disconnect();
@@ -194,7 +279,8 @@ export function setupLibrary(change, save) {
     $('#index').disabled = value || !library.size;
   }
   function clearFilters() {
-    $('#find').value = $('#group-filter').value = '';
+    locked = false;
+    $('#art-view').value = $('#find').value = $('#group-filter').value = '';
     for (const key of filters) $('#' + key + '-filter').value = '';
   }
   async function loadDirectory(root) {

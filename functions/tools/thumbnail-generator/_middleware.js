@@ -1,3 +1,4 @@
+import { serveArt } from '../../../src/studio-art.js';
 const generator = '/tools/thumbnail-generator';
 const root = generator + '/studio/';
 const legacy = new Set([generator, generator + '/', generator + '/index', generator + '/index.html']);
@@ -7,7 +8,11 @@ const encoder = new TextEncoder();
 const downloads = new Set(['contract.txt', 'week.json', 'schema.json']);
 
 function protect(response) {
-  const result = new Response(response.body, response);
+  const result = new Response(response.body, {
+    status: response.status,
+    headers: response.headers,
+    ...(response.headers.get('Content-Encoding') === 'gzip' ? { encodeBody: 'manual' } : {}),
+  });
   result.headers.set('Cache-Control', 'private, no-store');
   result.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   result.headers.set('X-Content-Type-Options', 'nosniff');
@@ -141,17 +146,23 @@ async function serve({ request, env, next }) {
     if (!length || length > 4096) return new Response('Invalid form size', { status: 413 });
     const data = new URLSearchParams(await request.text());
     const file = data.get('file');
-    if (!matches(data.get('password') || '', env.THUMBNAIL_STUDIO_PASSWORD))
-      return loginPage(file, true);
+    if (!matches(data.get('password') || '', env.THUMBNAIL_STUDIO_PASSWORD)) return loginPage(file, true);
     const expires = now + lifetime;
     return redirect(file, expires + '.' + (await signature(env, url.host, expires)), lifetime);
   }
 
-  if (!(await authorized(request, env, url.host, now))) {
+  const api = path.startsWith('api/');
+  const token = env.THUMBNAIL_ART_READ_TOKEN;
+  const agent = api && token && matches(request.headers.get('Authorization') || '', 'Bearer ' + token);
+  if (!agent && !(await authorized(request, env, url.host, now))) {
     if (request.method === 'GET' && (!path || path === 'index.html' || downloads.has(path))) {
       return loginPage(path);
     }
     return new Response(null, { status: 401 });
+  }
+  if (api) {
+    const response = await serveArt(request, env.STUDIO_ART, path.slice(4));
+    return request.method === 'HEAD' ? new Response(null, response) : response;
   }
   const headers = new Headers(request.headers);
   headers.delete('Authorization');
