@@ -35,10 +35,74 @@ Quick test with a Unity still
    Switching back to a built-in portrait removes custom framing.
 
 Images stay in the browser tab. After a reload, supply the original files again.
-Save catalog JSON exports a private hero-catalog/1 lookup with collection,
+Save selected catalog exports a private hero-catalog/1 lookup with collection,
 outfit, pose, expression, portrait ID and default framing. Copy only portrait
 and framing to a stream. Edited framing lives in week.json. The ZIP contains
 composited artwork and the schedule. Keep it private until approved.
+
+Indexed render folders
+----------------------
+Use Hero library > Add folder in desktop Chrome. Select the folder that
+contains vibes.json and the vibes subfolder. The picker gives Studio access
+only to files you choose. Reopen the folder to refresh after syncing.
+The browser reads metadata first and previews up to 24 stills per page.
+
+  root/vibes.json
+  root/vibes/<model-folder>/index.json
+  root/vibes/<model-folder>/<vibe>/<outfit-folder>/<pose>__<face>.webp
+  root/vibes/<model-folder>/<vibe>/<outfit-folder>/<pose>__<face>__bust.webp
+
+Each exporter index identifies its character by folder name. Its items carry
+key (relative to root), outfit (source name), vibe, face, pose, crop (full
+or bust) and bytes. Optional pose_name and vibes[].words improve search.
+An index key is matched only to a selected local file. Incomplete items
+are skipped. Never send a whole folder to renderWeek.
+
+vibes.json is a private mapping file. Keep an outfit ID across models.
+Use variants to separate different versions of the same outfit. An example
+with two models, one shared outfit and a Princess-only version follows.
+
+{
+  "version": "thumbnail-vibes/1",
+  "models": {
+    "queen": {"label":"Queen","folder":"queen"},
+    "princess": {"label":"Princess","folder":"princess"}
+  },
+  "outfits": {
+    "gala": {"label":"Gala","variants":{
+      "base":{"queen":"Gown","princess":"Dress"},
+      "winter":{"princess":"Winter Dress"}
+    }}
+  },
+  "expressions": {"happy":{"queen":"smile","princess":"joy"}}
+}
+
+Map exact index outfit and face values to stable lowercase IDs. Use hyphens
+between words. Add new outfits or expressions here before reselecting the
+folder. Poses and vibes come from the exporter. Without the mapping file,
+recognized model folders use their original names. Check the skipped count
+and resolve missing aliases or files before using a batch.
+
+Filter by collection, vibe, crop, outfit and expression. Search for a pose
+or variant. Choose a still to load it into the active card. Save selected
+catalog exports loose imports and chosen stills, excluding unselected rows.
+To reload a saved week, add the original chosen images with Add images
+before importing week.json. Folder browsing alone does not hash the library.
+
+For automation inside Studio, use the FileList from a directory picker.
+
+  const { indexVibes, selectVibe, heroCatalog } = await import('./api.js')
+  const { rows, errors, registered } = await indexVibes(picker.files)
+  if (!registered || errors.length) throw Error('Check folder and registry')
+  const row = rows.find(r => r.model === 'queen' && r.outfit === 'gala'
+    && r.variant === 'base' && r.expression === 'happy' && r.crop === 'bust')
+  if (!row) throw Error('No matching still')
+  const { id } = await selectVibe(row)
+  const chosen = heroCatalog().items.find(item => item.portrait === id)
+
+Use chosen.portrait and chosen.framing in the week and supply row.file to
+renderWeek alongside any other chosen files. Select a specific pose and vibe
+for a repeatable match. Keep raw rows, filenames and source metadata private.
 
 Building the week
 -----------------

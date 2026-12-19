@@ -12,12 +12,11 @@ export async function sha256(file) {
   return Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');
 }
 export async function digest(file) {
-  if (!(file instanceof Blob) || file.size > 40 * 1024 * 1024)
-    throw Error('Expected an image up to 40 MiB');
+  if (!(file instanceof Blob) || file.size > 40 * 1024 * 1024) throw Error('Expected an image up to 40 MiB');
   return 'art-' + (await sha256(file));
 }
 
-export async function importArt(file, group = 'Queen') {
+export async function importArt(file, group = 'Queen', metadata) {
   if (file.size > 40 * 1024 * 1024) throw Error('Image exceeds 40 MiB');
   const data = Array.from(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
   const sig = String.fromCharCode(...data);
@@ -28,7 +27,13 @@ export async function importArt(file, group = 'Queen') {
   ))
     throw Error('Choose a PNG, JPEG or WebP still');
   const id = await digest(file);
-  if (library.has(id)) return library.get(id);
+  const known = library.get(id);
+  if (known) {
+    if (metadata) Object.assign(known, metadata);
+    return known;
+  }
+  const [outfit, pose = '', expression = ''] = (file.name || 'Artwork').replace(/\.[^.]+$/, '').split('__');
+  const meta = metadata ?? { group, outfit, pose, expression };
   const img = await createImageBitmap(file);
   try {
     if (img.width * img.height > 50000000) throw Error('Choose an image under 50 megapixels');
@@ -48,16 +53,10 @@ export async function importArt(file, group = 'Queen') {
     }
     if (!visible) throw Error('This artwork appears empty');
     const mode = clear > visible * 0.03 ? 'cutout' : 'illustration';
-    const [outfit, pose = '', expression = ''] = (file.name || 'Artwork')
-      .replace(/\.[^.]+$/, '')
-      .split('__');
     const entry = {
       id,
       file,
-      group,
-      outfit,
-      pose,
-      expression,
+      ...meta,
       mode,
       preview: c.toDataURL('image/webp', 0.9),
     };
@@ -84,9 +83,7 @@ export function placeArt(x, art, e, accent) {
     f = e.framing ?? defaultFraming(library.get(e.portrait).mode);
   const full = f.mode === 'illustration';
   const factor =
-    ((full
-      ? Math.max(1110 / art.width, 1080 / art.height)
-      : Math.min(1040 / art.width, 1080 / art.height)) *
+    ((full ? Math.max(1110 / art.width, 1080 / art.height) : Math.min(1040 / art.width, 1080 / art.height)) *
       f.zoom) /
     100;
   const width = art.width * factor,
@@ -114,4 +111,52 @@ export function placeArt(x, art, e, accent) {
   }
   x.drawImage(layer, 0, 0);
   x.restore();
+}
+
+export async function selectVibe(row) {
+  const {
+    file,
+    group,
+    key,
+    model,
+    modelLabel,
+    outfit,
+    outfitLabel,
+    variant,
+    expression,
+    pose,
+    poseLabel,
+    vibe,
+    crop,
+  } = row;
+  return importArt(file, group, {
+    group,
+    key,
+    model,
+    modelLabel,
+    outfit,
+    outfitLabel,
+    variant,
+    expression,
+    pose,
+    poseLabel,
+    vibe,
+    crop,
+  });
+}
+
+export function heroCatalog() {
+  const items = Array.from(
+    library.values(),
+    ({ id, group, outfit, pose, expression, mode, model, variant, vibe, crop }) => ({
+      portrait: id,
+      collection: group,
+      outfit,
+      pose,
+      expression,
+      ...(model ? { model, variant, vibe, crop } : {}),
+      framing: defaultFraming(mode),
+    }),
+  );
+  return { version: 'hero-catalog/1', items };
 }

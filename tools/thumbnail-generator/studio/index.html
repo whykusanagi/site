@@ -193,23 +193,26 @@
         <button>Close</button>
       </form>
       <p>
-        Add finished renders or commissioned artwork for this session. The originals stay on your device.
-        Add the same files again after a reload.
+        Select your vibes folder to load both models. Indexed stills choose their own collection.
+        Originals stay on your device. Reopen the folder after a reload.
       </p>
       <div class="upload-row">
         <label
-          >Collection<select id="group">
+          >Default collection<select id="group">
             <option>Queen</option>
             <option>Princess</option>
             <option>Commissioned art</option>
           </select></label
         >
-        <button id="pick" class="primary">＋ Add images</button>
+        <button id="pick">＋ Add images</button>
+        <button id="pick-folder" class="primary">Add folder</button>
+        <input id="folder" type="file" hidden multiple webkitdirectory />
         <input id="pictures" type="file" hidden multiple accept="image/png,image/webp,image/jpeg" />
       </div>
       <p class="help">
-        PNG, WebP or JPEG · Select several at once. Optional naming
-        <code>Outfit__Pose__Expression.png</code>
+        Choose a folder with a model’s <code>index.json</code>. Include <code>vibes.json</code> for shared names.
+        For loose images use <code>Outfit__Pose__Expression.png</code>.
+        <a href="contract.txt" target="_blank" rel="noopener">Naming guide ↗</a>
       </p>
       <div id="load-status" role="status"></div>
       <div class="library-controls">
@@ -217,7 +220,7 @@
           type="search"
           id="find"
           aria-label="Find artwork"
-          placeholder="Search outfit, pose or expression"
+          placeholder="Search model, variant or pose"
         />
         <select id="group-filter" aria-label="Filter collection">
           <option value="">All collections</option>
@@ -226,9 +229,18 @@
           <option>Commissioned art</option>
         </select>
       </div>
+      <div class="art-filters">
+        <select id="vibe-filter" aria-label="Filter vibe"><option value="">All vibes</option></select>
+        <select id="crop-filter" aria-label="Filter crop"><option value="">All crops</option></select>
+        <select id="outfit-filter" aria-label="Filter outfit"><option value="">All outfits</option></select>
+        <select id="expression-filter" aria-label="Filter expression"><option value="">All expressions</option></select>
+      </div>
       <div class="art-grid" id="art-grid"></div>
       <div class="line library-footer">
-        <span id="art-count"></span><button id="index" disabled>Save catalog JSON</button>
+        <span id="art-count" aria-live="polite"></span>
+        <button id="previous-art">Previous</button>
+        <button id="next-art">Next</button>
+        <button id="index" disabled>Save selected catalog</button>
       </div>
     </dialog>
     <footer data-site-footer><div class="bound"><div class="foot">

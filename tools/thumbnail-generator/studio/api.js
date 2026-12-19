@@ -1,3 +1,5 @@
+export { indexVibes } from './naming.js';
+export { selectVibe, heroCatalog } from './heroes.js';
 // Public browser API. The host chooses each file explicitly. Manifests contain IDs only.
 import { check } from './contract.js';
 import { importArt, digest } from './heroes.js';
