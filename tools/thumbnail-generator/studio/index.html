@@ -154,8 +154,8 @@
                 is known, omit the time. Keep each event ID and skip rest days.
               </li>
               <li>
-                Choose a distinct hook, portrait, preset and stable seed per stream. For custom images,
-                load the originals in Hero library first. Check the week against the schema.
+                Choose a distinct hook, portrait, preset and stable seed per stream. Hosted art loads by ID.
+                For loose images, add the originals before importing the week.
               </li>
               <li>
                 Import the JSON here or call the browser API. Review the contact sheet and download the
@@ -169,7 +169,7 @@
         </div>
       </section>
       <div class="draft-note">
-        <span>Drafts and artwork last until reload. Export your week to keep changes.</span
+        <span>Save your draft before reloading. Hosted portraits reopen by ID.</span
         ><a href="contract.txt" target="_blank" rel="noopener">API contract ↗</a>
         <form method="post" action="lock"><button type="submit">Lock studio</button></form>
       </div>
@@ -192,28 +192,35 @@
         <h2 id="lib-title">Hero library</h2>
         <button>Close</button>
       </form>
-      <p id="folder-help">
-        Open the model folder containing <code>index.json</code> or its parent for both models.
-        Studio reads the index first and opens previews as you scroll. Files stay in place.
-      </p>
-      <div class="upload-row">
-        <label
-          >Default collection<select id="group">
-            <option>Queen</option>
-            <option>Princess</option>
-            <option>Commissioned art</option>
-          </select></label
-        >
-        <button id="pick">＋ Add images</button>
-        <button id="pick-folder" class="primary">Open Unity folder</button>
-        <button id="refresh-folder" hidden>Refresh index</button>
-        <input id="pictures" type="file" hidden multiple accept="image/png,image/webp,image/jpeg" />
+      <div class="host-bar">
+        <span id="catalog-status" role="status">Private catalog</span>
+        <button id="reload-art">Refresh catalog</button>
       </div>
-      <p class="help">
-        Open the folder containing <code>vibes.json</code> for shared names.
-        For loose images use <code>Outfit__Pose__Expression.png</code>.
-        <a href="contract.txt" target="_blank" rel="noopener">Naming guide ↗</a>
-      </p>
+      <details class="local-art">
+        <summary>Local images &amp; Unity folders</summary>
+        <p id="folder-help">
+          Open the model folder containing <code>index.json</code> or its parent for both models.
+          Studio reads the index first and opens previews as you scroll. Files stay in place.
+        </p>
+        <div class="upload-row">
+          <label
+            >Default collection<select id="group">
+              <option>Queen</option>
+              <option>Princess</option>
+              <option>Commissioned art</option>
+            </select></label
+          >
+          <button id="pick">＋ Add images</button>
+          <button id="pick-folder" class="primary">Open Unity folder</button>
+          <button id="refresh-folder" hidden>Refresh index</button>
+          <input id="pictures" type="file" hidden multiple accept="image/png,image/webp,image/jpeg" />
+        </div>
+        <p class="help">
+          Open the folder containing <code>vibes.json</code> for shared names.
+          For loose images use <code>Outfit__Pose__Expression.png</code>.
+          <a href="contract.txt" target="_blank" rel="noopener">Naming guide ↗</a>
+        </p>
+      </details>
       <div id="load-status" role="status"></div>
       <div class="library-controls">
         <input
@@ -224,6 +231,7 @@
         />
         <select id="group-filter" aria-label="Filter collection">
           <option value="">All collections</option>
+          <option>Legacy art</option>
           <option>Queen</option>
           <option>Princess</option>
           <option>Commissioned art</option>
@@ -234,6 +242,14 @@
         <select id="crop-filter" aria-label="Filter crop"><option value="">All crops</option></select>
         <select id="outfit-filter" aria-label="Filter outfit"><option value="">All outfits</option></select>
         <select id="expression-filter" aria-label="Filter expression"><option value="">All expressions</option></select>
+      </div>
+      <div class="art-actions">
+        <select id="art-view" aria-label="Artwork selection">
+          <option value="">All artwork</option><option value="star">Favorites</option>
+          <option value="recent">Recently selected</option>
+        </select>
+        <button id="lock-outfit" aria-pressed="false" title="Keep this outfit filter while choosing artwork for other days">Lock outfit</button>
+        <button id="shuffle-art">Random match</button>
       </div>
       <div class="art-grid" id="art-grid"></div>
       <div class="line library-footer">

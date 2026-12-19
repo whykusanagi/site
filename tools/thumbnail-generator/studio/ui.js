@@ -5,7 +5,7 @@ import { presetId } from './palette.js';
 import { times } from './times.js';
 import { check, day, dateAt } from './contract.js';
 import { draw, active, batch } from './render.js';
-import { renderWeek } from './api.js';
+import { resolveWeek, renderWeek } from './api.js';
 const $ = (s) => document.querySelector(s),
   el = (t, text, cls) =>
     Object.assign(document.createElement(t), { textContent: text ?? '', className: cls || '' });
@@ -276,7 +276,7 @@ $('#apply').onclick = async () => {
   try {
     $('#apply').disabled = true;
     if (new Blob([$('#json').value]).size > 65536) throw Error('File exceeds 64 KiB');
-    await load(JSON.parse($('#json').value));
+    await load(await resolveWeek(JSON.parse($('#json').value)));
     $('#mode').textContent = 'Imported week';
     $('dialog').close();
     location.hash = 'week';
@@ -293,9 +293,7 @@ function route() {
   say('');
   $('#error').textContent = '';
   $('#export').disabled = false;
-  let key = ['week', 'editor', 'agent'].includes(location.hash.slice(1))
-    ? location.hash.slice(1)
-    : 'week';
+  let key = ['week', 'editor', 'agent'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'week';
   for (const id of ['week', 'editor', 'agent']) {
     $('#' + id).hidden = id !== key;
     if (id === key) $('#' + id + 'Tab').setAttribute('aria-current', 'page');
