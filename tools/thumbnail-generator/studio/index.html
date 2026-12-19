@@ -192,9 +192,9 @@
         <h2 id="lib-title">Hero library</h2>
         <button>Close</button>
       </form>
-      <p>
-        Select your vibes folder to load both models. Indexed stills choose their own collection.
-        Originals stay on your device. Reopen the folder after a reload.
+      <p id="folder-help">
+        Open the model folder containing <code>index.json</code> or its parent for both models.
+        Studio reads the index first and opens previews as you scroll. Files stay in place.
       </p>
       <div class="upload-row">
         <label
@@ -205,12 +205,12 @@
           </select></label
         >
         <button id="pick">＋ Add images</button>
-        <button id="pick-folder" class="primary">Add folder</button>
-        <input id="folder" type="file" hidden multiple webkitdirectory />
+        <button id="pick-folder" class="primary">Open Unity folder</button>
+        <button id="refresh-folder" hidden>Refresh index</button>
         <input id="pictures" type="file" hidden multiple accept="image/png,image/webp,image/jpeg" />
       </div>
       <p class="help">
-        Choose a folder with a model’s <code>index.json</code>. Include <code>vibes.json</code> for shared names.
+        Open the folder containing <code>vibes.json</code> for shared names.
         For loose images use <code>Outfit__Pose__Expression.png</code>.
         <a href="contract.txt" target="_blank" rel="noopener">Naming guide ↗</a>
       </p>
