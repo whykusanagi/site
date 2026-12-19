@@ -6,7 +6,6 @@
  * This Worker is routed on `whykusanagi.xyz/api/*` and only handles:
  *   - /api/countdown/presets    → countdown preset data
  *   - /api/countdown/generate   → countdown URL builder
- *   - /api/thumbnail            → headless PNG render of the thumbnail generator
  *   - /api/micro-gfx            → headless PNG render of the micro-gfx generator
  *   - /api/twitch-live          → whykusanagi live/offline status
  *   - /api/subathon             → subathon sub points (celeste_tts_bot + offline adjustment)
@@ -17,7 +16,7 @@
 
 import { handleCountdownPresets, handleCountdownGenerate } from './lib/countdown-api.js';
 import { handleCelesteModel } from './lib/celeste-models.js';
-import { handleRender } from './lib/render-api.js';
+import { handleMicroGfx } from './lib/render-api.js';
 import { handleTwitchLive } from './lib/twitch-live.js';
 import { handleSubathon } from './lib/subathon.js';
 
@@ -35,11 +34,8 @@ export default {
       if (url.pathname === '/api/countdown/generate') {
         return handleCountdownGenerate(request);
       }
-      if (url.pathname === '/api/thumbnail') {
-        return handleRender(request, env, ctx, 'thumbnail');
-      }
       if (url.pathname === '/api/micro-gfx') {
-        return handleRender(request, env, ctx, 'micro-gfx');
+        return handleMicroGfx(request, env, ctx);
       }
       if (url.pathname === '/api/twitch-live') {
         return handleTwitchLive();
