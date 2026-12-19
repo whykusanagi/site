@@ -105,3 +105,12 @@ test('weekly direction yields replayable events, preserves rest days and rejects
     /No unused/,
   );
 });
+
+test('recut keeps the old portrait available by ID only', () => {
+  const old = h('FULL');
+  const next = catalogFiles(rows.slice(1), refs, [old]);
+  assert.deepEqual(JSON.parse(next.files.get('refs/' + old[0] + '.json'))[old], ref);
+  assert.equal(next.summary.entries, 1);
+  assert.deepEqual(JSON.parse(gunzipSync(next.files.get('manifest.json.gz'))), rows.slice(1));
+  assert.equal(catalogFiles(rows, refs, [old]).revision, summary.revision);
+});

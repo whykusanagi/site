@@ -6,7 +6,7 @@ const encode = (value) => Buffer.from(JSON.stringify(value));
 const fields = ['model', 'vibe', 'outfit', 'variant', 'expression', 'pose', 'crop'];
 const unique = (rows, field) => [...new Set(rows.map((r) => r[field]).filter(Boolean))].sort();
 
-export function catalogFiles(rows, refs) {
+export function catalogFiles(rows, refs, publishedIds = []) {
   const files = new Map();
   const counts = {};
   const shards = new Map();
@@ -27,6 +27,13 @@ export function catalogFiles(rows, refs) {
     if (!shards.has(prefix)) shards.set(prefix, {});
     shards.get(prefix)[digest] = ref;
     counts[row.model] = (counts[row.model] || 0) + 1;
+  }
+  // Recuts leave earlier drafts replayable without adding stale results to search.
+  for (const digest of publishedIds) {
+    if (!refs[digest]) throw Error('Previously published artwork is missing from storage.');
+    const prefix = digest[0];
+    if (!shards.has(prefix)) shards.set(prefix, {});
+    shards.get(prefix)[digest] = refs[digest];
   }
   for (const [prefix, data] of shards) files.set('refs/' + prefix + '.json', encode(data));
   const facets = Object.fromEntries(fields.map((field) => [field, unique(rows, field)]));

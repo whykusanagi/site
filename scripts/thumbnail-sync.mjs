@@ -38,7 +38,8 @@ if (mode !== 'validate') {
 async function object(key, body, optional = false) {
   for (let attempt = 0; ; attempt++) {
     try {
-      const res = await fetch(endpoint + key, {
+      const url = key.startsWith('?') ? endpoint.slice(0, -1) + key : endpoint + key;
+      const res = await fetch(url, {
         method: body ? 'PUT' : 'GET',
         body,
         redirect: 'error',
@@ -69,6 +70,7 @@ const cache = await json(state).catch((e) => {
   if (e.code === 'ENOENT') return {};
   throw e;
 });
+const publishedIds = new Set();
 const refs = cache.endpoint === endpoint ? cache.refs : {};
 // Rehydrate the last release on a new workstation. A missing pack must be rebuilt.
 if (endpoint) {
@@ -76,7 +78,11 @@ if (endpoint) {
     if (!/^[0-9a-f]{64}$/.test(previous.revision)) throw Error('Invalid current catalog');
     for (const digit of '0123456789abcdef') {
       const shard = await object('catalog/' + previous.revision + '/refs/' + digit + '.json', null, true);
-      if (shard) Object.assign(refs, JSON.parse(shard));
+      if (shard) {
+        const priorRefs = JSON.parse(shard);
+        for (const digest of Object.keys(priorRefs)) publishedIds.add(digest);
+        Object.assign(refs, priorRefs);
+      }
     }
   }
   const stored = new Map();
@@ -261,7 +267,7 @@ if (mode === 'publish' || mode === 'plan') {
 
 async function publish() {
   const { catalogFiles } = await import('./studio-catalog.mjs');
-  const { revision, files, summary } = catalogFiles(manifest, refs);
+  const { revision, files, summary } = catalogFiles(manifest, refs, publishedIds);
   if (previous?.revision === revision) {
     console.log('Catalog unchanged', revision);
     return;
