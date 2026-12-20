@@ -67,7 +67,17 @@ function validate(v, s, path = 'post') {
     if (!Array.isArray(v) || v.length > s.maxItems) fail();
     v.forEach((item, i) => validate(item, s.items, path + '[' + i + ']'));
   }
-  if (s.type === 'integer' && (!Number.isInteger(v) || v < s.minimum || v > s.maximum)) fail();
+  if (s.type === 'integer' && (!Number.isInteger(v) || v < s.minimum || v > s.maximum))
+    throw Error(
+      path +
+        ' must be ' +
+        (s.minimum === 1 ? 'a positive integer' : 'an integer') +
+        ' from ' +
+        s.minimum +
+        ' to ' +
+        s.maximum +
+        '.',
+    );
   if (
     s.type === 'string' &&
     (typeof v !== 'string' || v.length > s.maxLength || (s.pattern && !new RegExp(s.pattern).test(v)))
@@ -91,6 +101,17 @@ export function defaults(recipe, layout) {
   };
 }
 export function describe(post, pack, f) {
+  const recipe = pack.posts.find((r) => r.id === post.recipe);
+  if (recipe?.alt) {
+    const role = (key) => recipe.figures.find((f) => f.role === key)?.figure;
+    const base = defaults(recipe, post.layout);
+    if (
+      role('front') === post.figure &&
+      role('back') === post.back &&
+      ['headline', 'subtitle', 'extra', 'lines', 'footer'].every((k) => post[k] === base[k])
+    )
+      return recipe.alt;
+  }
   const content =
     post.layout === 'thanks'
       ? sections.map((key, i) =>
@@ -100,14 +121,13 @@ export function describe(post, pack, f) {
               post[key].map((a) => a.name + ' (' + a.value + ')').join(', ')
             : '',
         )
-      : [post.lines, post.extra];
+      : [];
   return [
-    pack.name + ' in ' + post.outfit,
+    pack.name + ' in ' + (pack.wardrobe?.[post.outfit]?.outfitLabel || post.outfit),
     (f.pose_name || f.pose) + ' (' + f.face + ')',
     post.headline,
     post.subtitle,
     ...content,
-    post.footer,
   ]
     .filter(Boolean)
     .join('. ')
@@ -120,9 +140,21 @@ export function resolvePost(input, { revision, models: packages }, preview = fal
     throw Error('Artwork revision changed. Review against the new catalog before resaving.');
   const pack = packages[models[input.model]],
     t = input.layout;
+  if (!pack) throw Error('Unavailable model');
+  if (input.outfit !== undefined && pack.wardrobe && !Object.hasOwn(pack.wardrobe, input.outfit)) {
+    const aliases = Object.entries(pack.wardrobe).filter(
+      ([, entry]) =>
+        entry.outfit === input.outfit ||
+        entry.outfitLabel === input.outfit ||
+        entry.outfitAliases?.includes(input.outfit),
+    );
+    if (aliases.length > 1)
+      throw Error('Choose a specific outfit variant: ' + aliases.map(([name]) => name).join(', '));
+    if (aliases.length) input = { ...input, outfit: aliases[0][0] };
+  }
   const recipe =
     input.recipe === undefined ? null : pack.posts.find((r) => r.id === input.recipe && r.template === t);
-  if (!pack || recipe === undefined) throw Error('Unknown model or recipe for this layout');
+  if (recipe === undefined) throw Error('Unknown model or recipe for this layout');
   if (recipe && (recipe.handwritten || !Object.hasOwn(pack.palettes, recipe.palette)))
     throw Error('Reference only. Choose a complete recipe.');
   if (t !== 'thanks' && sections.some((k) => input[k]?.length))

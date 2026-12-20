@@ -1,5 +1,6 @@
 import { models, sections, resolvePost } from './contract.js';
 import { render, totals } from './render.js';
+import { verifySession } from '../session.js';
 import { sha256 } from '../heroes.js';
 import { zip } from '../zip.js';
 const base = new URL('../api/posts/', import.meta.url);
@@ -87,6 +88,7 @@ export async function compose(input, preview = false) {
   return { ...result, post, flags, counts: totals(groups) };
 }
 export async function renderPost(input) {
+  await verifySession();
   const { post, canvas, issues, flags, counts } = await compose(input);
   if (issues.length) throw Error(issues.join(' · '));
   const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
@@ -100,6 +102,11 @@ export async function renderPost(input) {
     figure: post.figure,
     seed: post.seed,
     flags,
+    inherited: post.recipe
+      ? ['headline', 'subtitle', 'lines', 'footer', 'extra', 'caption', 'palette'].filter(
+          (k) => post[k] && !Object.hasOwn(input, k),
+        )
+      : [],
     totals: Object.fromEntries(sections.map((k, i) => [k, counts[i]])),
     width: canvas.width,
     height: canvas.height,

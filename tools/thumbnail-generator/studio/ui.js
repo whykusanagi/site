@@ -43,6 +43,7 @@ function save(name, b) {
 async function previewFrame(e) {
   const canvas = await draw(e);
   const image = new Image();
+  image.fitIssue = canvas.fitIssue;
   image.src = canvas.toDataURL('image/jpeg', 0.92);
   canvas.width = 0;
   await image.decode();
@@ -130,6 +131,11 @@ function refresh() {
   const preview = new Image();
   preview.alt = selected.headline + ' · ' + slot(selected);
   preview.src = frame.src;
+  $('#error').textContent = frame.fitIssue || '';
+  $('#one').disabled = !!frame.fitIssue;
+  $('#export').disabled = [...cache.values()].some((img) => !!img.fitIssue);
+  $('#preview').dataset.side = selected.portraitSide;
+  $('#preview').classList.toggle('unsafe', !!frame.fitIssue);
   $('#preview').replaceChildren(preview);
   $('#slot').textContent = slot(selected);
   $('#clocks').hidden = !selected.time;
@@ -268,6 +274,7 @@ async function load(v) {
   if (errors.length) throw Error(errors.join('\n'));
   let frames = new Map();
   for (let e of active(v)) frames.set(e.id, await previewFrame(e));
+  for (const [id, img] of frames) if (img.fitIssue) throw Error(id + ' · ' + img.fitIssue);
   cache = frames;
   w = v;
   selected = active(v)[0];
@@ -281,6 +288,7 @@ $('#apply').onclick = async () => {
     $('dialog').close();
     location.hash = 'week';
     route();
+    $('#weekTab').focus({ preventScroll: true });
   } catch (e) {
     $('#invalid').textContent = e.message;
   } finally {
@@ -292,7 +300,7 @@ function route() {
   ++version;
   say('');
   $('#error').textContent = '';
-  $('#export').disabled = false;
+  $('#export').disabled = [...cache.values()].some((img) => !!img.fitIssue);
   let key = ['week', 'editor', 'agent'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'week';
   for (const id of ['week', 'editor', 'agent']) {
     $('#' + id).hidden = id !== key;

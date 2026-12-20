@@ -1,3 +1,4 @@
+import { verifySession } from './session.js';
 import { createFrameClock } from './theme.js';
 import { times, startUTC } from './times.js';
 import { check, day } from './contract.js';
@@ -121,7 +122,7 @@ export async function draw(e) {
   x.restore();
   if (local) {
     try {
-      placeArt(x, art, e, accent);
+      c.fitIssue = placeArt(x, art, e, accent);
     } finally {
       art.close();
     }
@@ -278,6 +279,7 @@ export const active = (w) =>
 export async function batch(w) {
   let errors = check(w);
   if (errors.length) throw Error(errors.join('\n'));
+  await verifySession();
   const events = active(w),
     files = [],
     items = [],
@@ -289,8 +291,9 @@ export async function batch(w) {
   s.font = 'bold 17px Menlo,monospace';
   s.fillText(w.weekOf + '   /   ' + w.timeZone + '   /   320 × 180', 16, 34);
   for (let [i, e] of events.entries()) {
-    let c = await draw(e),
-      b = await blob(c),
+    const c = await draw(e);
+    if (c.fitIssue) throw Error(e.id + ' · ' + c.fitIssue);
+    const b = await blob(c),
       file = e.date + '_' + e.id + '.jpg',
       bit = await createImageBitmap(b);
     c.width = 0;

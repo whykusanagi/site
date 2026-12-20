@@ -133,7 +133,7 @@ export function render(data, img, back, photos) {
   for (let y = 0; y < H; y += 54) rect(0, y, W, 1, '#ccc3ff13', null, 0, ctx);
   for (const [x, y] of [
     [65, 600],
-    [579, 320],
+    [1009, 620],
     [1011, 725],
     [574, 1185],
     [951, 71],
@@ -143,8 +143,12 @@ export function render(data, img, back, photos) {
     const [hx, hy] = meta.head,
       [l, u, r, b] = meta.face_box;
     const k = (h / art.height) * (ghost ? 1 : data.zoom / 100);
-    const x = fx - hx * k + (ghost ? 0 : data.x),
-      y = fy - hy * k + (ghost ? 0 : data.y);
+    const x = fx - hx * k + (ghost ? 0 : data.x);
+    // Figures are alpha-trimmed. Reserve the full silhouette, including
+    // ears and horns above the face, beneath centered title rows.
+    const minTop = t === 'panel' || t === 'chopped' ? (subtitle ? 246 : 178) : -Infinity;
+    const y = Math.max(fy - hy * k, minTop) + (ghost ? 0 : data.y);
+    if (y < minTop) issues.push('Move the figure below the headline and subtitle');
     const box = [Math.floor(x + l * k), Math.floor(y + u * k), Math.ceil(x + r * k), Math.ceil(y + b * k)];
     faces.push(box);
     ctx.save();
