@@ -6,6 +6,7 @@ import { join, relative, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import sharp from 'sharp';
+import { readWardrobe } from './studio-wardrobe.mjs';
 import { studioStorage } from './studio-storage.mjs';
 
 const [mode, root] = process.argv.slice(2);
@@ -24,6 +25,7 @@ async function read(key) {
   if (rel.startsWith('..') || isAbsolute(rel)) throw Error('Invalid asset path');
   return readFile(path);
 }
+const wardrobe = await readWardrobe();
 const models = {},
   refs = {},
   sources = new Map();
@@ -79,6 +81,10 @@ for (const model of ['celeste_milltina', 'princess_celeste_chiffon']) {
   )
     throw Error('Invalid post index');
   const pack = (models[model] = {
+    wardrobe: wardrobe?.forPosts(
+      model === 'celeste_milltina' ? 'queen' : 'princess',
+      figures.flatMap((f) => f.outfits),
+    ),
     version: c.version,
     generated: c.generated,
     name: c.name,

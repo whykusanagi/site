@@ -71,3 +71,14 @@ test('Recipes resolve editable fields, with explicit input taking priority', () 
   assert.throws(() => resolve({ ...input, layout: 'stack' }), /recipe/);
   assert.throws(() => resolve({ ...input, lines: 'test\n'.repeat(22) }), /Too many/);
 });
+
+test('Unedited recipe alt is preserved and edited posts omit terminal text',()=>{
+ const data=structuredClone(catalog);
+ data.models.celeste_milltina.posts[0].alt='A handwritten description';
+ const input={version:example.version,model:'queen',seed:1,layout:'panel',recipe:'sample'};
+ assert.equal(resolvePost(input,data).alt,'A handwritten description');
+ const edited=resolvePost({...input,headline:'New day',lines:'SAMPLE.SYS'},data);
+ assert.match(edited.alt,/New day/);
+ assert.doesNotMatch(edited.alt,/SYS|handwritten/);
+ assert.throws(()=>resolve({...example,gifts:[{name:'A',value:0}]}),/positive integer/);
+});

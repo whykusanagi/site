@@ -102,13 +102,24 @@ exports as well as JSON. An editor or font update may change pixels.
 
 Private artwork API · thumbnail-art/1
 ------------------------------------
-Hero library automatically reads the hosted catalog. Filter by collection,
-vibe, crop, outfit and expression. Search by pose or variant. Lock outfit
+Hero library and resolveWeek with artDirection use api/index, a compact
+in-memory index, when a selection is needed. Agents can use api/search
+for shortlists. Filter by collection, vibe, crop, outfit, expression, rating
+and pose. Search by label or variant. Lock outfit
 keeps the active outfit filter while choosing art across days. Favorites
 and the last 50 selections store portrait IDs in this browser. Random match
 prefers unused selections. Refresh catalog after a new release.
 
 All collections are available for private drafts, including mature artwork.
+Rating is an owner-supplied wardrobe default. Values are safe, suggestive,
+explicit and unreviewed. Never infer a rating from a name. An unreviewed
+outfit does not match rating=safe. Review the actual pose and crop as well.
+In the post catalog, models[model].wardrobe maps each exporter name to its
+outfit ID, variant and public label. Select by ID or public label when
+unique. The saved recipe retains the exact post alias for replay.
+A thanks card without a pose, outfit or expression uses the default holiday
+pose when available. Its seed controls decorations. Pass explicit art
+filters or a figure ID for different wardrobe choices.
 The owner reviews every thumbnail before posting. Never auto-publish.
 
 Use the authenticated browser session, or send a read-only credential as
@@ -122,9 +133,11 @@ Base URL: https://whykusanagi.xyz/tools/thumbnail-generator/studio/api/
   original/{id}            Full image for final rendering
 
 Search fields are exact and case-sensitive. Use model, outfit, variant,
-expression, vibe, crop and pose. Read items and use next as offset until
+expression, vibe, crop, rating and pose. Search returns total before pagination. Read items and use next as offset until
 next is null. Limit is 1–48. Keep the revision consistent across pages.
 The legacy model uses vibe legacy and crop illustration, tarot or headshot.
+Use the published outfit IDs for new work. Some historical aliases have
+different meanings by character. Supply model when using an old alias.
 A portrait may appear under more than one search result. Deduplicate by id.
 On 429 wait one minute. Never include credentials in URLs or saved files.
 The reader token cannot unlock the editor or modify the catalog. For browser

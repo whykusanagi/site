@@ -1,3 +1,5 @@
+import { expressionLabel } from '../labels.js';
+import { verifySession } from '../session.js';
 import { totals } from './render.js';
 import { postCatalog, imageURL, compose, renderPost } from './api.js';
 import { models, defaults, resolvePost, sections, describe } from './contract.js';
@@ -30,7 +32,9 @@ function options(k, list, id) {
   if (list.some(([v]) => v === id)) set(k, id);
 }
 const getFig = (id) => pack.figures.find((f) => f.id === id);
-const label = (f) => (f.pose_name || f.pose) + ' · ' + f.face + (f.review !== 'usable' ? ' *' : '');
+const outfitName = (name) => pack.wardrobe?.[name]?.outfitLabel || name;
+const label = (f) =>
+  (f.pose_name || f.pose) + ' · ' + expressionLabel(f.face) + (f.review !== 'usable' ? ' *' : '');
 function reset() {
   set('x', 0);
   set('y', 0);
@@ -76,7 +80,7 @@ function rail(back) {
     'back',
     [...figures, ...pack.figures.filter((f) => !figures.includes(f))]
       .filter((f) => f.id !== id)
-      .map((f) => [f.id, f.outfit + ' · ' + label(f)]),
+      .map((f) => [f.id, outfitName(f.outfit) + ' · ' + label(f)]),
     back,
   );
 }
@@ -214,7 +218,10 @@ function change() {
       ['', 'Custom layout'],
       ...refs.map((s) => [
         s.id,
-        s.outfit + ' · ' + s.id + (s.handwritten || !pack.palettes[s.palette] ? ' (reference)' : ''),
+        outfitName(s.outfit) +
+          ' · ' +
+          s.id +
+          (s.handwritten || !pack.palettes[s.palette] ? ' (reference)' : ''),
       ]),
     ],
     refs.find(
@@ -223,7 +230,9 @@ function change() {
   );
   options(
     'outfit',
-    [...new Set(pack.figures.flatMap((f) => f.outfits))].sort().map((o) => [o, o]),
+    [...new Set(pack.figures.flatMap((f) => f.outfits))]
+      .map((o) => [o, outfitName(o)])
+      .sort((a, b) => a[1].localeCompare(b[1])),
   );
   $('recipeLabel').hidden = $('compare').hidden = thanks;
   $('backLabel').hidden = t !== 'thirst';
@@ -326,7 +335,16 @@ function save(blob, filename) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
-$('export').onclick = () => current?.toBlob((b) => save(b, 'celeste-' + value('layout') + '.png'));
+$('export').onclick = async () => {
+  const canvas = current,
+    name = 'celeste-' + value('layout') + '.png';
+  try {
+    await verifySession();
+    canvas?.toBlob((b) => save(b, name));
+  } catch (e) {
+    $('notice').textContent = e.message;
+  }
+};
 $('save').onclick = () => {
   try {
     const post = resolvePost(settings(), catalog, true);

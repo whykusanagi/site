@@ -60,6 +60,7 @@ export async function importArt(file, group = 'Queen', metadata) {
     const entry = {
       id,
       file,
+      head: file.head,
       ...meta,
       mode,
       preview: c.toDataURL('image/webp', 0.9),
@@ -80,6 +81,22 @@ export async function readArt(id) {
   }
   return createImageBitmap(row.file);
 }
+// Source coordinates are in the trimmed WebP. Test against the same opaque
+// portrait region as the renderer, mirrored when type is on the left.
+export function checkPortrait({ left, full, head, factor, cx, top, width, height, visiblePixels }) {
+  const distance = left ? cx : 1920 - cx;
+  const edge = 1920 * (full ? 0.32 : 0.435);
+  const issue =
+    'Portrait hidden or cropped. Move it toward the ' + (left ? 'left' : 'right') + ' or reset framing.';
+  if (visiblePixels < 1800 || top >= 1080 || top + height <= 0) return issue;
+  if (!head) return distance < 0 || distance > edge ? issue : '';
+  const x = cx - width / 2 + head[0] * factor;
+  const y = top + head[1] * factor;
+  const inset = Math.min(90, height * 0.055);
+  const anchor = left ? x : 1920 - x;
+  return anchor < inset || anchor > edge || y < inset || y > 1080 - inset ? issue : '';
+}
+
 // Handle rectangular art on its own side with a soft boundary at the type.
 export function placeArt(x, art, e, accent) {
   const left = e.portraitSide === 'left',
@@ -114,6 +131,22 @@ export function placeArt(x, art, e, accent) {
   }
   x.drawImage(layer, 0, 0);
   x.restore();
+  // Sample the final alpha after the fade. A transparent margin is not art.
+  const px = pen.getImageData(0, 0, 1920, 1080).data;
+  let visiblePixels = 0;
+  for (let y = 0; y < 1080; y += 4)
+    for (let x = 0; x < 1920; x += 4) if (px[(y * 1920 + x) * 4 + 3] >= 96) visiblePixels += 16;
+  return checkPortrait({
+    left,
+    full,
+    head: library.get(e.portrait)?.head,
+    factor,
+    cx,
+    top,
+    width,
+    height,
+    visiblePixels,
+  });
 }
 
 export async function selectVibe(row) {
@@ -135,6 +168,10 @@ export async function selectVibe(row) {
     crop,
   } = row;
   return importArt(file, group, {
+    head: row.head ?? file.head,
+    title: row.title,
+    rating: row.rating,
+    expressionLabel: row.expressionLabel,
     group,
     key,
     model,
@@ -153,8 +190,10 @@ export async function selectVibe(row) {
 export function heroCatalog() {
   const items = Array.from(
     library.values(),
-    ({ id, group, outfit, pose, expression, mode, model, variant, vibe, crop }) => ({
+    ({ id, group, outfit, pose, expression, mode, model, variant, vibe, crop, rating, title }) => ({
       portrait: id,
+      title,
+      rating: rating || 'unreviewed',
       collection: group,
       outfit,
       pose,

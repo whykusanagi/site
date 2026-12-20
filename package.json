@@ -28,6 +28,7 @@
   "license": "MIT",
   "devDependencies": {
     "@whykusanagi/corrupted-theme": "0.4.0",
+    "csv-parse": "7.0.3",
     "esbuild": "0.28.2",
     "playwright": "1.66.0",
     "sharp": "^0.35.5",

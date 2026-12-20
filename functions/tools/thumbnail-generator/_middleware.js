@@ -171,6 +171,7 @@ async function serve({ request, env, next }) {
     }
     return new Response(null, { status: 401 });
   }
+  if (path === 'session') return new Response(null, { status: 204 });
   if (api) {
     const response = await serveArt(request, env.STUDIO_ART, path.slice(4));
     return request.method === 'HEAD' ? new Response(null, response) : response;

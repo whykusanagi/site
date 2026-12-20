@@ -1,6 +1,6 @@
 // Only called after the Studio middleware authenticates the request.
 // The public API cannot select an R2 key, revision or byte range.
-const filters = ['model', 'vibe', 'outfit', 'variant', 'expression', 'pose', 'crop'];
+const filters = ['model', 'vibe', 'outfit', 'variant', 'expression', 'pose', 'crop', 'rating'];
 const invalid = () => Response.json({ error: 'Invalid search. Check api/contract.' }, { status: 400 });
 const missing = () => new Response(null, { status: 404 });
 const unavailable = () => new Response('Artwork unavailable', { status: 503 });
@@ -21,10 +21,23 @@ function limited(request) {
 
 async function search(bucket, prefix, catalog, params) {
   const conditions = [];
+  if (!params.has('model') && catalog.ambiguousOutfits?.includes(params.get('outfit')))
+    return Response.json(
+      { error: 'This outfit alias has multiple meanings. Include model or choose a canonical outfit ID.' },
+      { status: 400 },
+    );
   for (const [key, value] of params) {
     if (params.getAll(key).length !== 1) return invalid();
     if (key === 'limit' || key === 'offset') continue;
-    if (!filters.includes(key) || !catalog.facets[key].includes(value)) return invalid();
+    if (!filters.includes(key)) return invalid();
+    if (
+      !catalog.facets[key]?.includes(value) &&
+      !(key === 'outfit' && catalog.outfitAliases?.includes(value))
+    )
+      return Response.json(
+        { error: 'Unknown ' + key, available: catalog.facets[key] || [] },
+        { status: 400 },
+      );
     conditions.push([key, value]);
   }
   const limit = Number(params.get('limit') ?? 12),
@@ -37,14 +50,23 @@ async function search(bucket, prefix, catalog, params) {
     const part = await bucket.get(prefix + 'search/' + vibe + '.json');
     if (!part) return unavailable();
     for (const row of await part.json()) {
-      if (!conditions.every(([field, value]) => row[field] === value)) continue;
+      if (
+        !conditions.every(
+          ([field, value]) =>
+            row[field] === value || (field === 'outfit' && row.outfitAliases?.includes(value)),
+        )
+      )
+        continue;
       if (skipped++ < offset) continue;
-      if (items.length === limit)
-        return Response.json({ revision: catalog.revision, items, next: offset + limit });
-      items.push(row);
+      if (items.length < limit) items.push(row);
     }
   }
-  return Response.json({ revision: catalog.revision, items, next: null });
+  return Response.json({
+    revision: catalog.revision,
+    items,
+    total: skipped,
+    next: skipped > offset + limit ? offset + limit : null,
+  });
 }
 
 export async function serveArt(request, bucket, path) {
@@ -52,7 +74,7 @@ export async function serveArt(request, bucket, path) {
   if (limited(request)) return new Response(null, { status: 429, headers: { 'Retry-After': '60' } });
   if (path.startsWith('posts/')) return servePost(bucket, path);
   const image = /^(original|preview)\/art-([a-f0-9]{64})$/.exec(path);
-  if (!image && !['contract', 'catalog', 'manifest', 'search'].includes(path)) return missing();
+  if (!image && !['contract', 'catalog', 'manifest', 'index', 'search'].includes(path)) return missing();
   const pointer = await bucket.get('catalog/current.json');
   if (!pointer) return unavailable();
   const catalog = await pointer.json();
@@ -60,8 +82,9 @@ export async function serveArt(request, bucket, path) {
   if (path === 'catalog') return Response.json(catalog);
   if (path === 'search') return search(bucket, prefix, catalog, new URL(request.url).searchParams);
   if (!image) {
-    const compressed = path === 'manifest';
-    const file = await bucket.get(prefix + (compressed ? 'manifest.json.gz' : 'contract.json'));
+    const compressed = path === 'manifest' || path === 'index';
+    const index = path === 'index' && catalog.compact ? 'index.json.gz' : 'manifest.json.gz';
+    const file = await bucket.get(prefix + (compressed ? index : 'contract.json'));
     if (!file) return unavailable();
     return new Response(file.body, {
       headers: { 'Content-Type': 'application/json', ...(compressed ? { 'Content-Encoding': 'gzip' } : {}) },
@@ -80,7 +103,11 @@ export async function serveArt(request, bucket, path) {
   const file = await bucket.get('packs/' + pack, { range: { offset, length } });
   if (!file || file.range?.offset !== offset || file.range?.length !== length) return unavailable();
   return new Response(file.body, {
-    headers: { 'Content-Type': preview ? 'image/webp' : type, 'Content-Length': String(length) },
+    headers: {
+      'Content-Type': preview ? 'image/webp' : type,
+      'Content-Length': String(length),
+      ...(!preview && ref[5] ? { 'X-Studio-Head': JSON.stringify(ref[5]) } : {}),
+    },
   });
 }
 

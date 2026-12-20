@@ -494,6 +494,7 @@ summary {
   display: grid;
   font: 12px var(--font-mono);
 }
+#preview.unsafe {outline: 2px solid #ff81bd;}
 #preview {
   aspect-ratio: 16/9;
   display: grid;
