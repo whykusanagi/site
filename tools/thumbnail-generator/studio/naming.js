@@ -1,3 +1,4 @@
+import { expressionLabel } from './labels.js';
 // The registry is chosen alongside private stills. Its source names never become URLs.
 const collections = { queen: 'Queen', princess: 'Princess' };
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -125,7 +126,7 @@ async function openStill(dir, vibe, outfit, name, bytes) {
   throw Error('Still missing or changed. Refresh after the export finishes.');
 }
 
-export async function indexVibes(input) {
+export async function indexVibes(input, wardrobe) {
   const { config, handles, indexes } =
     input.kind === 'directory' ? await directorySources(input) : fileSources(input);
   const registry = config ? validateRegistry(await readConfig(config, 1)) : null;
@@ -201,7 +202,7 @@ export async function indexVibes(input) {
         continue;
       }
       seen.add(key);
-      const match = profile?.outfits.get(outfit);
+      const match = wardrobe?.forRoot(model, outfit) ?? profile?.outfits.get(outfit);
       const expression = profile?.expressions.get(face);
       if (profile && (!match || !expression)) {
         fail('Add ' + (!match ? outfit : face) + ' to vibes.json for ' + model);
@@ -214,7 +215,12 @@ export async function indexVibes(input) {
         model,
         modelLabel: profile?.modelLabel,
         ...(match ?? { outfit, variant: 'base' }),
+        rating: match?.rating ?? 'unreviewed',
+        ...(Array.isArray(item.head) && item.head.length === 2 && item.head.every(Number.isFinite)
+          ? { head: item.head }
+          : {}),
         expression: expression ?? face,
+        expressionLabel: expressionLabel(expression ?? face),
         pose,
         poseLabel: text(item.pose_name) ? item.pose_name : pose,
         vibe,

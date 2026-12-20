@@ -1,6 +1,6 @@
 // Collection is the parent. Prefer the outfit (which may be locked) if a
 // combination from the previous collection isn't available in the new one.
-export const filters = ['outfit', 'vibe', 'crop', 'expression'];
+export const filters = ['outfit', 'vibe', 'crop', 'expression', 'pose', 'rating'];
 
 export function filterArtwork(rows, group, selection, visible = () => true) {
   const collection = group ? rows.filter((row) => row.group === group) : rows;
@@ -36,5 +36,5 @@ export function filterArtwork(rows, group, selection, visible = () => true) {
 }
 
 function title(row, key) {
-  return key === 'outfit' ? row.outfitLabel || row.outfit : row[key];
+  return row[key + 'Label'] || row[key];
 }

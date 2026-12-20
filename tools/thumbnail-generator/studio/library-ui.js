@@ -26,9 +26,20 @@ let current,
   generation = 0,
   loading = false;
 const name = (row) =>
-  [row.outfitLabel || row.outfit, row.variant !== 'base' && row.variant].filter(Boolean).join(' · ');
+  [row.title || row.outfitLabel || row.outfit, row.variant !== 'base' && row.variant]
+    .filter(Boolean)
+    .join(' · ');
 const detail = (row) =>
-  [row.group, row.vibe, row.expression, row.crop, row.poseLabel || row.pose].filter(Boolean).join(' · ');
+  [
+    row.group,
+    row.rating || 'unreviewed',
+    row.vibe,
+    row.expressionLabel || row.expression,
+    row.crop,
+    row.poseLabel || row.pose,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 const label = (row) => name(row) + ' · ' + detail(row);
 const all = () =>
   [...library.values()]
@@ -45,7 +56,13 @@ function refreshFilters(rows, visible) {
     field.value = active[key] || '';
     field.disabled = !options[key].length;
   }
-  return hits;
+  const seen = new Set();
+  return hits.filter((row) => {
+    if (!row.hosted) return true;
+    if (seen.has(row.id)) return false;
+    seen.add(row.id);
+    return true;
+  });
 }
 
 // Only open visible stills. Bound concurrent reads on network shares.
@@ -113,7 +130,16 @@ function show(next = 0) {
     if (view === 'star' && !favorites.has(row.id)) return false;
     if (view === 'recent' && !recent.includes(row.id)) return false;
     if (!search[0]) return true;
-    const words = [label(row), row.outfit, row.variant, row.modelLabel, row.pose, row.words]
+    const words = [
+      label(row),
+      row.outfit,
+      row.outfitAliases,
+      row.expression,
+      row.variant,
+      row.modelLabel,
+      row.pose,
+      row.words,
+    ]
       .join(' ')
       .toLowerCase();
     return search.every((q) => words.includes(q));
