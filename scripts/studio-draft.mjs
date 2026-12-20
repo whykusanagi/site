@@ -1,6 +1,6 @@
 // Render against the production editor so CLI and manual drafts use identical assets.
 import { chromium } from 'playwright';
-import { readFile, writeFile, stat } from 'node:fs/promises';
+import { open, writeFile } from 'node:fs/promises';
 
 const [source, destination, ...files] = process.argv.slice(2);
 if (!source || !destination)
@@ -11,8 +11,20 @@ if (!password) throw Error('Set THUMBNAIL_STUDIO_PASSWORD privately.');
 delete process.env.THUMBNAIL_STUDIO_PASSWORD;
 let input;
 if (!catalog) {
-  if ((await stat(source)).size > 3000000) throw Error('Draft too large');
-  input = JSON.parse(await readFile(source, 'utf8'));
+  const file = await open(source, 'r');
+  try {
+    const data = Buffer.alloc(3000001);
+    let length = 0;
+    while (length < data.length) {
+      const { bytesRead } = await file.read(data, length, data.length - length);
+      if (!bytesRead) break;
+      length += bytesRead;
+    }
+    if (length === data.length) throw Error('Draft too large');
+    input = JSON.parse(data.toString('utf8', 0, length));
+  } finally {
+    await file.close();
+  }
   if (input.version !== 'thumbnail-week/1' && files.length)
     throw Error('Loose images require a thumbnail week');
 }

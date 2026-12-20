@@ -26,7 +26,10 @@ const cache = await json(state).catch((e) => {
   throw e;
 });
 const publishedIds = new Set();
-const refs = cache.endpoint === endpoint ? cache.refs : {};
+// Only checkpoint locally built pack offsets. Remote catalog entries remain
+// in memory and are loaded afresh for each sync, including on resume.
+const localRefs = cache.endpoint === endpoint ? cache.refs : {};
+const refs = { ...localRefs };
 // Rehydrate the last release on a new workstation. A missing pack must be rebuilt.
 if (endpoint) {
   if (previous) {
@@ -35,8 +38,16 @@ if (endpoint) {
       const shard = await object('catalog/' + previous.revision + '/refs/' + digit + '.json', null, true);
       if (shard) {
         const priorRefs = JSON.parse(shard);
-        for (const digest of Object.keys(priorRefs)) publishedIds.add(digest);
-        Object.assign(refs, priorRefs);
+        for (const [digest, ref] of Object.entries(priorRefs)) {
+          if (
+            !/^[a-f0-9]{64}$/.test(digest) || digest[0] !== digit ||
+            !Array.isArray(ref) || ref.length !== 5 || !/^[a-f0-9]{64}$/.test(ref[0]) ||
+            !ref.slice(1, 4).every((n) => Number.isSafeInteger(n) && n >= 0) ||
+            !ref[2] || !ref[3] || !['image/png', 'image/webp'].includes(ref[4])
+          ) throw Error('Invalid remote artwork reference');
+          publishedIds.add(digest);
+          refs[digest] = ref;
+        }
       }
     }
   }
@@ -156,11 +167,12 @@ async function putGroup(group) {
   await upload('packs/' + digest, pack);
   let start = 0;
   for (const { id, preview, bytes, mime } of group) {
-    refs[id] = [digest, start, preview.length, bytes.length, mime];
+    localRefs[id] = [digest, start, preview.length, bytes.length, mime];
+    refs[id] = localRefs[id];
     start += preview.length + bytes.length;
   }
   checkpoint = checkpoint.then(async () => {
-    await writeFile(state + '.next', JSON.stringify({ endpoint, refs }), { mode: 0o600 });
+    await writeFile(state + '.next', JSON.stringify({ endpoint, refs: localRefs }), { mode: 0o600 });
     await rename(state + '.next', state);
   });
   await checkpoint;
