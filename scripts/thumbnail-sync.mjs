@@ -1,12 +1,11 @@
 // Publisher runs on a machine with read access to Unity's export directory.
 // Keep state outside the website. Only validated image bytes and catalog data go to R2.
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { studioStorage } from './studio-storage.mjs';
 import { homedir } from 'node:os';
 import { constants } from 'node:fs';
-import { dirname, basename, join, resolve, relative, isAbsolute } from 'node:path';
+import { dirname, basename, join, relative, isAbsolute } from 'node:path';
 import { readFile, writeFile, rename, realpath } from 'node:fs/promises';
-import { setTimeout as pause } from 'node:timers/promises';
 import sharp from 'sharp';
 import { indexVibes } from '../tools/thumbnail-generator/studio/naming.js';
 
@@ -19,51 +18,7 @@ const state = join(config, 'packs-v1.json');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const packLimit = 16 * 1024 * 1024;
-const wrangler = (...args) =>
-  JSON.parse(
-    execFileSync(process.execPath, [resolve('node_modules/wrangler/bin/wrangler.js'), ...args, '--json'], {
-      encoding: 'utf8',
-    }),
-  );
-const bucket = 'whykusanagi-thumbnail-studio';
-let endpoint, token;
-if (mode !== 'validate') {
-  const accounts = wrangler('whoami').accounts;
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID || (accounts.length === 1 && accounts[0].id);
-  if (!account) throw Error('Select the publishing account');
-  token = wrangler('auth', 'token').token;
-  endpoint =
-    'https://api.cloudflare.com/client/v4/accounts/' + account + '/r2/buckets/' + bucket + '/objects/';
-}
-async function object(key, body, optional = false) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      const url = key.startsWith('?') ? endpoint.slice(0, -1) + key : endpoint + key;
-      const res = await fetch(url, {
-        method: body ? 'PUT' : 'GET',
-        body,
-        redirect: 'error',
-        signal: AbortSignal.timeout(120000),
-        headers: {
-          Authorization: 'Bearer ' + token,
-          'Content-Type': key.endsWith('.json') ? 'application/json' : 'application/octet-stream',
-        },
-      });
-      if (optional && res.status === 404) return null;
-      if (!res.ok) throw Error('R2 ' + (body ? 'write' : 'read') + ' ' + key + ' HTTP ' + res.status);
-      return Buffer.from(await res.arrayBuffer());
-    } catch (e) {
-      if (attempt === 4) throw e;
-      console.warn(e.message, 'retrying');
-      await pause(1500 * 2 ** attempt);
-    }
-  }
-}
-async function upload(key, data) {
-  await object(key, data);
-  const read = await object(key);
-  if (!read.equals(data)) throw Error('Verification failed for ' + key);
-}
+const { endpoint, object, upload } = studioStorage(mode !== 'validate');
 const prior = endpoint ? await object('catalog/current.json', null, true) : null;
 const previous = prior ? JSON.parse(prior) : null;
 const cache = await json(state).catch((e) => {
