@@ -91,12 +91,19 @@ Supply a seed from 0 through 4294967295. Explicit fields override presets.
 Zoom is 60 to 150 percent. Offsets x and y are pixels from -260 to 260.
 On a face collision adjust framing or shorten the text and rerun. Never
 bypass a fit check. Caption and alt can be edited separately.
+Automatic alt includes custom panel lines and omits unchanged decorative
+recipe lines. An explicit alt overrides it. When revising an exported draft,
+remove alt to regenerate it or use the editor's automatic description.
 
 Require post.png at 1080 by 1350, post.json, caption.txt, alt.txt and
 receipt.json with state needs_review. Verify the PNG SHA-256 against
 receipt.sha256. Review names, totals, text, framing and sensitive media.
 Open post.json via Posts > Load draft to revise or rerun it unchanged.
-A changed catalog revision requires owner review before resolving anew.
+If the catalog changed, automation rejects the old revision. Retain the
+original JSON. Open it in Posts, check the new preview and alt text, and
+choose Use reviewed artwork before saving a new copy or exporting again.
+Missing figures or recipes must be resolved explicitly. Never strip the
+revision to bypass review.
 For visual comparisons use the same Chrome, OS and fonts. Save approved
 exports as well as JSON. An editor or font update may change pixels.
 
@@ -114,6 +121,9 @@ All collections are available for private drafts, including mature artwork.
 Rating is an owner-supplied wardrobe default. Values are safe, suggestive,
 explicit and unreviewed. Never infer a rating from a name. An unreviewed
 outfit does not match rating=safe. Review the actual pose and crop as well.
+catalog.ratings lists supported ratings. facets.rating lists those in use.
+A valid rating without any matches returns zero search results. If a safe
+draft is required, stop on zero matches. Never fall back to unreviewed art.
 In the post catalog, models[model].wardrobe maps each exporter name to its
 outfit ID, variant and public label. Select by ID or public label when
 unique. The saved recipe retains the exact post alias for replay.
@@ -131,6 +141,11 @@ Base URL: https://whykusanagi.xyz/tools/thumbnail-generator/studio/api/
   search?model=queen&vibe=smug&crop=bust&limit=6
   preview/{id}             Small WebP for visual shortlisting
   original/{id}            Full image for final rendering
+
+Use clip-smile-1 and clip-smile-2 for both thumbnail collections. The older
+clip-smile1 and clip-smile2 inputs also work. For raw index or manifest rows
+apply catalog.expressionAliases to the expression ID. Post filters use
+the figure's exact face ID. Do not infer a matching pose from a label.
 
 Search fields are exact and case-sensitive. Use model, outfit, variant,
 expression, vibe, crop, rating and pose. Search returns total before pagination. Read items and use next as offset until

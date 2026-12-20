@@ -1,4 +1,4 @@
-import { expressionLabel } from './labels.js';
+import { expressionId, expressionLabel } from './labels.js';
 // The registry is chosen alongside private stills. Its source names never become URLs.
 const collections = { queen: 'Queen', princess: 'Princess' };
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -219,7 +219,7 @@ export async function indexVibes(input, wardrobe) {
         ...(Array.isArray(item.head) && item.head.length === 2 && item.head.every(Number.isFinite)
           ? { head: item.head }
           : {}),
-        expression: expression ?? face,
+        expression: expressionId(expression ?? face),
         expressionLabel: expressionLabel(expression ?? face),
         pose,
         poseLabel: text(item.pose_name) ? item.pose_name : pose,

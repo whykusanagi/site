@@ -11,8 +11,8 @@ const h = (v) => createHash('sha256').update(v).digest('hex');
 const pack = Buffer.from('dummyPREVIEWFULLignored');
 const id = 'art-' + h('FULL');
 const rows = [
-  { id, model: 'queen', outfit: 'gown', vibe: 'smug', crop: 'bust' },
-  { id: 'art-' + h('other'), model: 'princess', vibe: 'cozy', crop: 'full' },
+  { id, model: 'queen', outfit: 'gown', expression: 'clip-smile1', vibe: 'smug', crop: 'bust' },
+  { id: 'art-' + h('other'), model: 'princess', expression: 'clip-smile-1', vibe: 'cozy', crop: 'full' },
 ];
 const ref = [h(pack), 5, 7, 4, 'image/webp'];
 const refs = { [h('FULL')]: ref, [h('other')]: ref };
@@ -60,7 +60,20 @@ test('private catalog requires authorization before storage and isolates the rea
   const resp = await call('api/manifest');
   assert.deepEqual(JSON.parse(gunzipSync(await resp.arrayBuffer())), rows);
   assert.match(resp.headers.get('cache-control'), /no-store/);
-  assert.equal((await call('api/catalog').then((r) => r.json())).entries, 2);
+  const catalog = await (await call('api/catalog')).json();
+  assert.equal(catalog.entries, 2);
+  assert.deepEqual(catalog.facets.expression, ['clip-smile-1']);
+  assert.equal(catalog.expressionAliases['clip-smile1'], 'clip-smile-1');
+  for (const expression of ['clip-smile1', 'clip-smile-1']) {
+    const match = await (await call('api/search?expression=' + expression)).json();
+    assert.equal(match.total, 2);
+    assert.ok(match.items.every((row) => row.expression === 'clip-smile-1'));
+  }
+  const empty = await call('api/search?rating=safe');
+  assert.equal(empty.status, 200);
+  assert.deepEqual(await empty.json(), { revision: summary.revision, items: [], total: 0, next: null });
+  assert.equal((await call('api/search?rating=bad')).status, 400);
+  assert.equal((await call('api/search?rating=safe&limit=100')).status, 400);
   assert.equal((await call('api/contract').then((r) => r.json())).review, 'needs_review');
   assert.equal((await call('api/search?model=queen&outfit=gown').then((r) => r.json())).items[0].id, id);
   assert.equal((await call('api/search?limit=1').then((r) => r.json())).next, 1);
@@ -90,6 +103,10 @@ test('weekly direction yields replayable events, preserves rest days and rejects
   };
   const result = chooseArt(plan, rows);
   assert.equal(result.events[0].portrait, id);
+  const aliased = structuredClone(plan);
+  aliased.artDirection.expression = 'clip-smile-1';
+  aliased.events[0].art.expression = 'clip-smile1';
+  assert.deepEqual(chooseArt(aliased, rows), result);
   assert.equal(result.events[0].framing.mode, 'cutout');
   assert.deepEqual(result.events[1], plan.events[1]);
   assert.deepEqual(await resolveWeek(result), result);

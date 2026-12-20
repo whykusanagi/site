@@ -13,10 +13,13 @@ const clips = {
   'clip-wink': 'Wink',
   'clip-kiss': 'Kiss',
   'clip-sexy': 'Sultry',
-  'clip-smile1': 'Smile 1',
   'clip-smile-1': 'Smile 1',
-  'clip-smile2': 'Smile 2',
   'clip-smile-2': 'Smile 2',
 };
-export const expressionLabel = (id) =>
-  Object.hasOwn(clips, id) ? clips[id] : id?.replace(/^./, (s) => s.toUpperCase());
+export const expressionAliases = { 'clip-smile1': 'clip-smile-1', 'clip-smile2': 'clip-smile-2' };
+export const expressionId = (id) => (Object.hasOwn(expressionAliases, id) ? expressionAliases[id] : id);
+export function expressionLabel(raw) {
+  const id = expressionId(raw);
+  return Object.hasOwn(clips, id) ? clips[id] : id?.replace(/^./, (s) => s.toUpperCase());
+}
+export const ratings = ['safe', 'suggestive', 'explicit', 'unreviewed'];
