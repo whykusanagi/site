@@ -1,3 +1,4 @@
+import { expressionId } from './labels.js';
 import { expand } from './compact.js';
 import { check } from './contract.js';
 
@@ -35,6 +36,7 @@ export function hostedRows(refresh = false) {
       .then((items) =>
         (Array.isArray(items) ? items : expand(items)).map((item, i) => ({
           ...item,
+          expression: expressionId(item.expression),
           hosted: true,
           key: 'hosted/' + i + '/' + item.id,
           openFile: () => hostedImage(item.id),
@@ -75,6 +77,7 @@ export function chooseArt(input, rows, recent = []) {
     throw Error('Expected artDirection and up to 28 events.');
   const { avoidRecent = true, ...shared } = artDirection;
   validateFilter(shared);
+  if (shared.expression) shared.expression = expressionId(shared.expression);
   if (typeof avoidRecent !== 'boolean' || !Array.isArray(recent) || !recent.every((id) => idPattern.test(id)))
     throw Error('Invalid recent portrait list or avoidRecent flag');
   const used = new Set(avoidRecent ? recent : []);
@@ -89,6 +92,7 @@ export function chooseArt(input, rows, recent = []) {
     const match = { ...art, ...(vibe === undefined ? {} : { vibe }) };
     validateFilter(art);
     validateFilter(match);
+    if (match.expression) match.expression = expressionId(match.expression);
     for (const [key, value] of Object.entries(shared)) {
       if (match[key] && match[key] !== value) throw Error(event.id + ' conflicts with weekly ' + key);
       match[key] = value;
@@ -98,7 +102,9 @@ export function chooseArt(input, rows, recent = []) {
       const v = match[k];
       if (!v) continue;
       const subset = compatible.filter(
-        (row) => row[k] === v || (k === 'outfit' && row.outfitAliases?.includes(v)),
+        (row) =>
+          (k === 'expression' ? expressionId(row[k]) : row[k]) === v ||
+          (k === 'outfit' && row.outfitAliases?.includes(v)),
       );
       if (k === 'outfit' && !match.model && new Set(subset.map((row) => row.outfit)).size > 1)
         throw Error(

@@ -54,7 +54,10 @@ function validate(v, s, path = 'post') {
   const fail = () => {
     throw Error('Invalid ' + path + '. Check posts/schema.json.');
   };
-  if ((s.const && v !== s.const) || (s.enum && !s.enum.includes(v))) fail();
+  if (s.const && v !== s.const) fail();
+  if (s.enum && !s.enum.includes(v)) throw Error(path + ' must be one of ' + s.enum.join(', ') + '.');
+  if (path.endsWith('.name') && (typeof v !== 'string' || !v.trim()))
+    throw Error(path + ' must contain a nonblank supporter name.');
   if (s.type === 'object') {
     if (!v || typeof v !== 'object' || Array.isArray(v)) fail();
     for (const key of s.required) if (!Object.hasOwn(v, key)) throw Error('Missing ' + path + '.' + key);
@@ -100,11 +103,11 @@ export function defaults(recipe, layout) {
     y: 0,
   };
 }
-export function describe(post, pack, f) {
+export function describe(post, pack, f, includePanel = true) {
   const recipe = pack.posts.find((r) => r.id === post.recipe);
+  const base = defaults(recipe, post.layout);
   if (recipe?.alt) {
     const role = (key) => recipe.figures.find((f) => f.role === key)?.figure;
-    const base = defaults(recipe, post.layout);
     if (
       role('front') === post.figure &&
       role('back') === post.back &&
@@ -121,7 +124,9 @@ export function describe(post, pack, f) {
               post[key].map((a) => a.name + ' (' + a.value + ')').join(', ')
             : '',
         )
-      : [];
+      : includePanel && post.lines && post.lines !== base.lines
+        ? post.lines.split('\n').map((line) => line.trim())
+        : [];
   return [
     pack.name + ' in ' + (pack.wardrobe?.[post.outfit]?.outfitLabel || post.outfit),
     (f.pose_name || f.pose) + ' (' + f.face + ')',
@@ -133,11 +138,27 @@ export function describe(post, pack, f) {
     .join('. ')
     .replaceAll('\n', ' ');
 }
+// Only the interactive editor may stage a different revision for owner review.
+// Keep every supplied asset constraint, including both figures in paired drafts.
+export function openDraft(input, catalog) {
+  validate(input, schema);
+  const previous = input.revision && input.revision !== catalog.revision ? input.revision : null;
+  const post = resolvePost(previous ? { ...input, revision: catalog.revision } : input, catalog, true);
+  // Older exports stored the generated description without the announcement.
+  // Upgrade only that exact default, preserving handwritten descriptions.
+  if (input.alt && post.lines) {
+    const pack = catalog.models[models[post.model]];
+    const figure = pack.figures.find((f) => f.id === post.figure);
+    if (input.alt === describe(post, pack, figure, false)) post.alt = describe(post, pack, figure);
+  }
+  return { post, previous };
+}
+
 export function resolvePost(input, { revision, models: packages }, preview = false) {
   if (new Blob([JSON.stringify(input)]).size > 3000000) throw Error('Post exceeds 3 MB');
   validate(input, schema);
   if (input.revision !== undefined && input.revision !== revision)
-    throw Error('Artwork revision changed. Review against the new catalog before resaving.');
+    throw Error('Artwork revision changed. Use Posts > Load draft to review and save a new copy.');
   const pack = packages[models[input.model]],
     t = input.layout;
   if (!pack) throw Error('Unavailable model');

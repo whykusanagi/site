@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { schema, resolvePost } from '../tools/thumbnail-generator/studio/posts/contract.js';
+import { schema, resolvePost, openDraft } from '../tools/thumbnail-generator/studio/posts/contract.js';
 import { renderDraft } from '../tools/thumbnail-generator/studio/api.js';
 import { totals } from '../tools/thumbnail-generator/studio/posts/render.js';
 const read = (name) => JSON.parse(readFileSync('tools/thumbnail-generator/studio/posts/' + name + '.json'));
@@ -72,13 +72,42 @@ test('Recipes resolve editable fields, with explicit input taking priority', () 
   assert.throws(() => resolve({ ...input, lines: 'test\n'.repeat(22) }), /Too many/);
 });
 
-test('Unedited recipe alt is preserved and edited posts omit terminal text',()=>{
- const data=structuredClone(catalog);
- data.models.celeste_milltina.posts[0].alt='A handwritten description';
- const input={version:example.version,model:'queen',seed:1,layout:'panel',recipe:'sample'};
- assert.equal(resolvePost(input,data).alt,'A handwritten description');
- const edited=resolvePost({...input,headline:'New day',lines:'SAMPLE.SYS'},data);
- assert.match(edited.alt,/New day/);
- assert.doesNotMatch(edited.alt,/SYS|handwritten/);
- assert.throws(()=>resolve({...example,gifts:[{name:'A',value:0}]}),/positive integer/);
+test('Alt preserves the announcement but skips unchanged decorative panel copy', () => {
+  const data = structuredClone(catalog);
+  const recipe = data.models.celeste_milltina.posts[0];
+  recipe.alt = 'A handwritten description';
+  recipe.recipe.panel = [[['SAMPLE.SYS']]];
+  const input = { version: example.version, model: 'queen', seed: 1, layout: 'panel', recipe: 'sample' };
+  assert.equal(resolvePost(input, data).alt, recipe.alt);
+  const edited = resolvePost({ ...input, headline: 'New day' }, data);
+  assert.match(edited.alt, /New day/);
+  assert.doesNotMatch(edited.alt, /SYS|handwritten/);
+  const lines = 'Community night on Saturday\nChat picks the games\nViewer lobbies open';
+  const draft = resolvePost({ ...input, headline: 'New day', lines }, data);
+  for (const line of lines.split('\n')) assert.ok(draft.alt.includes(line));
+  assert.equal(openDraft({ ...draft, alt: edited.alt }, data).post.alt, draft.alt);
+  assert.equal(openDraft({ ...draft, alt: 'Owner copy' }, data).post.alt, 'Owner copy');
+  assert.equal(resolvePost({ ...input, lines, alt: 'Custom' }, data).alt, 'Custom');
+  const { recipe: unused, ...custom } = input;
+  assert.match(resolve({ ...custom, headline: 'News', lines }).alt, /lobbies/);
+});
+
+test('Only interactive import can stage a prior revision and preserves pinned artwork', () => {
+  const old = { ...resolve(example), revision: '2'.repeat(64) };
+  const saved = structuredClone(old);
+  assert.throws(() => resolve(old), /Load draft/);
+  const { post, previous } = openDraft(old, catalog);
+  assert.equal(previous, old.revision);
+  assert.deepEqual(post, { ...old, revision: catalog.revision });
+  assert.deepEqual(old, saved);
+  assert.equal(openDraft(post, catalog).previous, null);
+  assert.throws(() => openDraft({ ...old, revision: 'invalid' }, catalog), /revision/);
+  assert.throws(() => openDraft({ ...old, figure: 'missing' }, catalog), /matching figure/);
+  assert.throws(() => openDraft({ ...old, recipe: 'missing' }, catalog), /recipe/);
+});
+
+test('Post validation reports field-specific correction options', () => {
+  assert.throws(() => resolve({ ...example, gifts: [{ name: 'A', value: 0 }] }), /positive integer/);
+  assert.throws(() => resolve({ ...example, bits: [{ name: '  ', value: 1 }] }), /bits\[0\].name.*nonblank/);
+  assert.throws(() => resolve({ ...example, palette: 'blue' }), /palette.*pink.*cyan/);
 });

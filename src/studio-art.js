@@ -1,3 +1,5 @@
+import { expressionAliases, expressionId, ratings } from '../tools/thumbnail-generator/studio/labels.js';
+
 // Only called after the Studio middleware authenticates the request.
 // The public API cannot select an R2 key, revision or byte range.
 const filters = ['model', 'vibe', 'outfit', 'variant', 'expression', 'pose', 'crop', 'rating'];
@@ -26,16 +28,18 @@ async function search(bucket, prefix, catalog, params) {
       { error: 'This outfit alias has multiple meanings. Include model or choose a canonical outfit ID.' },
       { status: 400 },
     );
-  for (const [key, value] of params) {
+  for (const [key, raw] of params) {
+    const value = key === 'expression' ? expressionId(raw) : raw;
     if (params.getAll(key).length !== 1) return invalid();
     if (key === 'limit' || key === 'offset') continue;
     if (!filters.includes(key)) return invalid();
     if (
       !catalog.facets[key]?.includes(value) &&
+      !(key === 'rating' && ratings.includes(value)) &&
       !(key === 'outfit' && catalog.outfitAliases?.includes(value))
     )
       return Response.json(
-        { error: 'Unknown ' + key, available: catalog.facets[key] || [] },
+        { error: 'Unknown ' + key, available: key === 'rating' ? ratings : catalog.facets[key] || [] },
         { status: 400 },
       );
     conditions.push([key, value]);
@@ -44,12 +48,15 @@ async function search(bucket, prefix, catalog, params) {
     offset = Number(params.get('offset') ?? 0);
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > 48 || !Number.isSafeInteger(offset) || offset < 0)
     return invalid();
+  if (params.has('rating') && !catalog.facets.rating?.includes(params.get('rating')))
+    return Response.json({ revision: catalog.revision, items: [], total: 0, next: null });
   const items = [];
   let skipped = 0;
   for (const vibe of params.has('vibe') ? [params.get('vibe')] : catalog.facets.vibe) {
     const part = await bucket.get(prefix + 'search/' + vibe + '.json');
     if (!part) return unavailable();
     for (const row of await part.json()) {
+      if (row.expression) row.expression = expressionId(row.expression);
       if (
         !conditions.every(
           ([field, value]) =>
@@ -79,7 +86,15 @@ export async function serveArt(request, bucket, path) {
   if (!pointer) return unavailable();
   const catalog = await pointer.json();
   const prefix = 'catalog/' + catalog.revision + '/';
-  if (path === 'catalog') return Response.json(catalog);
+  // Normalize read views without rewriting immutable exports or changing art IDs.
+  if ((path === 'catalog' || path === 'search') && catalog.facets.expression) {
+    catalog.facets.expression = [...new Set(catalog.facets.expression.map(expressionId))].sort();
+    catalog.expressionAliases = expressionAliases;
+    catalog.expressionLabels = Object.fromEntries(
+      Object.entries(catalog.expressionLabels || {}).map(([key, label]) => [expressionId(key), label]),
+    );
+  }
+  if (path === 'catalog') return Response.json({ ...catalog, ratings });
   if (path === 'search') return search(bucket, prefix, catalog, new URL(request.url).searchParams);
   if (!image) {
     const compressed = path === 'manifest' || path === 'index';

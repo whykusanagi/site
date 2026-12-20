@@ -129,6 +129,22 @@ button:disabled {
   opacity: 0.4;
   cursor: default;
 }
+#review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 3vw;
+  background: #20162b;
+  border-bottom: 1px solid var(--accent);
+}
+#revision-note {
+  flex: 1 1 32rem;
+  margin: 0;
+}
+#approve {
+  border-color: var(--accent);
+}
 main {
   max-width: 1600px;
   margin: auto;

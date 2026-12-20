@@ -2,6 +2,7 @@
 // review decisions go into the catalogs. Never upload raw roots or working notes.
 import { readFile } from 'node:fs/promises';
 import { parse } from 'csv-parse/sync';
+import { ratings } from '../tools/thumbnail-generator/studio/labels.js';
 
 export async function readWardrobe(file = process.env.STUDIO_WARDROBE) {
   if (!file) return null;
@@ -42,7 +43,7 @@ export function parseWardrobe(text) {
       label.length > 160 ||
       /[\r\n]/.test(label) ||
       (old && !slug.test(old)) ||
-      !['safe', 'suggestive', 'explicit', 'unreviewed'].includes(rating)
+      !ratings.includes(rating)
     )
       throw Error('Check wardrobe row ' + (i + 2));
     const key = model + '/' + outfit + '/' + variant;

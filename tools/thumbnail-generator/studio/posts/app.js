@@ -2,7 +2,7 @@ import { expressionLabel } from '../labels.js';
 import { verifySession } from '../session.js';
 import { totals } from './render.js';
 import { postCatalog, imageURL, compose, renderPost } from './api.js';
-import { models, defaults, resolvePost, sections, describe } from './contract.js';
+import { models, defaults, openDraft, resolvePost, sections, describe } from './contract.js';
 const $ = (s) => document.getElementById(s),
   value = (k) => $(k).value,
   set = (k, v) => ($(k).value = v);
@@ -297,10 +297,23 @@ function settings() {
 function description() {
   return describe(settings(), pack, getFig(value('figure')));
 }
+function updateActions() {
+  const pending = !$('review').hidden;
+  const ready = current && $('ref').hidden;
+  $('approve').disabled = !pending || !ready;
+  $('save').disabled = pending;
+  $('bundle').disabled = $('export').disabled = pending || !ready;
+}
+$('approve').onclick = () => {
+  $('review').hidden = true;
+  updateActions();
+  $('notice').textContent = 'Review complete. Save a new draft or export again.';
+  $('save').focus();
+};
 async function refresh() {
   const token = ++version;
-  $('bundle').disabled = $('export').disabled = true;
   current = null;
+  updateActions();
   const f = getFig(value('figure'));
   if (!altCustom) set('alt', description());
   $('notice').textContent = '';
@@ -320,7 +333,7 @@ async function refresh() {
     $('check').classList.toggle('warn', !!result.issues.length);
     $('check').textContent = result.issues.join(' · ') || '✓  Face clear  ·  Ready for manual review';
     if (!result.issues.length) current = result.canvas;
-    $('bundle').disabled = $('export').disabled = !current || !$('ref').hidden;
+    updateActions();
   } catch (e) {
     if (token !== version) return;
     $('check').textContent = e.message;
@@ -369,7 +382,15 @@ $('file').onchange = async () => {
   try {
     const file = $('file').files[0];
     if (!file || file.size > 3000000) throw Error('Choose JSON up to 3 MB');
-    const post = resolvePost(JSON.parse(await file.text()), catalog, true);
+    const { post, previous } = openDraft(JSON.parse(await file.text()), catalog);
+    $('review').hidden = !previous;
+    $('revision-note').textContent = previous
+      ? 'Catalog changed from ' +
+        previous.slice(0, 12) +
+        ' to ' +
+        catalog.revision.slice(0, 12) +
+        '. Check the figures, crop and text before saving a new copy. Your original file is unchanged.'
+      : '';
     set('model', models[post.model]);
     set('layout', post.layout);
     change();
@@ -384,6 +405,7 @@ $('file').onchange = async () => {
     credits();
     colors();
     refresh();
+    if (previous) $('review').scrollIntoView({ block: 'nearest' });
   } catch (e) {
     $('notice').textContent = e.message;
   }
@@ -443,7 +465,7 @@ $('compare').onclick = () => {
   if ($('ref').hidden) $('ref').src = imageURL(recipe.final);
   $('ref').hidden = !$('ref').hidden;
   $('compare').textContent = $('ref').hidden ? 'View original' : 'View draft';
-  $('bundle').disabled = $('export').disabled = !current || !$('ref').hidden;
+  updateActions();
 };
 groups = [[], [], []];
 credits();

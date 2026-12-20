@@ -136,7 +136,8 @@ export function render(data, img, back, photos) {
     [1009, 620],
     [1011, 725],
     [574, 1185],
-    [951, 71],
+    // Centered headings can fill the entire upper row.
+    ...(t === 'panel' || t === 'chopped' ? [] : [[951, 71]]),
   ])
     text('✦', x, y, 36, white, 44, sans, false, 'center', ctx);
   function place(art, meta, h, fx, fy, ghost = false) {
