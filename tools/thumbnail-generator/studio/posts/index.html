@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="/assets/css/navigation.css" />
+    <script type="module" src="/assets/js/nav.js"></script>
+    <title>Post Studio · whyKusanagi</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip" href="#postStudio">Skip to Post Studio</a>
+    <header data-site-nav class="top"><div class="bound bar">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+ <nav id="nav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/celeste">Celeste</a>
+  <a href="/tools" aria-current="location">Projects</a>
+  <a href="/music">Music</a>
+  <a href="/wallpapers">Wallpapers</a>
+  <a href="/doujin">Doujin</a>
+  <a href="/blog/">Dispatch</a>
+ </nav>
+ <a href="/links" class="linkout">All links <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></header>
+    <div class="postbar" id="postStudio">
+      <h1>Post Studio</h1>
+      <small class="private">● &nbsp; PRIVATE DRAFT</small>
+      <nav aria-label="Studio">
+        <a href="../">Thumbnails</a><a href="../#agent">Automation</a>
+        <form method="post" action="../lock"><button>Lock</button></form>
+      </nav>
+      <nav aria-label="Draft actions">
+        <button id="bundle" disabled>Draft ZIP</button><button id="open">Load draft</button
+        ><input type="file" id="file" accept=".json" hidden /><button id="save">Save JSON</button
+        ><button class="cta" id="export" disabled>Export PNG ↓</button>
+      </nav>
+    </div>
+    <main>
+      <aside>
+        <h2>Artwork</h2>
+        <label
+          >Layout<select id="layout">
+            <option value="thanks">After stream · Thank you</option>
+            <option value="panel">Terminal panel</option>
+            <option value="vertical">Vertical script</option>
+            <option value="stack">Stacked title</option>
+            <option value="chopped">Glitch strips</option>
+            <option value="closeup">Close-up</option>
+            <option value="thirst">Paired · Locked</option>
+          </select></label
+        >
+        <label
+          >Character<select id="model">
+            <option value="celeste_milltina">Celeste · Queen</option>
+            <option value="princess_celeste_chiffon">Celeste · Princess</option>
+          </select></label
+        >
+        <label id="recipeLabel" hidden>Starting recipe<select id="recipe"></select></label>
+        <label>Outfit<select id="outfit"></select></label>
+        <label>Pose &amp; expression<select id="figure"></select></label>
+        <div id="rail"></div>
+        <label id="backLabel" hidden>Second pose<select id="back"></select></label>
+        <label>Palette <span id="colorName"></span></label>
+        <div id="colors"></div>
+        <details>
+          <summary>Framing &amp; checks</summary>
+          <label>Seed<input id="seed" type="number" min="0" max="4294967295" value="42" /></label
+          ><label>Zoom<input id="zoom" type="range" min="60" max="150" value="100" /></label>
+          <label>Horizontal<input id="x" type="range" min="-260" max="260" value="0" /></label>
+          <label>Vertical<input id="y" type="range" min="-260" max="260" value="0" /></label>
+          <label class="inline"><input id="debug" type="checkbox" /> Show protected face area</label>
+          <button id="reset">Reset framing</button>
+        </details>
+        <div id="meta"></div>
+      </aside>
+      <section class="stage">
+        <div class="stagehead">
+          <small>1080 × 1350 &nbsp; / &nbsp; 4:5</small><button id="compare" hidden>View original</button>
+        </div>
+        <div class="art">
+          <canvas width="1080" height="1350"></canvas><img id="ref" alt="Original export" hidden />
+        </div>
+        <div id="check" role="status">Loading artwork…</div>
+      </section>
+      <aside>
+        <div class="tabs">
+          <button id="design" aria-pressed="true">Design</button
+          ><button id="copy" aria-pressed="false">Caption &amp; alt</button>
+        </div>
+        <section id="content">
+          <label>Headline<textarea id="headline" rows="2" maxlength="90"></textarea></label>
+          <label>Subtitle<input id="subtitle" maxlength="110" /></label>
+          <div id="credits">
+            <div id="panels"></div>
+            <p class="help">
+              Click an initial to add a local avatar. Totals update as you edit. Empty sections are hidden.
+            </p>
+            <button id="clear">Clear supporter rows</button>
+            <p><a href="example.json" download>Sample recap JSON ↓</a></p>
+          </div>
+          <div id="standard" hidden>
+            <label>Panel or chip<textarea id="lines" maxlength="500" rows="5"></textarea></label>
+            <label id="extraLabel">Accent text<input id="extra" maxlength="50" /></label>
+            <label>Footer<input id="footer" maxlength="100" /></label>
+          </div>
+        </section>
+        <section id="words" hidden>
+          <label>Post caption<textarea id="caption" maxlength="4000" rows="5"></textarea></label
+          ><button id="copyText">Copy caption</button>
+          <label>Image description<textarea id="alt" maxlength="2000" rows="9"></textarea></label
+          ><button id="autoAlt">Regenerate alt</button> <button id="copyAlt">Copy alt</button>
+          <p class="help">
+            Review names, totals and sensitive media before posting. This preview does not connect to X.
+          </p>
+        </section>
+        <div id="notice" role="status"></div>
+      </aside>
+    </main>
+    <footer data-site-footer><div class="bound"><div class="foot">
+  <a href="/" class="word"><img src="/assets/refresh/mark.webp" width="42" height="42" alt="">whyKusanagi</a>
+ <div class="socials">
+  <a href="https://twitch.tv/whykusanagi" aria-label="Twitch" title="Twitch"><i aria-hidden="true">&#xf1e8;</i></a>
+  <a href="https://youtube.com/@whykusanagi" aria-label="YouTube" title="YouTube"><i aria-hidden="true">&#xf167;</i></a>
+  <a href="https://x.com/whykusanagi" aria-label="X" title="X"><i aria-hidden="true">&#xe61b;</i></a>
+  <a href="https://discord.gg/uCG766xfnB" aria-label="Discord" title="Discord"><i aria-hidden="true">&#xf392;</i></a>
+  <a href="https://github.com/whykusanagi" aria-label="GitHub" title="GitHub"><i aria-hidden="true">&#xf09b;</i></a>
+  <a href="https://www.tiktok.com/@whykusanagi" aria-label="TikTok" title="TikTok"><i aria-hidden="true">&#xe07b;</i></a></div></div>
+<div class="legal"><small>© 2026 whykusanagi &nbsp; · &nbsp; 18+ only</small>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/dmca">DMCA</a>
+  <a href="/refunds">Refunds</a></div></div></footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

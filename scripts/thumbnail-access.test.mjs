@@ -50,7 +50,7 @@ test('Legacy editor links go directly to Studio without forwarding query setting
 });
 
 test('The locked editor and downloads show one inline password field without a browser challenge', async () => {
-  for (const file of ['', ...readdirSync('.' + root)]) {
+  for (const file of ['', 'posts/', ...readdirSync('.' + root, { recursive: true })]) {
     for (const method of ['GET', 'HEAD']) {
       const response = await get(file ? file + '?v=1' : '', { method });
       assert.equal(response.status, 401);
@@ -59,7 +59,16 @@ test('The locked editor and downloads show one inline password field without a b
       const html = await response.text();
       if (
         method === 'GET' &&
-        ['', 'index.html', 'week.json', 'contract.txt', 'schema.json'].includes(file)
+        [
+          '',
+          'index.html',
+          'week.json',
+          'contract.txt',
+          'schema.json',
+          'posts/',
+          'posts/schema.json',
+          'posts/example.json',
+        ].includes(file)
       ) {
         assert.match(html, /method="post"/);
         assert.equal(html.match(/type="password"/g)?.length, 1);
@@ -90,10 +99,7 @@ test('Only the same-origin login form can grant access', async () => {
   assert.equal(bad.status, 401);
   assert.match(await bad.text(), /Incorrect password/);
   assert.equal(bad.headers.has('set-cookie'), false);
-  assert.equal(
-    (await submit({ password }, { headers: { Origin: 'https://other.example' } })).status,
-    403,
-  );
+  assert.equal((await submit({ password }, { headers: { Origin: 'https://other.example' } })).status, 403);
   assert.equal((await submit({ password }, { headers: { 'Content-Length': '6000' } })).status, 413);
   assert.equal((await submit({ password }, { headers: { 'Content-Type': 'text/plain' } })).status, 415);
   assert.equal(
@@ -132,8 +138,7 @@ test('Signed access is scoped to this host and studio, expires and can be cleare
     401,
   );
   assert.equal(
-    (await get('week.json', options, { env: { ...env, THUMBNAIL_STUDIO_PASSWORD: randomUUID() } }))
-      .status,
+    (await get('week.json', options, { env: { ...env, THUMBNAIL_STUDIO_PASSWORD: randomUUID() } })).status,
     401,
   );
   const lock = await submit({}, { path: 'lock', headers: options.headers });
@@ -152,4 +157,46 @@ test('The studio files remain read-only, even with a session', async () => {
       assert.equal(response.headers.get('allow'), 'GET, HEAD');
     }
   }
+});
+
+test('Post assets are private to the browser session and constrained to catalog ranges', async () => {
+  const path = 'api/posts/',
+    id = 'a'.repeat(64);
+  const login = await submit({ password, file: 'posts/' });
+  assert.equal(login.headers.get('Location'), root + '/posts/');
+  const Cookie = login.headers.get('set-cookie').split(';')[0];
+  const bucket = {
+    async get(key, opts) {
+      if (key === 'posts/current.json')
+        return Response.json({ revision: 'test', refs: { [id]: ['pack', 3, 4, 5] } });
+      if (key === 'posts/test.json.gz') return new Response('fixture');
+      assert.equal(key, 'posts/packs/pack');
+      const { offset, length } = opts.range;
+      return Object.assign(new Response('xxxTINYWHOLEtail'.slice(offset, offset + length)), {
+        range: opts.range,
+      });
+    },
+  };
+  const session = (key) => get(path + key, { headers: { Cookie } }, { env: { ...env, STUDIO_ART: bucket } });
+  for (const key of ['catalog', 'image/' + id, 'preview/' + id]) {
+    assert.equal((await get(path + key)).status, 401);
+    assert.equal(
+      (
+        await get(
+          path + key,
+          { headers: { Authorization: 'Bearer read' } },
+          { env: { ...env, THUMBNAIL_ART_READ_TOKEN: 'read' } },
+        )
+      ).status,
+      401,
+    );
+    assert.equal((await get(path + key, { method: 'PUT', headers: { Cookie } })).status, 405);
+  }
+  const catalog = await session('catalog');
+  assert.equal(catalog.headers.get('x-studio-revision'), 'test');
+  assert.match(catalog.headers.get('cache-control'), /no-store/);
+  assert.equal(await (await session('image/' + id)).text(), 'WHOLE');
+  assert.equal(await (await session('preview/' + id)).text(), 'TINY');
+  for (const key of ['image/' + id + 'x', 'image/' + 'f'.repeat(64), 'packs/pack', 'current.json'])
+    assert.equal((await session(key)).status, 404);
 });

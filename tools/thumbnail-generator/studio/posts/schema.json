@@ -1,0 +1,201 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "studio-post/1"
+    },
+    "model": {
+      "enum": [
+        "queen",
+        "princess"
+      ]
+    },
+    "layout": {
+      "enum": [
+        "thanks",
+        "panel",
+        "stack",
+        "vertical",
+        "chopped",
+        "closeup",
+        "thirst"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "revision": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "recipe": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "figure": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "back": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "outfit": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "expression": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "palette": {
+      "enum": [
+        "pink",
+        "purple",
+        "magenta",
+        "white",
+        "night",
+        "cyan"
+      ]
+    },
+    "headline": {
+      "type": "string",
+      "maxLength": 90
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 110
+    },
+    "footer": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "lines": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "extra": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "caption": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "alt": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "zoom": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 150
+    },
+    "x": {
+      "type": "integer",
+      "minimum": -260,
+      "maximum": 260
+    },
+    "y": {
+      "type": "integer",
+      "minimum": -260,
+      "maximum": 260
+    },
+    "raids": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 45,
+            "pattern": "\\S"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 45
+          },
+          "photo": {
+            "type": "string",
+            "maxLength": 100000,
+            "pattern": "^data:image/(webp|png);base64,[a-zA-Z0-9+/=]+$"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    },
+    "gifts": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 45,
+            "pattern": "\\S"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999999
+          },
+          "photo": {
+            "type": "string",
+            "maxLength": 100000,
+            "pattern": "^data:image/(webp|png);base64,[a-zA-Z0-9+/=]+$"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    },
+    "bits": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 45,
+            "pattern": "\\S"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999999
+          },
+          "photo": {
+            "type": "string",
+            "maxLength": 100000,
+            "pattern": "^data:image/(webp|png);base64,[a-zA-Z0-9+/=]+$"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "model",
+    "layout",
+    "seed"
+  ]
+}

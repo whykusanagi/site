@@ -1036,3 +1036,17 @@ select {
   font-size: 13px;
   padding: 7px 10px;
 }
+@media (max-width: 980px) {
+  .tabs {
+    gap: 16px;
+  }
+  .studio-bar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .tabs {
+    gap: 12px;
+    font-size: 13px;
+  }
+}

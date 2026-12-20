@@ -122,8 +122,6 @@ async function serve({ request, env, next }) {
     return new Response(null, { status: 308, headers: { Location: root } });
   }
   const path = url.pathname.slice(root.length);
-  if (path === 'posts' && ['GET', 'HEAD'].includes(request.method))
-    return new Response(null, { status: 308, headers: { Location: root + 'posts/' } });
   const action = path === 'unlock' || path === 'lock';
   const post = request.method === 'POST';
   if (action ? !post : !['GET', 'HEAD'].includes(request.method)) {
@@ -177,6 +175,7 @@ async function serve({ request, env, next }) {
     const response = await serveArt(request, env.STUDIO_ART, path.slice(4));
     return request.method === 'HEAD' ? new Response(null, response) : response;
   }
+  if (path === 'posts') return new Response(null, { status: 308, headers: { Location: root + 'posts/' } });
   const headers = new Headers(request.headers);
   headers.delete('Authorization');
   headers.delete('Cookie');

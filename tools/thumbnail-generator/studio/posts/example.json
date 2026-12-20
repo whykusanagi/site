@@ -1,0 +1,13 @@
+{
+  "version": "studio-post/1",
+  "layout": "thanks",
+  "model": "queen",
+  "seed": 421,
+  "palette": "purple",
+  "headline": "THANK YOU\nABYSS 感謝",
+  "subtitle": "Story night // stream recap",
+  "raids": [{ "name": "Sample crew", "value": "raided in ♥" }],
+  "gifts": [{ "name": "Sample gifter", "value": 5 }],
+  "bits": [{ "name": "Sample supporter", "value": 100 }],
+  "caption": "Thank you for spending story night with me ♥"
+}

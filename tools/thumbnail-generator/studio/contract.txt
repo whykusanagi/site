@@ -1,14 +1,17 @@
-Thumbnail Studio | thumbnail-week/1
+Content Studio | thumbnail-week/1 + studio-post/1
 ==================================
 
-Make review drafts from an approved schedule and finished stills. Return the ZIP
-and a short review of the contact sheet. Do not publish, upload the source art,
+Make drafts from a confirmed schedule, supplied stream results or approved copy.
+Return the private ZIP and a short visual review. Do not publish, upload the source art,
 change the calendar, create a recurring job or render a 3D model.
 
 Studio     https://whykusanagi.xyz/tools/thumbnail-generator/studio/
 Schema     https://whykusanagi.xyz/tools/thumbnail-generator/studio/schema.json
 Example    https://whykusanagi.xyz/tools/thumbnail-generator/studio/week.json
 Module     https://whykusanagi.xyz/tools/thumbnail-generator/studio/api.js
+Posts      https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/
+Post spec  https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/schema.json
+Recap      https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/example.json
 
 Access
 ------
@@ -19,6 +22,83 @@ privately through THUMBNAIL_STUDIO_PASSWORD for automation. Keep credentials
 out of URLs, screenshots, logs, saved profiles and exported schedules.
 The locked page returns HTTP 401 with the form. Stop after a rejected
 password, or on HTTP 403. Do not retry automatically.
+
+Agent quick start
+-----------------
+Use the site checkout on Node 22 with Chrome installed. Run npm ci --include=dev
+once. Supply THUMBNAIL_STUDIO_PASSWORD in the environment. Use a private
+working folder outside the checkout for inputs and outputs. Each command
+uses a fresh session and refuses to overwrite files.
+
+  npm run studio:draft -- --catalog ../private/catalog.json
+  npm run studio:draft -- ../private/week.json ../private/week.zip
+  npm run studio:draft -- ../private/recap.json ../private/recap.zip
+
+For a browser agent, unlock the Studio root and call the same API there.
+
+  const api = await import('./api.js')
+  const {archive, receipt} = await api.renderDraft(input)
+
+Pass {recentIds, files} as the optional second argument for weeks. Recent
+IDs default to [] for automation. Loose portraits can also be appended as
+arguments to the week command. No local artwork is needed for hosted IDs.
+Validate the returned ZIP before handing it over. Keep captions, avatars,
+names, schedules and catalog data private. Never invent metrics or people.
+Only use the names and stats approved for this image. Ask if they are missing.
+Do not post, schedule, import calendar changes or pass credentials to other sites.
+
+Post drafts · studio-post/1
+----------------------------
+Use posts/example.json as a sample, replacing every sample row. Each draft
+is a local JSON file. There is no remote write endpoint for drafts.
+
+  {
+    "version":"studio-post/1","model":"queen","layout":"thanks","seed":421,
+    "palette":"purple","subtitle":"Story night // stream recap",
+    "raids":[{"name":"Sample crew","value":"raided in ♥"}],
+    "gifts":[{"name":"Sample gifter","value":5}],
+    "bits":[{"name":"Sample supporter","value":100}],
+    "caption":"Thanks for joining story night ♥"
+  }
+
+For thanks, keep one row per credited name, grouped as supplied. Raid
+values are short notes. Gifted subscriptions and bits are positive integer
+amounts. Omit empty sections. Totals are calculated from the rows. Optional
+avatars are small inline WebP or PNG data URLs made by the editor. Otherwise
+initials appear. Use multiple drafts if the rows do not fit.
+
+For announcements and other 4:5 graphics use an existing recipe or custom copy.
+
+  {
+    "version":"studio-post/1","model":"princess","layout":"stack","seed":91,
+    "palette":"pink","headline":"STORY\nNIGHT","subtitle":"Live this week",
+    "lines":"New chapter\nChat picks the route","footer":"@whyKusanagi"
+  }
+
+In catalog.json, posts.models.celeste_milltina is queen and
+posts.models.princess_celeste_chiffon is princess. In a browser use
+await api.postCatalog() for the posts section. Choose a posts[].id as
+recipe with its matching template as layout. Skip handwritten references
+and recipes with missing palettes. Inspect figures[].id, outfits, face,
+pose_name, review and xrisk. Pass figure for a specific pose, or use exact
+outfit and expression filters for seeded selection. Use back for a second
+figure in the paired layout. Review all art, especially flagged poses.
+
+Available layouts are thanks, stack, panel, vertical, closeup, chopped
+and thirst (paired). Use lines for newline-separated panel text except
+on thanks and chopped. Use extra for the closeup column or paired chip.
+Supply a seed from 0 through 4294967295. Explicit fields override presets.
+Zoom is 60 to 150 percent. Offsets x and y are pixels from -260 to 260.
+On a face collision adjust framing or shorten the text and rerun. Never
+bypass a fit check. Caption and alt can be edited separately.
+
+Require post.png at 1080 by 1350, post.json, caption.txt, alt.txt and
+receipt.json with state needs_review. Verify the PNG SHA-256 against
+receipt.sha256. Review names, totals, text, framing and sensitive media.
+Open post.json via Posts > Load draft to revise or rerun it unchanged.
+A changed catalog revision requires owner review before resolving anew.
+For visual comparisons use the same Chrome, OS and fonts. Save approved
+exports as well as JSON. An editor or font update may change pixels.
 
 Private artwork API · thumbnail-art/1
 ------------------------------------
@@ -236,57 +316,6 @@ stills for a custom week. check validates fields and calendar rules. renderWeek
 also decodes art, checks text fit and verifies JPEG dimensions and size. It
 rejects on failure. Report the error, preserve prior output and never substitute
 a different portrait without approval. archive is a ZIP Blob.
-
-Example for Node 22 with Playwright and installed Chrome
-Save the code block as week.mjs in a private folder with Playwright available.
-Run node week.mjs week.json output.zip and append any required image paths as
-separate arguments. Use a fresh output filename. The same code handles stock art.
-
-```js
-import { chromium } from 'playwright'
-import { readFile, writeFile } from 'node:fs/promises'
-const [input, output, ...paths] = process.argv.slice(2)
-const week = JSON.parse(await readFile(input, 'utf8'))
-const password = process.env.THUMBNAIL_STUDIO_PASSWORD
-if (!password) throw Error('Set THUMBNAIL_STUDIO_PASSWORD privately')
-const browser = await chromium.launch({ channel: 'chrome' })
-try {
-  const url = 'https://whykusanagi.xyz/tools/thumbnail-generator/studio/'
-  const page = await browser.newPage()
-  const response = await page.goto(url)
-  if (page.url() !== url || response?.status() !== 401) throw Error('Expected the Studio login')
-  await page.getByLabel('Password').fill(password)
-  const [result] = await Promise.all([
-    page.waitForNavigation(), page.getByRole('button', { name: 'Unlock' }).click()
-  ])
-  if (page.url() !== url || !result?.ok()) throw Error('Studio access denied')
-  await page.locator('#import:enabled').waitFor()
-  const picker = await page.evaluateHandle(() => {
-    const input = document.createElement('input')
-    input.type = 'file'
-    input.multiple = true
-    return input
-  })
-  if (paths.length) await picker.asElement().setInputFiles(paths)
-  const receipt = await page.evaluate(async ({ week, picker }) => {
-    const { renderWeek } = await import('./api.js')
-    const { archive, receipt } = await renderWeek(week, picker.files)
-    const link = document.createElement('a')
-    link.download = 'thumbnails.zip'
-    link.href = URL.createObjectURL(archive)
-    window.saveDraft = () => link.click()
-    return receipt
-  }, { week, picker })
-  const [download] = await Promise.all([
-    page.waitForEvent('download'), page.evaluate(() => window.saveDraft())
-  ])
-  const stream = await download.createReadStream()
-  await writeFile(output, stream, { flag: 'wx' })
-  console.log(JSON.stringify(receipt))
-} finally {
-  await browser.close()
-}
-```
 
 Acceptance
 ----------
