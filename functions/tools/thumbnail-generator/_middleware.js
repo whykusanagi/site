@@ -5,7 +5,14 @@ const legacy = new Set([generator, generator + '/', generator + '/index', genera
 const cookieName = '__Secure-thumbnail-studio';
 const lifetime = 12 * 60 * 60;
 const encoder = new TextEncoder();
-const downloads = new Set(['contract.txt', 'week.json', 'schema.json']);
+const downloads = new Set([
+  'contract.txt',
+  'week.json',
+  'schema.json',
+  'posts/',
+  'posts/example.json',
+  'posts/schema.json',
+]);
 
 function protect(response) {
   const result = new Response(response.body, {
@@ -29,14 +36,14 @@ function loginPage(destination, failed = false) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thumbnail Studio · whyKusanagi</title>
+  <title>Content Studio · whyKusanagi</title>
   <link rel="icon" href="/assets/refresh/mark.webp">
   <link rel="stylesheet" href="/assets/css/studio-login.css">
 </head>
 <body>
   <main>
     <a href="/" class="brand"><img src="/assets/refresh/mark.webp" width="44" height="44" alt="">whyKusanagi</a>
-    <h1>Thumbnail Studio</h1>
+    <h1>Content Studio</h1>
     <form method="post" action="${root}unlock">
       <input type="hidden" name="file" value="${file}">
       <label for="password">Password</label>
@@ -153,7 +160,11 @@ async function serve({ request, env, next }) {
 
   const api = path.startsWith('api/');
   const token = env.THUMBNAIL_ART_READ_TOKEN;
-  const agent = api && token && matches(request.headers.get('Authorization') || '', 'Bearer ' + token);
+  const agent =
+    api &&
+    !path.startsWith('api/posts/') &&
+    token &&
+    matches(request.headers.get('Authorization') || '', 'Bearer ' + token);
   if (!agent && !(await authorized(request, env, url.host, now))) {
     if (request.method === 'GET' && (!path || path === 'index.html' || downloads.has(path))) {
       return loginPage(path);
@@ -164,6 +175,7 @@ async function serve({ request, env, next }) {
     const response = await serveArt(request, env.STUDIO_ART, path.slice(4));
     return request.method === 'HEAD' ? new Response(null, response) : response;
   }
+  if (path === 'posts') return new Response(null, { status: 308, headers: { Location: root + 'posts/' } });
   const headers = new Headers(request.headers);
   headers.delete('Authorization');
   headers.delete('Cookie');

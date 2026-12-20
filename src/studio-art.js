@@ -50,6 +50,7 @@ async function search(bucket, prefix, catalog, params) {
 export async function serveArt(request, bucket, path) {
   if (!bucket) return unavailable();
   if (limited(request)) return new Response(null, { status: 429, headers: { 'Retry-After': '60' } });
+  if (path.startsWith('posts/')) return servePost(bucket, path);
   const image = /^(original|preview)\/art-([a-f0-9]{64})$/.exec(path);
   if (!image && !['contract', 'catalog', 'manifest', 'search'].includes(path)) return missing();
   const pointer = await bucket.get('catalog/current.json');
@@ -80,5 +81,39 @@ export async function serveArt(request, bucket, path) {
   if (!file || file.range?.offset !== offset || file.range?.length !== length) return unavailable();
   return new Response(file.body, {
     headers: { 'Content-Type': preview ? 'image/webp' : type, 'Content-Length': String(length) },
+  });
+}
+
+// Posts use their own revision pointer. A request can only address an asset
+// listed in the current signed-in catalog, never an arbitrary object or range.
+async function servePost(bucket, path) {
+  const image = /^posts\/(preview|image)\/([a-f0-9]{64})$/.exec(path);
+  if (!image && path !== 'posts/catalog') return missing();
+  const pointer = await bucket.get('posts/current.json');
+  if (!pointer) return unavailable();
+  const { revision, refs } = await pointer.json();
+  if (!image) {
+    const file = await bucket.get('posts/' + revision + '.json.gz');
+    if (!file) return unavailable();
+    return new Response(file.body, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Encoding': 'gzip',
+        'X-Studio-Revision': revision,
+      },
+      encodeBody: 'manual',
+    });
+  }
+  const ref = refs[image[2]];
+  if (!ref) return missing();
+  const [pack, start, tiny, size] = ref;
+  const preview = image[1] === 'preview',
+    offset = preview ? start : start + tiny,
+    length = preview ? tiny : size;
+  if (!length) return missing();
+  const file = await bucket.get('posts/packs/' + pack, { range: { offset, length } });
+  if (!file || file.range?.offset !== offset || file.range?.length !== length) return unavailable();
+  return new Response(file.body, {
+    headers: { 'Content-Type': 'image/webp', 'Content-Length': String(length) },
   });
 }

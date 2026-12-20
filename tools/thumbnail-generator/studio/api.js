@@ -19,3 +19,14 @@ export async function renderWeek(manifest, files = []) {
   const result = await batch(week);
   return { archive: await zip(result.files), receipt: result.receipt };
 }
+
+export { postCatalog, renderPost } from './posts/api.js';
+export { resolvePost } from './posts/contract.js';
+
+// Automation always provides its own history. A browser's favorites and
+// recent selections must not affect an agent replay.
+export async function renderDraft(input, { recentIds = [], files = [] } = {}) {
+  if (input?.version === 'studio-post/1') return (await import('./posts/api.js')).renderPost(input);
+  if (input?.version === 'thumbnail-week/1') return renderWeek(await resolveWeek(input, recentIds), files);
+  throw Error('Expected thumbnail-week/1 or studio-post/1');
+}

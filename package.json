@@ -16,7 +16,9 @@
     "og-cards": "node scripts/set-og-cards.mjs",
     "test": "node --test scripts/*.test.mjs",
     "test:tap": "node --test --test-reporter=tap scripts/*.test.mjs",
-    "thumbnail-sync": "node scripts/thumbnail-sync.mjs"
+    "thumbnail-sync": "node scripts/thumbnail-sync.mjs",
+    "post-sync": "node scripts/post-sync.mjs",
+    "studio:draft": "node scripts/studio-draft.mjs"
   },
   "keywords": [
     "cloudflare-workers",
@@ -27,6 +29,7 @@
   "devDependencies": {
     "@whykusanagi/corrupted-theme": "0.4.0",
     "esbuild": "0.28.2",
+    "playwright": "1.66.0",
     "sharp": "^0.35.5",
     "wrangler": "^4.176.0"
   },

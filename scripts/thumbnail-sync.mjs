@@ -1,12 +1,11 @@
 // Publisher runs on a machine with read access to Unity's export directory.
 // Keep state outside the website. Only validated image bytes and catalog data go to R2.
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { studioStorage } from './studio-storage.mjs';
 import { homedir } from 'node:os';
 import { constants } from 'node:fs';
-import { dirname, basename, join, resolve, relative, isAbsolute } from 'node:path';
+import { dirname, basename, join, relative, isAbsolute } from 'node:path';
 import { readFile, writeFile, rename, realpath } from 'node:fs/promises';
-import { setTimeout as pause } from 'node:timers/promises';
 import sharp from 'sharp';
 import { indexVibes } from '../tools/thumbnail-generator/studio/naming.js';
 
@@ -19,51 +18,7 @@ const state = join(config, 'packs-v1.json');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const packLimit = 16 * 1024 * 1024;
-const wrangler = (...args) =>
-  JSON.parse(
-    execFileSync(process.execPath, [resolve('node_modules/wrangler/bin/wrangler.js'), ...args, '--json'], {
-      encoding: 'utf8',
-    }),
-  );
-const bucket = 'whykusanagi-thumbnail-studio';
-let endpoint, token;
-if (mode !== 'validate') {
-  const accounts = wrangler('whoami').accounts;
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID || (accounts.length === 1 && accounts[0].id);
-  if (!account) throw Error('Select the publishing account');
-  token = wrangler('auth', 'token').token;
-  endpoint =
-    'https://api.cloudflare.com/client/v4/accounts/' + account + '/r2/buckets/' + bucket + '/objects/';
-}
-async function object(key, body, optional = false) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      const url = key.startsWith('?') ? endpoint.slice(0, -1) + key : endpoint + key;
-      const res = await fetch(url, {
-        method: body ? 'PUT' : 'GET',
-        body,
-        redirect: 'error',
-        signal: AbortSignal.timeout(120000),
-        headers: {
-          Authorization: 'Bearer ' + token,
-          'Content-Type': key.endsWith('.json') ? 'application/json' : 'application/octet-stream',
-        },
-      });
-      if (optional && res.status === 404) return null;
-      if (!res.ok) throw Error('R2 ' + (body ? 'write' : 'read') + ' ' + key + ' HTTP ' + res.status);
-      return Buffer.from(await res.arrayBuffer());
-    } catch (e) {
-      if (attempt === 4) throw e;
-      console.warn(e.message, 'retrying');
-      await pause(1500 * 2 ** attempt);
-    }
-  }
-}
-async function upload(key, data) {
-  await object(key, data);
-  const read = await object(key);
-  if (!read.equals(data)) throw Error('Verification failed for ' + key);
-}
+const { endpoint, object, upload } = studioStorage(mode !== 'validate');
 const prior = endpoint ? await object('catalog/current.json', null, true) : null;
 const previous = prior ? JSON.parse(prior) : null;
 const cache = await json(state).catch((e) => {
@@ -71,7 +26,10 @@ const cache = await json(state).catch((e) => {
   throw e;
 });
 const publishedIds = new Set();
-const refs = cache.endpoint === endpoint ? cache.refs : {};
+// Only checkpoint locally built pack offsets. Remote catalog entries remain
+// in memory and are loaded afresh for each sync, including on resume.
+const localRefs = cache.endpoint === endpoint ? cache.refs : {};
+const refs = { ...localRefs };
 // Rehydrate the last release on a new workstation. A missing pack must be rebuilt.
 if (endpoint) {
   if (previous) {
@@ -80,8 +38,16 @@ if (endpoint) {
       const shard = await object('catalog/' + previous.revision + '/refs/' + digit + '.json', null, true);
       if (shard) {
         const priorRefs = JSON.parse(shard);
-        for (const digest of Object.keys(priorRefs)) publishedIds.add(digest);
-        Object.assign(refs, priorRefs);
+        for (const [digest, ref] of Object.entries(priorRefs)) {
+          if (
+            !/^[a-f0-9]{64}$/.test(digest) || digest[0] !== digit ||
+            !Array.isArray(ref) || ref.length !== 5 || !/^[a-f0-9]{64}$/.test(ref[0]) ||
+            !ref.slice(1, 4).every((n) => Number.isSafeInteger(n) && n >= 0) ||
+            !ref[2] || !ref[3] || !['image/png', 'image/webp'].includes(ref[4])
+          ) throw Error('Invalid remote artwork reference');
+          publishedIds.add(digest);
+          refs[digest] = ref;
+        }
       }
     }
   }
@@ -201,11 +167,12 @@ async function putGroup(group) {
   await upload('packs/' + digest, pack);
   let start = 0;
   for (const { id, preview, bytes, mime } of group) {
-    refs[id] = [digest, start, preview.length, bytes.length, mime];
+    localRefs[id] = [digest, start, preview.length, bytes.length, mime];
+    refs[id] = localRefs[id];
     start += preview.length + bytes.length;
   }
   checkpoint = checkpoint.then(async () => {
-    await writeFile(state + '.next', JSON.stringify({ endpoint, refs }), { mode: 0o600 });
+    await writeFile(state + '.next', JSON.stringify({ endpoint, refs: localRefs }), { mode: 0o600 });
     await rename(state + '.next', state);
   });
   await checkpoint;
