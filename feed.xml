@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://whykusanagi.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Corrupted Theme 0.4.0 and the missing minute</title>
+      <link>https://whykusanagi.xyz/blog/corrupted-theme-v040</link>
+      <guid isPermaLink="true">https://whykusanagi.xyz/blog/corrupted-theme-v040</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Try a live chart that shows how a missing minute changes a stream recap. Corrupted Theme 0.4.0 also adds data tables, heatmaps and tools for game guides.</description>
+    </item>
+    <item>
       <title>Corrupted Theme 0.3.5: even the errors belong here</title>
       <link>https://whykusanagi.xyz/blog/corrupted-theme-v035</link>
       <guid isPermaLink="true">https://whykusanagi.xyz/blog/corrupted-theme-v035</guid>
