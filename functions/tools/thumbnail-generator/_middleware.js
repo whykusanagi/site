@@ -11,6 +11,8 @@ const downloads = new Set([
   'schema.json',
   'posts/',
   'posts/example.json',
+  'posts/report.json',
+  'posts/night.json',
   'posts/schema.json',
 ]);
 

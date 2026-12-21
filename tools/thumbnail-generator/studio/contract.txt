@@ -12,6 +12,8 @@ Module     https://whykusanagi.xyz/tools/thumbnail-generator/studio/api.js
 Posts      https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/
 Post spec  https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/schema.json
 Recap      https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/example.json
+Report     https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/report.json
+Night      https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/night.json
 
 Access
 ------
@@ -33,6 +35,8 @@ uses a fresh session and refuses to overwrite files.
   npm run studio:draft -- --catalog ../private/catalog.json
   npm run studio:draft -- ../private/week.json ../private/week.zip
   npm run studio:draft -- ../private/recap.json ../private/recap.zip
+  npm run studio:draft -- ../private/report.json ../private/report.zip
+  npm run studio:draft -- ../private/night.json ../private/night.zip
 
 For a browser agent, unlock the Studio root and call the same API there.
 
@@ -72,7 +76,7 @@ For announcements and other 4:5 graphics use an existing recipe or custom copy.
   {
     "version":"studio-post/1","model":"princess","layout":"stack","seed":91,
     "palette":"pink","headline":"STORY\nNIGHT","subtitle":"Live this week",
-    "lines":"New chapter\nChat picks the route","footer":"@whyKusanagi"
+    "lines":"New chapter\nChat picks the route","footer":"Community vote"
   }
 
 In catalog.json, posts.models.celeste_milltina is queen and
@@ -84,9 +88,9 @@ pose_name, review and xrisk. Pass figure for a specific pose, or use exact
 outfit and expression filters for seeded selection. Use back for a second
 figure in the paired layout. Review all art, especially flagged poses.
 
-Available layouts are thanks, stack, panel, vertical, closeup, chopped
-and thirst (paired). Use lines for newline-separated panel text except
-on thanks and chopped. Use extra for the closeup column or paired chip.
+Available layouts are thanks, stack, panel, vertical, closeup, chopped,
+thirst (paired) and report. Use lines for newline-separated panel text except
+on thanks, chopped and report. Use extra for the closeup column or paired chip.
 Supply a seed from 0 through 4294967295. Explicit fields override presets.
 Zoom is 60 to 150 percent. Offsets x and y are pixels from -260 to 260.
 On a face collision adjust framing or shorten the text and rerun. Never
@@ -106,6 +110,111 @@ Missing figures or recipes must be resolved explicitly. Never strip the
 revision to bypass review.
 For visual comparisons use the same Chrome, OS and fonts. Save approved
 exports as well as JSON. An editor or font update may change pixels.
+
+Data reports · studio-post/1
+----------------------------
+Choose Posts > Data report, or open posts/#report. Use posts/report.json
+for horizontal bars, columns and a line. Use posts/night.json for paired bars. Replace the sample poll with
+approved data. Keep the input and the result private. A short example follows.
+
+  {
+    "version":"studio-post/1","layout":"report","model":"queen","seed":42,
+    "headline":"{1} votes\nin two days","subtitle":"Sample community poll",
+    "report":{
+      "artwork":"queen","kicker":"Game night","date":"Sample",
+      "metrics":[{"label":"Votes","value":"30"}],
+      "charts":[{"type":"vertical","title":"Votes by day","points":[
+        {"label":"Mon","value":12},{"label":"Tue","value":18}
+      ]}],
+      "note":{"title":"Result","text":"Tuesday had six more votes."}
+    },
+    "footer":"Sample poll"
+  }
+
+Use 1–3 ordered charts. Each has a title and 1–8 points. Each point has
+a label, a finite numeric value and an optional detail string. Use horizontal
+for category bars, vertical for columns and line for a connected series.
+Bars start at zero and reject negative values. Lines need at least two points
+and allow negative values. Magnitudes are at most 999999999. Points keep
+input order and equal spacing. Dates are labels. Add explicit zeroes only
+for known zeros. Use a separate chart or card for another unit or series.
+The tallest positive columns and the final line point use a gold accent.
+
+Paired bars and end-of-night recaps
+----------------------------------
+Open posts/#night for a working example. Use the report layout to show
+aggregate metrics. Use a separate thanks draft for named credits. The
+sample numbers are illustrative. Replace every sample field. Sum gift and
+bit amounts, count raid events and use only verified viewer observations.
+Keep individual names, IDs and raw logs out of aggregate reports.
+
+  {
+    "version":"studio-post/1","layout":"report","model":"queen","seed":820,
+    "headline":"Thank you, Abyss","subtitle":"Peak viewers rose from 200 to 240",
+    "report":{
+      "artwork":"queen","kicker":"Stream recap","date":"Sample night",
+      "badge":"+20%",
+      "metrics":[{"label":"Gifted subs","value":"18"}],
+      "charts":[{
+        "type":"comparison","title":"Stream highlights",
+        "previousLabel":"Last time","currentLabel":"Tonight",
+        "points":[
+          {"label":"Peak viewers","previous":200,"value":240},
+          {"label":"New followers","previous":28,"value":24}
+        ]
+      }]
+    },
+    "footer":"Sample stream"
+  }
+
+For comparison, supply distinct previousLabel and currentLabel strings
+on each chart. Both previous and value are required nonnegative integer
+counts on every point. Omit detail. Change is calculated as value minus
+previous and appears in the PNG and generated alt. Both bars use the same
+zero-based scale within each chart. Keep periods and units comparable.
+Only use comparison when both observations exist. A missing count is not
+zero. For a single period use horizontal or vertical. To compare two
+breakdowns of the same total, supply two comparison charts and reconcile
+each period independently. Never add the two breakdowns together.
+
+An optional report.badge is literal text up to 10 characters, printed
+beside a short subtitle. It requires a one-line headline and a subtitle.
+Calculate percent change from a verified baseline before writing the
+badge, for example (240 - 200) / 200 = 20%. Omit it for a zero baseline.
+Recheck literal percentages, captions and totals whenever data changes.
+
+Report fields and browser API
+-----------------------------
+
+Optional metrics are 1–3 label and value pairs. Use strings for display
+values like "61.6%" and numbers for chart values. Headline accepts one or
+two lines. {1}, {2} and {3} refer to metric values by position. Other copy
+is literal. Verify totals, periods, sources and units before rendering.
+Use footer for a source or caveat. Studio adds the handle automatically.
+Omit recipe, lines, extra, back and supporter arrays. Omit alt to describe
+the current chart values. Handwritten alt remains authoritative on replay.
+
+report.artwork defaults to seal. Use queen with model queen for the built-in
+portrait. Use catalog to select a hosted pose with the usual model, figure,
+outfit, expression and framing fields. Only catalog uses those controls.
+The default palette is pink. Keep the catalog revision on saved drafts.
+
+In the unlocked Studio root, api.postSchema matches posts/schema.json.
+Use a new input object for each revision. A complete browser test follows.
+
+  const api = await import('./api.js')
+  const input = await (await fetch('./posts/report.json')).json()
+  const resolved = api.resolvePost(input, await api.postCatalog())
+  const {canvas, issues, flags} = await api.previewPost(resolved)
+  if (issues.length) throw Error(issues.join(' · '))
+  const {archive, png, post, receipt} = await api.renderDraft(resolved)
+
+Invalid shapes and unavailable artwork throw. Preview returns a canvas,
+fit issues and review flags. Shorten labels or split a dense report until
+issues is empty. Review flags and the rendered image. Export rechecks the
+session and fit. archive and png are Blobs. post is editable JSON data.
+receipt.charts contains type and point count (count) in display order.
+The same ZIP and needs_review rules apply as for all posts.
 
 Private artwork API · thumbnail-art/1
 ------------------------------------

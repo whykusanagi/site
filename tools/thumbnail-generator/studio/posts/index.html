@@ -49,6 +49,7 @@
         <label
           >Layout<select id="layout">
             <option value="thanks">After stream · Thank you</option>
+            <option value="report">Data report · Charts &amp; metrics</option>
             <option value="panel">Terminal panel</option>
             <option value="vertical">Vertical script</option>
             <option value="stack">Stacked title</option>
@@ -57,20 +58,29 @@
             <option value="thirst">Paired · Locked</option>
           </select></label
         >
-        <label
-          >Character<select id="model">
-            <option value="celeste_milltina">Celeste · Queen</option>
-            <option value="princess_celeste_chiffon">Celeste · Princess</option>
-          </select></label
-        >
-        <label id="recipeLabel" hidden>Starting recipe<select id="recipe"></select></label>
-        <label>Outfit<select id="outfit"></select></label>
-        <label>Pose &amp; expression<select id="figure"></select></label>
-        <div id="rail"></div>
-        <label id="backLabel" hidden>Second pose<select id="back"></select></label>
+        <label id="reportArt" hidden>Header artwork
+          <select id="artwork">
+            <option value="seal">Abyss seal</option>
+            <option value="queen">Celeste · Studio portrait</option>
+            <option value="catalog">Custom portrait from library</option>
+          </select>
+        </label>
+        <div id="portraitControls">
+          <label
+            >Character<select id="model">
+              <option value="celeste_milltina">Celeste · Queen</option>
+              <option value="princess_celeste_chiffon">Celeste · Princess</option>
+            </select></label
+          >
+          <label id="recipeLabel" hidden>Starting recipe<select id="recipe"></select></label>
+          <label>Outfit<select id="outfit"></select></label>
+          <label>Pose &amp; expression<select id="figure"></select></label>
+          <div id="rail"></div>
+          <label id="backLabel" hidden>Second pose<select id="back"></select></label>
+        </div>
         <label>Palette <span id="colorName"></span></label>
         <div id="colors"></div>
-        <details>
+        <details id="framing">
           <summary>Framing &amp; checks</summary>
           <label>Seed<input id="seed" type="number" min="0" max="4294967295" value="42" /></label
           ><label>Zoom<input id="zoom" type="range" min="60" max="150" value="100" /></label>
@@ -80,6 +90,12 @@
           <button id="reset">Reset framing</button>
         </details>
         <div id="meta"></div>
+        <section id="chartEditor" hidden>
+          <h2>Charts</h2>
+          <p class="help">Use one to three charts. Points appear in order at equal intervals. Enter zero for an empty day.</p>
+          <div id="chartTabs" class="tabs"></div>
+          <div id="chartFields"></div>
+        </section>
       </aside>
       <section class="stage">
         <div class="stagehead">
@@ -98,6 +114,19 @@
         <section id="content">
           <label>Headline<textarea id="headline" rows="2" maxlength="90"></textarea></label>
           <label>Subtitle<input id="subtitle" maxlength="110" /></label>
+          <div id="reportFields" hidden>
+            <label>Series<input id="kicker" maxlength="40" /></label>
+            <label>Date or period<input id="date" maxlength="24" /></label>
+            <label>Optional badge · one-line title + subtitle<input id="badge" maxlength="10" placeholder="e.g. +20%" /></label>
+            <div id="metrics"></div>
+            <p class="help">Use {1}, {2} or {3} in the headline to show that metric’s value.</p>
+            <details id="finding">
+              <summary>Optional finding</summary>
+              <label>Finding title<input id="noteTitle" maxlength="60" /></label>
+              <label>Finding text<textarea id="noteText" rows="3" maxlength="170"></textarea></label>
+            </details>
+            <p class="help"><a href="report.json" download>Sample report JSON ↓</a> · <a href="night.json" download>Night recap ↓</a> · <a href="schema.json">Schema</a> · <a href="../contract.txt">Agent guide</a></p>
+          </div>
           <div id="credits">
             <div id="panels"></div>
             <p class="help">
@@ -105,11 +134,12 @@
             </p>
             <button id="clear">Clear supporter rows</button>
             <p><a href="example.json" download>Sample recap JSON ↓</a></p>
+            <p><a href="./#night" target="_blank" rel="noopener">End-of-night charts ↗</a></p>
           </div>
           <div id="standard" hidden>
             <label>Panel or chip<textarea id="lines" maxlength="500" rows="5"></textarea></label>
             <label id="extraLabel">Accent text<input id="extra" maxlength="50" /></label>
-            <label>Footer<input id="footer" maxlength="100" /></label>
+            <label><span id="footerLabel">Footer</span><input id="footer" maxlength="100" /></label>
           </div>
         </section>
         <section id="words" hidden>

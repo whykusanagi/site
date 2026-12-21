@@ -1,3 +1,6 @@
+import sampleNight from './night.json' with { type: 'json' };
+import sampleReport from './report.json' with { type: 'json' };
+import { reportEditor } from './report-editor.js';
 import { expressionLabel } from '../labels.js';
 import { verifySession } from '../session.js';
 import { totals } from './render.js';
@@ -16,6 +19,9 @@ try {
 const packages = catalog.models;
 const canvas = document.querySelector('canvas'),
   out = canvas.getContext('2d');
+const editor = reportEditor(refresh);
+let reportCopy = location.hash === '#night' ? sampleNight : sampleReport;
+editor.load(reportCopy.report);
 let lastLayout,
   thanksCopy,
   pack,
@@ -198,7 +204,26 @@ function credits() {
     });
   });
 }
+function updateArtwork() {
+  const report = value('layout') === 'report';
+  const fixed = report && value('artwork') !== 'catalog';
+  $('portraitControls').hidden = $('framing').hidden = $('meta').hidden = fixed;
+  $('chartEditor').hidden = $('reportFields').hidden = $('reportArt').hidden = !report;
+  $('footerLabel').textContent = report ? 'Source or caveat · handle added automatically' : 'Footer';
+}
+$('artwork').onchange = () => {
+  reset();
+  updateArtwork();
+  refresh();
+};
 function change() {
+  if (lastLayout === 'report') {
+    reportCopy = {
+      ...Object.fromEntries([...fields, 'alt', 'seed'].map((k) => [k, value(k)])),
+      palette,
+      altCustom,
+    };
+  }
   if (lastLayout === 'thanks')
     thanksCopy = {
       headline: value('headline'),
@@ -234,21 +259,23 @@ function change() {
       .map((o) => [o, outfitName(o)])
       .sort((a, b) => a[1].localeCompare(b[1])),
   );
-  $('recipeLabel').hidden = $('compare').hidden = thanks;
+  updateArtwork();
+  $('recipeLabel').hidden = $('compare').hidden = thanks || t === 'report';
   $('backLabel').hidden = t !== 'thirst';
   $('credits').hidden = !thanks;
   $('standard').hidden = thanks;
   $('extraLabel').hidden = !['closeup', 'thirst'].includes(t);
-  $('lines').parentElement.hidden = t === 'chopped';
+  $('lines').parentElement.hidden = t === 'chopped' || t === 'report';
   loadRecipe();
 }
 function loadRecipe() {
   const t = value('layout'),
     thanks = t === 'thanks';
   recipe = refs.find((s) => s.id === value('recipe'));
-  const copy = thanks ? thanksCopy : null;
+  const copy = thanks ? thanksCopy : t === 'report' ? reportCopy : null;
   palette = copy?.palette || (pack.palettes[recipe?.palette] ? recipe.palette : 'purple');
-  altCustom = false;
+  altCustom = !!copy?.altCustom;
+  if (altCustom) set('alt', copy.alt);
   $('compare').hidden = !recipe;
   const id = thanks
     ? value('model') === models.queen
@@ -286,6 +313,13 @@ function settings() {
   if (t === 'thirst') post.back = value('back');
   for (const k of fields) post[k] = value(k);
   for (const k of numbers) post[k] = $(k).valueAsNumber;
+  if (t === 'report') {
+    post.report = editor.read();
+    if (post.report.artwork !== 'catalog') {
+      if (post.report.artwork === 'queen') post.model = 'queen';
+      for (const key of ['figure', 'outfit', 'x', 'y', 'zoom']) delete post[key];
+    }
+  }
   if (t === 'thanks')
     sections.forEach(
       (key, i) =>
@@ -293,9 +327,6 @@ function settings() {
     );
   if (altCustom) post.alt = value('alt');
   return post;
-}
-function description() {
-  return describe(settings(), pack, getFig(value('figure')));
 }
 function updateActions() {
   const pending = !$('review').hidden;
@@ -315,15 +346,17 @@ async function refresh() {
   current = null;
   updateActions();
   const f = getFig(value('figure'));
-  if (!altCustom) set('alt', description());
   $('notice').textContent = '';
-  $('meta').textContent = [f.id, f.face, f.uses + ' uses', 'v' + pack.version].join('  /  ');
+  $('meta').textContent = f ? [f.id, f.face, f.uses + ' uses', 'v' + pack.version].join('  /  ') : '';
   $('check').textContent = 'Composing…';
   try {
     const result = await compose(settings(), true);
     if (token !== version) return;
+    if (!altCustom) set('alt', result.post.alt);
+    canvas.style.opacity = '';
     $('notice').textContent = result.flags.join(' · ');
     out.drawImage(result.canvas, 0, 0);
+    canvas.setAttribute('aria-label', result.post.alt);
     if ($('debug').checked)
       for (const [x, y, r, b] of result.faces) {
         out.strokeStyle = result.issues.length ? '#ff4954' : '#53ffd0';
@@ -331,14 +364,20 @@ async function refresh() {
         out.strokeRect(x, y, r - x, b - y);
       }
     $('check').classList.toggle('warn', !!result.issues.length);
-    $('check').textContent = result.issues.join(' · ') || '✓  Face clear  ·  Ready for manual review';
+    $('check').textContent =
+      result.issues.join(' · ') ||
+      (result.faces.length ? '✓  Face clear' : '✓  Charts fit') + '  ·  Ready for manual review';
     if (!result.issues.length) current = result.canvas;
     updateActions();
   } catch (e) {
     if (token !== version) return;
     $('check').textContent = e.message;
     $('check').classList.add('warn');
-    if (!e.message.startsWith('Invalid post.')) out.clearRect(0, 0, 1080, 1350);
+    if (!altCustom) set('alt', '');
+    if (value('layout') === 'report') {
+      canvas.style.opacity = '0.35';
+      $('check').textContent += ' Preview paused.';
+    } else if (!e.message.startsWith('Invalid post.')) out.clearRect(0, 0, 1080, 1350);
   }
 }
 function save(blob, filename) {
@@ -396,8 +435,14 @@ $('file').onchange = async () => {
     change();
     set('recipe', post.recipe || '');
     loadRecipe();
-    set('outfit', post.outfit);
-    poses(post.figure, post.back);
+    if (post.report) {
+      editor.load(post.report);
+      updateArtwork();
+    }
+    if (post.figure) {
+      set('outfit', post.outfit);
+      poses(post.figure, post.back);
+    }
     for (const k of [...fields, ...numbers, 'alt']) set(k, post[k]);
     altCustom = post.alt !== describe(post, pack, getFig(post.figure));
     palette = post.palette;
@@ -448,10 +493,13 @@ $('reset').onclick = () => {
   reset();
   refresh();
 };
-$('alt').oninput = () => (altCustom = true);
+$('alt').oninput = () => {
+  altCustom = true;
+  canvas.setAttribute('aria-label', value('alt'));
+};
 $('autoAlt').onclick = () => {
   altCustom = false;
-  set('alt', description());
+  refresh();
 };
 $('copyAlt').onclick = () => navigator.clipboard.writeText(value('alt'));
 $('copyText').onclick = () => navigator.clipboard.writeText(value('caption'));
@@ -469,4 +517,5 @@ $('compare').onclick = () => {
 };
 groups = [[], [], []];
 credits();
+if (['#report', '#night'].includes(location.hash)) set('layout', 'report');
 change();

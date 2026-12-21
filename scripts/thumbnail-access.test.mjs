@@ -68,6 +68,8 @@ test('The locked editor and downloads show one inline password field without a b
           'posts/',
           'posts/schema.json',
           'posts/example.json',
+          'posts/report.json',
+          'posts/night.json',
         ].includes(file)
       ) {
         assert.match(html, /method="post"/);

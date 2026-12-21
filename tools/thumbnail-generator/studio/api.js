@@ -7,6 +7,7 @@ import { check } from './contract.js';
 import { importArt, digest } from './heroes.js';
 import { batch } from './render.js';
 import { zip } from './zip.js';
+import { verifySession } from './session.js';
 
 export { check, digest as portraitId };
 
@@ -21,7 +22,14 @@ export async function renderWeek(manifest, files = []) {
 }
 
 export { postCatalog, renderPost } from './posts/api.js';
-export { resolvePost } from './posts/contract.js';
+export { resolvePost, schema as postSchema } from './posts/contract.js';
+
+// Strict preview uses the same pinned assets and fit checks as export.
+export async function previewPost(input) {
+  await verifySession();
+  const { compose } = await import('./posts/api.js');
+  return compose(input);
+}
 
 // Automation always provides its own history. A browser's favorites and
 // recent selections must not affect an agent replay.
