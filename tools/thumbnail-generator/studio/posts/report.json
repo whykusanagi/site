@@ -1,0 +1,54 @@
+{
+  "version": "studio-post/1",
+  "layout": "report",
+  "model": "queen",
+  "seed": 421,
+  "palette": "pink",
+  "headline": "{1} votes\nfor game night",
+  "subtitle": "You picked the games. Here’s how the vote went.",
+  "report": {
+    "kicker": "Community poll",
+    "date": "Sample data",
+    "artwork": "queen",
+    "metrics": [
+      { "label": "Total votes", "value": "480" },
+      { "label": "Game choices", "value": "4" },
+      { "label": "Winning share", "value": "45%" }
+    ],
+    "charts": [
+      {
+        "type": "horizontal",
+        "title": "Votes by game",
+        "points": [
+          { "label": "Racing", "value": 216, "detail": "45%" },
+          { "label": "Puzzle", "value": 120, "detail": "25%" },
+          { "label": "Rhythm", "value": 96, "detail": "20%" },
+          { "label": "Horror", "value": 48, "detail": "10%" }
+        ]
+      },
+      {
+        "type": "vertical",
+        "title": "New votes each day",
+        "points": [
+          { "label": "Mon", "value": 54 },
+          { "label": "Tue", "value": 132 },
+          { "label": "Wed", "value": 78 },
+          { "label": "Thu", "value": 96 },
+          { "label": "Fri", "value": 120 }
+        ]
+      },
+      {
+        "type": "line",
+        "title": "Total votes by the end of each day",
+        "points": [
+          { "label": "Mon", "value": 54 },
+          { "label": "Tue", "value": 186 },
+          { "label": "Wed", "value": 264 },
+          { "label": "Thu", "value": 360 },
+          { "label": "Fri", "value": 480 }
+        ]
+      }
+    ]
+  },
+  "footer": "Sample poll · Monday to Friday"
+}

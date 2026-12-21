@@ -1,4 +1,5 @@
 import { models, sections, resolvePost } from './contract.js';
+import { renderReport } from './report.js';
 import { render, totals } from './render.js';
 import { verifySession } from '../session.js';
 import { sha256 } from '../heroes.js';
@@ -64,11 +65,15 @@ export async function compose(input, preview = false) {
     .filter(Boolean);
   if (recipe?.nudity) flags.push('Sensitive reference');
   const [art, secondary, photos] = await Promise.all([
-    image(figure.key),
+    image(figure?.key),
     image(back?.key),
     Promise.all(groups.map((g) => Promise.all(g.map((a) => image(a.photo))))),
     document.fonts.ready,
   ]);
+  if (post.layout === 'report') {
+    const result = await renderReport(post, pack, figure, art);
+    return { ...result, post, flags, counts: totals(groups) };
+  }
   const result = render(
     {
       ...post,
@@ -102,6 +107,9 @@ export async function renderPost(input) {
     figure: post.figure,
     seed: post.seed,
     flags,
+    ...(post.report && {
+      charts: post.report.charts.map(({ type, points }) => ({ type, count: points.length })),
+    }),
     inherited: post.recipe
       ? ['headline', 'subtitle', 'lines', 'footer', 'extra', 'caption', 'palette'].filter(
           (k) => post[k] && !Object.hasOwn(input, k),

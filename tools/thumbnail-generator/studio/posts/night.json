@@ -1,0 +1,46 @@
+{
+  "version": "studio-post/1",
+  "layout": "report",
+  "model": "queen",
+  "seed": 820,
+  "palette": "pink",
+  "headline": "Thank you, Abyss",
+  "subtitle": "We peaked at 240 viewers!",
+  "report": {
+    "artwork": "queen",
+    "kicker": "Stream recap",
+    "date": "Sample night",
+    "badge": "+20%",
+    "metrics": [
+      { "label": "Raids", "value": "3" },
+      { "label": "Gifted subs", "value": "18" },
+      { "label": "Bits", "value": "1,250" }
+    ],
+    "charts": [
+      {
+        "type": "comparison",
+        "title": "Stream highlights",
+        "previousLabel": "Last time",
+        "currentLabel": "Tonight",
+        "points": [
+          { "label": "Peak viewers", "previous": 200, "value": 240 },
+          { "label": "Unique chatters", "previous": 105, "value": 126 },
+          { "label": "New followers", "previous": 28, "value": 24 }
+        ]
+      },
+      {
+        "type": "line",
+        "title": "Viewers by time on stream",
+        "points": [
+          { "label": "Start", "value": 72 },
+          { "label": "30 min", "value": 124 },
+          { "label": "1 hr", "value": 180 },
+          { "label": "1.5 hr", "value": 240 },
+          { "label": "2 hr", "value": 203 }
+        ]
+      }
+    ]
+  },
+  "footer": "Sample stream · Peak viewers up 20%",
+  "caption": "Thanks for hanging out with me tonight ♥"
+}

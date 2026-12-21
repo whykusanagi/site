@@ -19,7 +19,8 @@
         "vertical",
         "chopped",
         "closeup",
-        "thirst"
+        "thirst",
+        "report"
       ]
     },
     "seed": {
@@ -104,6 +105,228 @@
       "type": "integer",
       "minimum": -260,
       "maximum": 260
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artwork": {
+          "enum": [
+            "seal",
+            "queen",
+            "catalog"
+          ]
+        },
+        "kicker": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+        },
+        "badge": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 32,
+                "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 16,
+                "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "charts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "horizontal",
+                  "vertical",
+                  "line",
+                  "comparison"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 60,
+                "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+              },
+              "previousLabel": {
+                "type": "string",
+                "maxLength": 14,
+                "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+              },
+              "currentLabel": {
+                "type": "string",
+                "maxLength": 14,
+                "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+                    },
+                    "previous": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 999999999
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": -999999999,
+                      "maximum": 999999999
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 24,
+                      "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            },
+            "required": [
+              "type",
+              "title",
+              "points"
+            ],
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "line"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "points": {
+                  "minItems": 2
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "points": {
+                  "items": {
+                    "properties": {
+                      "value": {
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "comparison"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "previousLabel",
+                    "currentLabel"
+                  ],
+                  "properties": {
+                    "points": {
+                      "items": {
+                        "required": [
+                          "previous"
+                        ],
+                        "properties": {
+                          "value": {
+                            "type": "integer"
+                          },
+                          "detail": false
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "previousLabel": false,
+                    "currentLabel": false,
+                    "points": {
+                      "items": {
+                        "properties": {
+                          "previous": false
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "note": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 60,
+              "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 170,
+              "pattern": "^(?=.*\\S)[^\\r\\n\\t]+$"
+            }
+          },
+          "required": [
+            "title",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "charts"
+      ]
     },
     "raids": {
       "type": "array",
@@ -197,5 +420,126 @@
     "model",
     "layout",
     "seed"
-  ]
+  ],
+  "if": {
+    "properties": {
+      "layout": {
+        "const": "report"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "report",
+      "headline"
+    ],
+    "properties": {
+      "headline": {
+        "pattern": "^[^\\r\\n\\t]*\\S[^\\r\\n\\t]*(?:\\n[^\\r\\n\\t]*\\S[^\\r\\n\\t]*)?$"
+      },
+      "subtitle": {
+        "pattern": "^[^\\r\\n\\t]*$"
+      },
+      "footer": {
+        "pattern": "^[^\\r\\n\\t]*$"
+      },
+      "lines": {
+        "const": ""
+      },
+      "extra": {
+        "const": ""
+      },
+      "recipe": false,
+      "back": false,
+      "raids": false,
+      "gifts": false,
+      "bits": false
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "report": {
+              "required": [
+                "badge"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "subtitle"
+          ],
+          "properties": {
+            "headline": {
+              "pattern": "^[^\\n]+$"
+            },
+            "subtitle": {
+              "pattern": "\\S"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "report": {
+              "required": [
+                "artwork"
+              ],
+              "properties": {
+                "artwork": {
+                  "const": "queen"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "model": {
+              "const": "queen"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "report": {
+              "required": [
+                "artwork"
+              ],
+              "properties": {
+                "artwork": {
+                  "const": "catalog"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "figure": false,
+            "outfit": false,
+            "expression": false,
+            "zoom": {
+              "const": 100
+            },
+            "x": {
+              "const": 0
+            },
+            "y": {
+              "const": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "else": {
+    "properties": {
+      "report": false
+    }
+  }
 }

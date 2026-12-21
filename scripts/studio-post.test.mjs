@@ -111,3 +111,132 @@ test('Post validation reports field-specific correction options', () => {
   assert.throws(() => resolve({ ...example, bits: [{ name: '  ', value: 1 }] }), /bits\[0\].name.*nonblank/);
   assert.throws(() => resolve({ ...example, palette: 'blue' }), /palette.*pink.*cyan/);
 });
+
+const report = read('report');
+const dataCatalog = structuredClone(catalog);
+const reportPack = dataCatalog.models.celeste_milltina;
+reportPack.palettes.pink = {};
+reportPack.handle = '@example';
+const resolveReport = (input) => resolvePost(input, dataCatalog);
+test('Report sample binds metrics, keeps chart order and describes every point on replay', async () => {
+  const api = await import('../tools/thumbnail-generator/studio/api.js');
+  assert.equal(api.postSchema, schema);
+  assert.equal(typeof api.previewPost, 'function');
+  const post = resolveReport(report);
+  assert.equal(post.figure, undefined);
+  assert.deepEqual(
+    post.report.charts.map((chart) => chart.type),
+    ['horizontal', 'vertical', 'line'],
+  );
+  assert.match(post.alt, /480 votes for game night/);
+  for (const chart of report.report.charts) {
+    assert.ok(post.alt.includes(chart.title));
+    for (const { label, value, detail } of chart.points) {
+      assert.ok(post.alt.includes(label + ': ' + value));
+      if (detail) assert.ok(post.alt.includes(detail));
+    }
+  }
+  assert.deepEqual(resolveReport(post), post);
+  const edited = structuredClone(report);
+  edited.report.metrics[0].value = '521';
+  assert.match(resolveReport(edited).alt, /521 votes/);
+  const stale = { ...post, alt: 'My words', revision: '0'.repeat(64) };
+  assert.throws(() => resolveReport(stale), /Load draft/);
+  const opened = openDraft(stale, dataCatalog);
+  assert.equal(opened.previous, stale.revision);
+  assert.equal(opened.post.alt, 'My words');
+  assert.deepEqual(opened.post.report, report.report);
+});
+
+test('Reports support zeroes, signed line values, notes and explicit hosted art', () => {
+  const points = [
+    { label: 'Start', value: -1.25 },
+    { label: 'End', value: 0 },
+  ];
+  const data = {
+    charts: [{ title: 'Change', type: 'line', points }],
+    note: { title: 'Finding', text: 'Recovered.' },
+  };
+  const input = { ...report, headline: 'Delta', report: data };
+  assert.match(resolveReport(input).alt, /Start: -1.25, End: 0. Finding. Recovered\./);
+  const hosted = resolveReport({ ...input, figure: 'c', report: { ...data, artwork: 'catalog' } });
+  assert.equal(hosted.figure, 'c');
+  assert.match(hosted.alt, /Demo.*happy/);
+  assert.deepEqual(resolveReport(hosted), hosted);
+  assert.equal(resolveReport({ ...input, report: { ...data, artwork: 'seal' } }).figure, undefined);
+});
+
+test('Invalid report fields, axes, point counts and ambiguous artwork are rejected', () => {
+  const data = report.report;
+  const bar = data.charts[0];
+  const point = bar.points[0];
+  for (const patch of [
+    { report: undefined },
+    { layout: 'panel' },
+    { headline: '{4} votes' },
+    { headline: 'a\n\nb' },
+    { footer: '@Example' },
+    { subtitle: 'x\ny' },
+    { figure: 'b' },
+    { expression: 'happy' },
+    { x: 10 },
+    { recipe: 'sample' },
+    { lines: 'ignored' },
+    { raids: [] },
+    { extra: 'x' },
+  ])
+    assert.throws(() => resolveReport({ ...report, ...patch }));
+  for (const patch of [
+    { charts: [] },
+    { charts: [...data.charts, bar] },
+    { artwork: 'url' },
+    { note: { title: 'Incomplete' } },
+    { metrics: [] },
+    { metrics: [{ label: ' ', value: '1' }] },
+    { metrics: [{ label: 'Total', value: 3 }] },
+    { metrics: Array(4).fill(data.metrics[0]) },
+    { charts: [{ ...bar, type: 'line', points: [point] }] },
+    { charts: [{ ...bar, points: Array(9).fill(point) }] },
+    { charts: [{ ...bar, type: 'pie' }] },
+    ...[NaN, Infinity, -1, '12', null, 1e10].map((value) => ({
+      charts: [{ ...bar, points: [{ ...point, value }] }],
+    })),
+    { charts: [{ ...bar, points: [{ ...point, url: 'https://example.org' }] }] },
+  ])
+    assert.throws(() => resolveReport({ ...report, report: { ...data, ...patch } }));
+});
+
+const night = read('night');
+test('End-of-night report preserves paired counts and describes signed changes', () => {
+  const draft = resolveReport(night);
+  assert.match(draft.alt, /Last time to Tonight.*Peak viewers 200 to 240 \(\+40\)/);
+  assert.match(draft.alt, /New followers 28 to 24 \(-4\)/);
+  assert.match(draft.alt, /\+20%/);
+  assert.deepEqual(resolveReport(draft), draft);
+  const zero = structuredClone(night);
+  zero.report.charts[0].points = [{ label: 'Raids', previous: 0, value: 0 }];
+  assert.match(resolveReport(zero).alt, /Raids 0 to 0 \(0\)/);
+});
+
+test('Comparisons reject missing periods, mismatched columns and unreliable count inputs', () => {
+  const chart = night.report.charts[0];
+  const point = chart.points[0];
+  for (const changes of [
+    { previousLabel: undefined },
+    { currentLabel: chart.previousLabel },
+    { type: 'horizontal' },
+    ...[
+      { previous: undefined },
+      { previous: -2 },
+      { value: 1.2 },
+      { previous: 2.5 },
+      { detail: 'extra' },
+      { value: -1 },
+    ].map((patch) => ({ points: [{ ...point, ...patch }] })),
+  ])
+    assert.throws(() =>
+      resolveReport({ ...night, report: { ...night.report, charts: [{ ...chart, ...changes }] } }),
+    );
+  assert.throws(() => resolveReport({ ...night, headline: 'Two\nlines' }), /badge/);
+  assert.throws(() => resolveReport({ ...night, subtitle: '' }), /badge/);
+});

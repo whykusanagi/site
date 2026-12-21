@@ -1,5 +1,5 @@
 export const models = { queen: 'celeste_milltina', princess: 'princess_celeste_chiffon' };
-export const layouts = ['thanks', 'panel', 'stack', 'vertical', 'chopped', 'closeup', 'thirst'];
+export const layouts = ['thanks', 'panel', 'stack', 'vertical', 'chopped', 'closeup', 'thirst', 'report'];
 export const sections = ['raids', 'gifts', 'bits'];
 const str = (maxLength) => ({ type: 'string', maxLength });
 const int = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
@@ -21,6 +21,70 @@ const rows = (n) => ({
     ['name', 'value'],
   ),
 });
+const label = (n) => ({ ...str(n), pattern: '^(?=.*\\S)[^\\r\\n\\t]+$' });
+const series = (items, minItems, maxItems) => ({ type: 'array', items, minItems, maxItems });
+const amount = { type: 'number', minimum: 0, maximum: 999999999 };
+const pair = ['label', 'value'];
+const chart = object(
+  {
+    type: { enum: ['horizontal', 'vertical', 'line', 'comparison'] },
+    title: label(60),
+    previousLabel: label(14),
+    currentLabel: label(14),
+    points: series(
+      object(
+        {
+          label: label(32),
+          previous: int(0, amount.maximum),
+          value: { ...amount, minimum: -amount.maximum },
+          detail: label(24),
+        },
+        pair,
+      ),
+      1,
+      8,
+    ),
+  },
+  ['type', 'title', 'points'],
+);
+chart.if = { properties: { type: { const: 'line' } } };
+chart.then = { properties: { points: { minItems: 2 } } };
+chart.else = { properties: { points: { items: { properties: { value: { minimum: 0 } } } } } };
+chart.allOf = [
+  {
+    if: { properties: { type: { const: 'comparison' } } },
+    then: {
+      required: ['previousLabel', 'currentLabel'],
+      properties: {
+        points: {
+          items: {
+            required: ['previous'],
+            properties: { value: { type: 'integer' }, detail: false },
+          },
+        },
+      },
+    },
+    else: {
+      properties: {
+        previousLabel: false,
+        currentLabel: false,
+        points: { items: { properties: { previous: false } } },
+      },
+    },
+  },
+];
+const report = object(
+  {
+    artwork: { enum: ['seal', 'queen', 'catalog'] },
+    kicker: label(40),
+    date: label(24),
+    badge: label(10),
+    metrics: series(object({ label: label(32), value: label(16) }, pair), 1, 3),
+    charts: series(chart, 1, 3),
+    note: object({ title: label(60), text: label(170) }, ['title', 'text']),
+  },
+  ['charts'],
+);
 export const schema = object(
   {
     version: { const: 'studio-post/1' },
@@ -44,12 +108,59 @@ export const schema = object(
     zoom: int(60, 150),
     x: int(-260, 260),
     y: int(-260, 260),
+    report,
     raids: rows(0),
     gifts: rows(1),
     bits: rows(1),
   },
   ['version', 'model', 'layout', 'seed'],
 );
+schema.if = { properties: { layout: { const: 'report' } } };
+schema.then = {
+  required: ['report', 'headline'],
+  properties: {
+    headline: { pattern: '^[^\\r\\n\\t]*\\S[^\\r\\n\\t]*(?:\\n[^\\r\\n\\t]*\\S[^\\r\\n\\t]*)?$' },
+    subtitle: { pattern: '^[^\\r\\n\\t]*$' },
+    footer: { pattern: '^[^\\r\\n\\t]*$' },
+    lines: { const: '' },
+    extra: { const: '' },
+    recipe: false,
+    back: false,
+    raids: false,
+    gifts: false,
+    bits: false,
+  },
+  allOf: [
+    {
+      if: { properties: { report: { required: ['badge'] } } },
+      then: {
+        required: ['subtitle'],
+        properties: { headline: { pattern: '^[^\\n]+$' }, subtitle: { pattern: '\\S' } },
+      },
+    },
+    {
+      if: { properties: { report: { required: ['artwork'], properties: { artwork: { const: 'queen' } } } } },
+      then: { properties: { model: { const: 'queen' } } },
+    },
+    {
+      if: {
+        properties: { report: { required: ['artwork'], properties: { artwork: { const: 'catalog' } } } },
+      },
+      else: {
+        properties: {
+          figure: false,
+          outfit: false,
+          expression: false,
+          zoom: { const: 100 },
+          x: { const: 0 },
+          y: { const: 0 },
+        },
+      },
+    },
+  ],
+};
+schema.else = { properties: { report: false } };
+
 function validate(v, s, path = 'post') {
   const fail = () => {
     throw Error('Invalid ' + path + '. Check posts/schema.json.');
@@ -62,14 +173,17 @@ function validate(v, s, path = 'post') {
     if (!v || typeof v !== 'object' || Array.isArray(v)) fail();
     for (const key of s.required) if (!Object.hasOwn(v, key)) throw Error('Missing ' + path + '.' + key);
     for (const [k, value] of Object.entries(v)) {
-      if (!Object.hasOwn(s.properties, k)) throw Error('Unknown field in ' + path);
+      if (!Object.hasOwn(s.properties, k)) throw Error('Unknown field ' + path + '.' + k);
       validate(value, s.properties[k], path + '.' + k);
     }
   }
   if (s.type === 'array') {
-    if (!Array.isArray(v) || v.length > s.maxItems) fail();
+    if (!Array.isArray(v) || v.length < (s.minItems ?? 0) || v.length > s.maxItems)
+      throw Error(path + ' needs ' + (s.minItems ?? 0) + ' to ' + s.maxItems + ' items.');
     v.forEach((item, i) => validate(item, s.items, path + '[' + i + ']'));
   }
+  if (s.type === 'number' && (!Number.isFinite(v) || v < s.minimum || v > s.maximum))
+    throw Error(path + ' must be a number from ' + s.minimum + ' to ' + s.maximum + '.');
   if (s.type === 'integer' && (!Number.isInteger(v) || v < s.minimum || v > s.maximum))
     throw Error(
       path +
@@ -103,7 +217,57 @@ export function defaults(recipe, layout) {
     y: 0,
   };
 }
+// Let the headline reuse a displayed metric without copying its number.
+export function reportHeadline({ headline, report }) {
+  return headline.replace(/\{(\d+)\}/g, (_, index) => {
+    const metric = report.metrics?.[Number(index) - 1];
+    if (!metric) throw Error('Headline refers to missing metric ' + index + '.');
+    return metric.value;
+  });
+}
+
+export function changeLabel({ previous, value }) {
+  const delta = value - previous;
+  return delta > 0 ? '+' + delta : String(delta);
+}
+
 export function describe(post, pack, f, includePanel = true) {
+  if (post.layout === 'report') {
+    const { kicker, date, metrics, charts, note, artwork } = post.report;
+    const list = (rows) =>
+      rows
+        ?.map(({ label, value, detail }) => label + ': ' + value + (detail ? ' (' + detail + ')' : ''))
+        .join(', ');
+    return [
+      kicker,
+      date,
+      reportHeadline(post).replaceAll('\n', ' '),
+      post.subtitle,
+      post.report.badge,
+      list(metrics),
+      ...charts.map(({ type, title, points, previousLabel, currentLabel }) =>
+        type === 'comparison'
+          ? title +
+            ', ' +
+            previousLabel +
+            ' to ' +
+            currentLabel +
+            ': ' +
+            points
+              .map((p) => p.label + ' ' + p.previous + ' to ' + p.value + ' (' + changeLabel(p) + ')')
+              .join(', ')
+          : title + ': ' + list(points),
+      ),
+      note?.title,
+      note?.text,
+      post.footer,
+      artwork === 'queen' && 'Celeste in front of the Abyss seal',
+      artwork === 'catalog' && pack.name + ' (' + (f.pose_name || f.pose) + ', ' + f.face + ')',
+    ]
+      .filter(Boolean)
+      .join('. ')
+      .replace(/([.!?])\. /g, '$1 ');
+  }
   const recipe = pack.posts.find((r) => r.id === post.recipe);
   const base = defaults(recipe, post.layout);
   if (recipe?.alt) {
@@ -162,6 +326,60 @@ export function resolvePost(input, { revision, models: packages }, preview = fal
   const pack = packages[models[input.model]],
     t = input.layout;
   if (!pack) throw Error('Unavailable model');
+  if (t === 'report') {
+    const data = input.report;
+    if (!data) throw Error('Add post.report with at least one chart.');
+    if (data.badge && (!input.subtitle?.trim() || input.headline?.includes('\n')))
+      throw Error('A report badge needs a one-line headline and a subtitle.');
+    data.charts.forEach(({ type, points, previousLabel, currentLabel }, i) => {
+      const path = 'post.report.charts[' + i + '].points';
+      if (type === 'comparison') {
+        if (!previousLabel || !currentLabel || previousLabel.trim() === currentLabel.trim())
+          throw Error('Chart ' + (i + 1) + ' needs distinct previousLabel and currentLabel.');
+        points.forEach((point, j) => {
+          if (point.previous === undefined || !Number.isInteger(point.value) || point.detail !== undefined)
+            throw Error(path + '[' + j + '] needs integer previous and value counts without detail.');
+        });
+      } else if (previousLabel || currentLabel || points.some((p) => p.previous !== undefined))
+        throw Error('Use the comparison chart for previous counts and period labels.');
+      if (type === 'line' && points.length < 2) throw Error(path + ' needs at least two line points.');
+      if (type !== 'line' && points.some((p) => p.value < 0))
+        throw Error(path + ' needs nonnegative bar values.');
+    });
+    if (
+      input.lines ||
+      input.extra ||
+      ['recipe', 'back', ...sections].some((key) => Object.hasOwn(input, key))
+    )
+      throw Error('Use report fields for this layout. Remove recipes, panels, second poses and supporters.');
+    if (pack.handle && input.footer?.toLowerCase().includes(pack.handle.toLowerCase()))
+      throw Error('The handle is automatic. Use the footer for a source.');
+    if (
+      !input.headline ||
+      input.headline.split('\n').length > 2 ||
+      input.headline.split('\n').some((line) => !line.trim()) ||
+      /[\r\t]/.test(input.headline) ||
+      /[\r\n\t]/.test((input.subtitle || '') + (input.footer || ''))
+    )
+      throw Error('Use one or two headline lines and single-line subtitle and footer fields.');
+    reportHeadline(input);
+    if (data.artwork === 'queen' && input.model !== 'queen')
+      throw Error('The built-in Queen portrait requires model queen.');
+    if (data.artwork !== 'catalog') {
+      if (
+        ['figure', 'outfit', 'expression'].some((key) => Object.hasOwn(input, key)) ||
+        input.x ||
+        input.y ||
+        (input.zoom !== undefined && input.zoom !== 100)
+      )
+        throw Error('Set report.artwork to catalog to select or frame artwork.');
+      const post = { ...defaults(null, t), palette: 'pink', ...input, revision };
+      if (!Object.hasOwn(pack.palettes, post.palette)) throw Error('Unknown palette');
+      post.alt ||= describe(post, pack);
+      validate(post, schema);
+      return post;
+    }
+  } else if (input.report) throw Error('Report data requires the report layout.');
   if (input.outfit !== undefined && pack.wardrobe && !Object.hasOwn(pack.wardrobe, input.outfit)) {
     const aliases = Object.entries(pack.wardrobe).filter(
       ([, entry]) =>
@@ -201,7 +419,7 @@ export function resolvePost(input, { revision, models: packages }, preview = fal
   if (!f) throw Error('No matching figure. Check model, outfit, expression and ID.');
   const post = {
     ...defaults(recipe, t),
-    palette: recipe?.palette || 'purple',
+    palette: recipe?.palette || (t === 'report' ? 'pink' : 'purple'),
     ...input,
     revision,
     figure: f.id,
@@ -219,11 +437,11 @@ export function resolvePost(input, { revision, models: packages }, preview = fal
     if (post.lines || post.extra) throw Error('Use supporter rows for the thanks layout');
   }
   if (!post.headline.trim()) throw Error('Supply a headline or a complete starting recipe');
-  if (post.headline.split('\n').length > (t === 'thanks' ? 2 : t === 'stack' ? 5 : 1))
+  if (post.headline.split('\n').length > (t === 'thanks' || t === 'report' ? 2 : t === 'stack' ? 5 : 1))
     throw Error('Too many headline lines');
   if (
     post.lines.split('\n').filter(Boolean).length >
-    { thanks: 0, chopped: 0, panel: 18, vertical: 12, stack: 6, thirst: 8, closeup: 15 }[t]
+    { thanks: 0, report: 0, chopped: 0, panel: 18, vertical: 12, stack: 6, thirst: 8, closeup: 15 }[t]
   )
     throw Error('Too many panel lines for this layout');
   if (t === 'closeup' && Array.from(post.extra).length > 12) throw Error('Shorten the vertical accent');
