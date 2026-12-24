@@ -31,7 +31,7 @@
     "csv-parse": "7.0.3",
     "esbuild": "0.28.2",
     "playwright": "1.66.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "wrangler": "^4.176.0"
   },
   "engines": {
