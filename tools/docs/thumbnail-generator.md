@@ -9,6 +9,15 @@ use **Import JSON** to load the saved schedule.
 The [automation guide](https://whykusanagi.xyz/tools/thumbnail-generator/studio/contract.txt)
 includes the current schedule format, image requirements and a working export example.
 
+## Kuroki artwork
+
+In **Hero library**, set **Filter collection** to **Kuroki**. Pick an outfit
+and choose **full** for a full-length shot or **bust** for a portrait.
+
+In **Posts**, choose **Kuroki** under **Character**, then select an outfit and
+pose. For a data report, choose **Custom portrait from library** under
+**Header artwork** first. Kuroki uses custom layouts without a starting recipe.
+
 ## Data reports
 
 Open **Posts → Data report** for a 4:5 graphic. Choose the seal, the Studio

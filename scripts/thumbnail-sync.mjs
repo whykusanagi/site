@@ -2,6 +2,7 @@
 // Keep state outside the website. Only validated image bytes and catalog data go to R2.
 import { createHash } from 'node:crypto';
 import { readWardrobe } from './studio-wardrobe.mjs';
+import { retainThumbnails } from './studio-supplements.mjs';
 import { studioStorage } from './studio-storage.mjs';
 import { homedir } from 'node:os';
 import { constants } from 'node:fs';
@@ -227,6 +228,7 @@ for (let i = 0; i < rows.length; i += 16) {
 }
 await flush();
 await Promise.all(inflight);
+if (mode === 'publish' || mode === 'plan') await retainThumbnails(previous, object, manifest);
 console.log({ mode, entries: manifest.length, distinct: seen.size, changed, previews });
 if (mode === 'publish' || mode === 'plan') {
   if (mode === 'plan') {

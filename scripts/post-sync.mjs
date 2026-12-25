@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { readWardrobe } from './studio-wardrobe.mjs';
+import { retainPosts } from './studio-supplements.mjs';
 import { studioStorage } from './studio-storage.mjs';
 
 const [mode, root] = process.argv.slice(2);
@@ -150,6 +151,7 @@ for (const model of ['celeste_milltina', 'princess_celeste_chiffon']) {
 await flush();
 for (const [key, digest] of sources)
   if (hash(await read(key)) !== digest) throw Error('Export changed during sync');
+if (publish) await retainPosts(previous, object, models, refs);
 const catalog = Buffer.from(JSON.stringify(models)),
   revision = hash(catalog);
 if (publish) {
