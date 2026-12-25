@@ -5,7 +5,7 @@ import { expressionLabel } from '../labels.js';
 import { verifySession } from '../session.js';
 import { totals } from './render.js';
 import { postCatalog, imageURL, compose, renderPost } from './api.js';
-import { models, defaults, openDraft, resolvePost, sections, describe } from './contract.js';
+import { models, thanksFigures, defaults, openDraft, resolvePost, sections, describe } from './contract.js';
 const $ = (s) => document.getElementById(s),
   value = (k) => $(k).value,
   set = (k, v) => ($(k).value = v);
@@ -17,6 +17,7 @@ try {
   throw e;
 }
 const packages = catalog.models;
+if (packages[models.kuroki]?.figures.length) $('model').add(new Option('Kuroki', models.kuroki));
 const canvas = document.querySelector('canvas'),
   out = canvas.getContext('2d');
 const editor = reportEditor(refresh);
@@ -278,9 +279,7 @@ function loadRecipe() {
   if (altCustom) set('alt', copy.alt);
   $('compare').hidden = !recipe;
   const id = thanks
-    ? value('model') === models.queen
-      ? 'a30/shot_4'
-      : 'p22/shot_6'
+    ? thanksFigures[value('model')]
     : recipe?.figures.find((f) => f.role === 'front')?.figure;
   const f = getFig(id) || pack.figures.find((f) => f.review === 'usable' && !f.xrisk) || pack.figures[0];
   set('outfit', f.outfit);

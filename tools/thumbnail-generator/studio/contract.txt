@@ -79,9 +79,19 @@ For announcements and other 4:5 graphics use an existing recipe or custom copy.
     "lines":"New chapter\nChat picks the route","footer":"Community vote"
   }
 
-In catalog.json, posts.models.celeste_milltina is queen and
-posts.models.princess_celeste_chiffon is princess. In a browser use
-await api.postCatalog() for the posts section. Choose a posts[].id as
+Read catalog.json or call await api.postCatalog() for the posts section.
+Use the model ID on the left in drafts and look up figures on the right.
+
+  queen      posts.models.celeste_milltina
+  princess   posts.models.princess_celeste_chiffon
+  kuroki     posts.models.kuroki
+
+Kuroki has full-length and portrait cutouts. For a custom layout, omit
+recipe and choose a figures[].id from the catalog. For example, to use a
+portrait on a chart, set model to "kuroki", report.artwork to "catalog"
+and figure to a portrait ID. Keep the rest of the report fields.
+
+For a collection with starting recipes, choose a posts[].id as
 recipe with its matching template as layout. Skip handwritten references
 and recipes with missing palettes. Inspect figures[].id, outfits, face,
 pose_name, review and xrisk. Pass figure for a specific pose, or use exact
@@ -248,10 +258,12 @@ Base URL: https://whykusanagi.xyz/tools/thumbnail-generator/studio/api/
   contract                 Version, filter fields, resolved week schema
   catalog                  Revision, counts and valid filter values
   search?model=queen&vibe=smug&crop=bust&limit=6
+  search?model=kuroki&crop=full&limit=7
+  search?model=kuroki&crop=bust&limit=7
   preview/{id}             Small WebP for visual shortlisting
   original/{id}            Full image for final rendering
 
-Use clip-smile-1 and clip-smile-2 for both thumbnail collections. The older
+Use clip-smile-1 and clip-smile-2 for Queen and Princess. The older
 clip-smile1 and clip-smile2 inputs also work. For raw index or manifest rows
 apply catalog.expressionAliases to the expression ID. Post filters use
 the figure's exact face ID. Do not infer a matching pose from a label.
@@ -303,7 +315,7 @@ contact sheet private for owner review. Only the owner posts the final images.
 Quick test with a local still
 -----------------------------
 1. Open the Studio in desktop Chrome. Export the sample week as a baseline.
-2. Open a card, then Hero library. Choose Queen, Princess or Commissioned art
+2. Open a card, then Hero library. Choose a collection
    and add approved PNG, WebP or JPEG stills (at most 40 MiB and 50 MP each).
    Outfit__Pose__Expression.png makes the image searchable. Use the existing
    Unity workflow to choose the expression before importing the finished still.

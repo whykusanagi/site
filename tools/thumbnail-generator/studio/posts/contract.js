@@ -1,4 +1,5 @@
-export const models = { queen: 'celeste_milltina', princess: 'princess_celeste_chiffon' };
+export const models = { queen: 'celeste_milltina', princess: 'princess_celeste_chiffon', kuroki: 'kuroki' };
+export const thanksFigures = { [models.queen]: 'a30/shot_4', [models.princess]: 'p22/shot_6' };
 export const layouts = ['thanks', 'panel', 'stack', 'vertical', 'chopped', 'closeup', 'thirst', 'report'];
 export const sections = ['raids', 'gifts', 'bits'];
 const str = (maxLength) => ({ type: 'string', maxLength });
@@ -413,7 +414,7 @@ export function resolvePost(input, { revision, models: packages }, preview = fal
   );
   const fallback =
     t === 'thanks' && !input.outfit && !input.expression && requested == null
-      ? pool.find((f) => f.id === (input.model === 'queen' ? 'a30/shot_4' : 'p22/shot_6'))
+      ? pool.find((f) => f.id === thanksFigures[models[input.model]])
       : null;
   const f = fallback || pool[input.seed % pool.length];
   if (!f) throw Error('No matching figure. Check model, outfit, expression and ID.');

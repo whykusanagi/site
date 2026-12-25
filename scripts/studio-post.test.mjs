@@ -240,3 +240,21 @@ test('Comparisons reject missing periods, mismatched columns and unreliable coun
   assert.throws(() => resolveReport({ ...night, headline: 'Two\nlines' }), /badge/);
   assert.throws(() => resolveReport({ ...night, subtitle: '' }), /badge/);
 });
+
+test('Kuroki supports custom posts without recipes and never substitutes another model', () => {
+  const input = { ...example, model: 'kuroki', figure: 'a' };
+  const all = {
+    ...catalog,
+    models: { ...catalog.models, kuroki: { ...pack, name: 'Kuroki', posts: [] } },
+  };
+  assert.throws(() => resolve(input), /Unavailable model/);
+  const post = resolvePost(input, all);
+  assert.match(post.alt, /^Kuroki in gown/);
+  assert.deepEqual(resolvePost(post, all), post);
+  assert.throws(() => resolvePost({ ...input, recipe: 'sample' }, all), /Unknown model or recipe/);
+  const report = read('report');
+  const custom = { ...report, model: 'kuroki', palette: 'purple', figure: 'b' };
+  assert.throws(() => resolvePost(custom, all), /requires model queen/);
+  custom.report.artwork = 'catalog';
+  assert.match(resolvePost(custom, all).alt, /Kuroki/);
+});
