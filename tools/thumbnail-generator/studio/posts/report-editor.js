@@ -20,6 +20,7 @@ function button(text, title, click) {
 
 export function reportEditor(refresh) {
   let charts, metrics, selected;
+  $('reportStyle').onchange = refresh;
   function rows(root, list, spec, name, redraw) {
     const head = document.createElement('div');
     head.className = 'section-head';
@@ -165,6 +166,7 @@ export function reportEditor(refresh) {
       selected = 0;
       charts = structuredClone(data.charts);
       metrics = structuredClone(data.metrics || []);
+      $('reportStyle').value = data.style || '';
       $('artwork').value = data.artwork || 'seal';
       $('date').value = data.date || '';
       $('badge').value = data.badge || '';
@@ -178,6 +180,7 @@ export function reportEditor(refresh) {
     read() {
       // Preserve in-progress fields when switching types, but only export visible columns.
       const result = { artwork: $('artwork').value, charts: structuredClone(charts) };
+      if ($('reportStyle').value) result.style = $('reportStyle').value;
       for (const chart of result.charts) {
         if (chart.type === 'comparison') {
           for (const p of chart.points) delete p.detail;

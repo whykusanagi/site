@@ -31,7 +31,7 @@
         <div class="brand"><span>Thumbnail </span>Studio</div>
         <nav class="tabs" aria-label="Workspace">
           <a href="#week" id="weekTab">Week</a><a href="#editor" id="editorTab">Editor</a
-          ><a href="posts/">Posts</a><a href="#agent" id="agentTab">Automation</a>
+          ><a href="#graphics" id="graphicsTab">Graphics</a><a href="posts/">Posts</a><a href="#agent" id="agentTab">Automation</a>
         </nav>
         <div class="actions">
           <button id="import" disabled><i data-icon="in"></i> Import JSON</button
@@ -62,6 +62,41 @@
           <span>1920 × 1080 &nbsp; / &nbsp; JPEG</span>
         </div>
         <div id="gallery"></div>
+      </section>
+      <section id="graphics" hidden>
+        <div class="line">
+          <h2>Single graphic</h2>
+          <div class="actions">
+            <button id="graphicOpen">Load JSON</button>
+            <input type="file" id="graphicFile" accept=".json" hidden />
+            <button id="graphicSave" disabled>Save JSON</button>
+            <button id="graphicZip" disabled>Draft ZIP</button>
+            <button id="graphicPng" class="primary" disabled>Export PNG</button>
+          </div>
+        </div>
+        <div class="workspace">
+          <div class="stage">
+            <div class="line"><h2 id="graphicSize">Preview</h2><button id="graphicZoom" aria-pressed="false">Feed size</button></div>
+            <div id="graphicPreview"></div>
+            <p role="status" id="graphicStatus"></p>
+          </div>
+          <aside>
+            <label>Format<select id="graphicFormat">
+              <option value="thumbnail">YouTube thumbnail</option>
+              <option value="guide">X · Four-step guide</option>
+              <option value="yap">YAP · Article card</option>
+              <option value="discord">Discord · Server banner</option>
+            </select></label>
+            <p class="graphic-help" id="graphicHelp"></p>
+            <div id="graphicFields"></div>
+            <details>
+              <summary>Edit draft JSON</summary>
+              <textarea id="graphicJson" aria-label="Graphic JSON" rows="16" spellcheck="false"></textarea>
+              <button id="graphicApply">Apply changes</button>
+            </details>
+            <a class="button" href="posts/#comparison">X · Paired bar charts ↗</a>
+          </aside>
+        </div>
       </section>
       <section id="editor" hidden>
         <div class="line"><button id="back">← &nbsp; Back to week</button><span id="slot"></span></div>
@@ -149,6 +184,8 @@
             <h2>Social posts</h2>
             <p>Create a thank-you card, announcement or data report with metrics, bars and line charts. The ZIP includes the image, caption, alt text and editable JSON.</p>
             <a class="button" href="posts/">Open Post Studio ↗</a>
+            <a class="button" href="#graphics">Single image and guide templates ↗</a>
+            <a class="button" href="posts/#comparison">Two comparison charts ↗</a>
             <a class="button" href="posts/#report">Create data report ↗</a>
             <a class="button" href="posts/#night">End-of-night charts ↗</a>
             <a class="button" href="posts/night.json" download>Sample night recap ↓</a>

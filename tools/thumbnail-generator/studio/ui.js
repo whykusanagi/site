@@ -1,3 +1,4 @@
+import { setupGraphics } from './graphic-ui.js';
 import { setupLibrary, updateLibrary } from './library-ui.js';
 import { library, isLocal, defaultFraming, builtins } from './heroes.js';
 import { theme, inkFor } from './branding.js';
@@ -295,19 +296,24 @@ $('#apply').onclick = async () => {
     $('#apply').disabled = false;
   }
 };
+const showGraphics = setupGraphics(save);
 function route() {
   if (!cache.size) return;
   ++version;
   say('');
   $('#error').textContent = '';
   $('#export').disabled = [...cache.values()].some((img) => !!img.fitIssue);
-  let key = ['week', 'editor', 'agent'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'week';
-  for (const id of ['week', 'editor', 'agent']) {
+  let key = ['week', 'editor', 'graphics', 'agent'].includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : 'week';
+  for (const id of ['week', 'editor', 'graphics', 'agent']) {
     $('#' + id).hidden = id !== key;
     if (id === key) $('#' + id + 'Tab').setAttribute('aria-current', 'page');
     else $('#' + id + 'Tab').removeAttribute('aria-current');
   }
-  if (key === 'editor') edit();
+  $('.studio-bar > .actions').hidden = key === 'graphics';
+  if (key === 'graphics') showGraphics();
+  else if (key === 'editor') edit();
   else if (key === 'agent') $('#manifest').textContent = JSON.stringify(w, null, 2);
   else overview();
   window.scrollTo(0, 0);

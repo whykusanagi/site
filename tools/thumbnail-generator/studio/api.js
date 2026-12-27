@@ -22,6 +22,8 @@ export async function renderWeek(manifest, files = []) {
 }
 
 export { postCatalog, renderPost } from './posts/api.js';
+export { studioCapabilities as postCapabilities, graphicSchema } from './graphic-contract.js';
+export { previewGraphic } from './graphics.js';
 export { resolvePost, schema as postSchema } from './posts/contract.js';
 
 // Strict preview uses the same pinned assets and fit checks as export.
@@ -34,7 +36,8 @@ export async function previewPost(input) {
 // Automation always provides its own history. A browser's favorites and
 // recent selections must not affect an agent replay.
 export async function renderDraft(input, { recentIds = [], files = [] } = {}) {
+  if (input?.version === 'studio-graphic/1') return (await import('./graphics.js')).renderGraphic(input);
   if (input?.version === 'studio-post/1') return (await import('./posts/api.js')).renderPost(input);
   if (input?.version === 'thumbnail-week/1') return renderWeek(await resolveWeek(input, recentIds), files);
-  throw Error('Expected thumbnail-week/1 or studio-post/1');
+  throw Error('Expected thumbnail-week/1, studio-post/1 or studio-graphic/1');
 }

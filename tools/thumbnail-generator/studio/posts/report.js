@@ -33,7 +33,21 @@ async function asset(path) {
   return assets.get(path);
 }
 
-export async function renderReport(post, pack, figure, art) {
+export function renderReport(post, pack, figure, art) {
+  return renderFrame(post, pack, figure, art);
+}
+
+export function guideFrame({ portrait, seed, kicker }, handle) {
+  return renderFrame(
+    { seed, palette: 'pink', report: { artwork: portrait, kicker } },
+    { handle },
+    null,
+    null,
+    true,
+  );
+}
+
+async function renderFrame(post, pack, figure, art, headerOnly = false) {
   const { charts, metrics, note, kicker, date, badge } = post.report;
   const queen = post.report.artwork === 'queen';
   const [seal, mark] = await Promise.all([
@@ -97,6 +111,104 @@ export async function renderReport(post, pack, figure, art) {
     c.restore();
   }
 
+  if (post.report.style === 'compact') {
+    const muted = '#c9bde0';
+    rect(0, 0, width, height, '#100e1b');
+    rect(0, 0, width, 293, gradient(0, 0, width, 0, '#1b1129', '#472451'));
+    const stars = createFrameClock({ seed: post.seed }).rngAt('report');
+    for (let i = 0; i < 76; i++) rect(615 + stars() * 465, stars() * 291, 2, 2, paper + '80');
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, width, 292);
+    c.clip();
+    c.globalCompositeOperation = 'screen';
+    c.globalAlpha = 0.6;
+    c.drawImage(seal, 664, -66, 450, 450);
+    c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = 1;
+    c.drawImage(mark, 697, 15, 397, (397 * mark.height) / mark.width);
+    c.restore();
+    rect(540, 0, 232, 292, gradient(540, 0, 772, 0, '#2e193b', '#2e193b00'));
+    star(64, 47, 14);
+    star(727, 68, 10);
+    star(1030, 226, 12);
+    text(
+      [kicker, date].filter(Boolean).join('   /   ').toUpperCase(),
+      94,
+      48,
+      604,
+      27,
+      gold,
+      'series or date',
+      'left',
+      mono,
+      'normal',
+    );
+    text(post.headline, 48, 133, 663, 88, paper, 'headline', 'left', serif, 'bold', 51);
+    text(post.subtitle, 54, 231, 460, 41, accent, 'subtitle', 'left', serif, 'italic', 28);
+    c.beginPath();
+    c.roundRect(517, 198, 177, 61, 30);
+    c.fillStyle = '#ff91bc';
+    c.fill();
+    text(badge, 605, 230, 165, 36, '#260d21', 'badge', 'center');
+    rect(0, 292, width, 3, gradient(0, 0, width, 0, brand.purple, accent));
+
+    // Split the available row space in proportion to the number of observations.
+    const [first, second] = charts.map((chart) => chart.points.length);
+    const split = 396 + Math.round(772 / (first + second) - 1) * first;
+    rect(50, split, 980, 2, '#57456c');
+    charts.forEach(({ title, previousLabel, currentLabel, points }, index) => {
+      const top = index ? split + 101 : 396;
+      const rowHeight = ((index ? 1269 : split) - top) / points.length;
+      const field = 'chart ' + (index + 1);
+      text(title, 49, top - 43, 540, 46, paper, field + ' title', 'left', serif, 'bold', 30);
+      for (const [name, x, col] of [
+        [previousLabel, 742, '#b4a2e8'],
+        [currentLabel, 881, accent],
+        ['Change', 1031, muted],
+      ])
+        text(name, x, top - 40, 125, 29, col, field + ' heading', 'right');
+      rect(50, top, 980, 2, '#564267');
+      c.font = 'bold 32px ' + sans;
+      const start = points.some((p) => c.measureText(p.label).width > 314) ? 440 : 382;
+      const high = Math.max(1, ...points.flatMap((p) => [p.previous, p.value]));
+      const fill = gradient(start, 0, 614, 0, brand.magenta2, accent);
+      points.forEach((p, i) => {
+        const mid = top + rowHeight * (i + 0.5);
+        if (i) rect(50, top + i * rowHeight, 980, 1, '#392e4c');
+        text(p.label, 51, mid + 1, start - 68, 32, paper, field + ' label');
+        if (p.previous) rect(start, mid - 17, ((614 - start) * p.previous) / high, 14, '#9c88d3');
+        if (p.value) rect(start, mid + 4, ((614 - start) * p.value) / high, 14, fill);
+        text(
+          String(p.previous),
+          742,
+          mid + 2,
+          116,
+          36,
+          '#b4a2e8',
+          field + ' previous',
+          'right',
+          sans,
+          'normal',
+        );
+        text(String(p.value), 881, mid + 2, 116, 39, accent, field + ' current', 'right');
+        text(
+          changeLabel(p).replace('-', '−'),
+          1031,
+          mid + 2,
+          135,
+          34,
+          p.previous === p.value ? muted : paper,
+          field + ' change',
+          'right',
+        );
+      });
+    });
+    rect(50, 1270, 980, 2, gradient(50, 0, 1030, 0, brand.purple, accent));
+    text(post.footer, 50, 1311, 690, 27, muted, 'source', 'left', sans, 'normal');
+    text(pack.handle, 1030, 1311, 310, 32, accent, 'handle', 'right', serif);
+    return { canvas, issues, faces };
+  }
   rect(0, 0, width, height, gradient(0, 0, width, height, '#21132f', ink));
   const halo = c.createRadialGradient(883, 137, 0, 883, 137, 540);
   halo.addColorStop(0, brand.magenta2 + '66');
@@ -146,6 +258,10 @@ export async function renderReport(post, pack, figure, art) {
   if (!art) star(1031, 240, 14);
   const stamp = [kicker, date].filter(Boolean).join('   /   ').toUpperCase();
   text(stamp, 94, 49, 610, 24, gold, 'the series or date', 'left', mono, 'normal', 20);
+  if (headerOnly) {
+    text(pack.handle, right, 1314, 260, 31, accent, 'the handle', 'right', serif, 'bold');
+    return { canvas, issues, faces };
+  }
   const title = reportHeadline(post).split('\n');
   title.forEach((line, i) =>
     text(

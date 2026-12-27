@@ -1,9 +1,114 @@
-Content Studio | thumbnail-week/1 + studio-post/1
-==================================
+Content Studio | studio-graphic/1 + studio-post/1 + thumbnail-week/1
+====================================================================
 
-Make drafts from a confirmed schedule, supplied stream results or approved copy.
-Return the private ZIP and a short visual review. Do not publish, upload the source art,
-change the calendar, create a recurring job or render a 3D model.
+Make private drafts from approved copy and data. Keep the source JSON,
+render, inspect at feed size and return the files for review. Never publish,
+schedule, upload source art or invent missing copy, dates, counts or IDs.
+
+Choose an output before searching for artwork
+---------------------------------------------
+Use the site checkout with Node 22 or newer. Discovery needs no session,
+browser or installed packages. The catalog lists artwork and optional recipes.
+Supported layouts exist even if the catalog contains no matching recipe.
+
+  npm run --silent studio:draft -- --capabilities
+  npm run --silent studio:draft -- --graphic-schema
+  npm run --silent studio:draft -- --example guide
+
+Task                               version            layout       pixels       --example
+X · paired breakdowns              studio-post/1      report       1080x1350    comparison
+X · four-step how-to               studio-graphic/1   guide        1080x1350    guide
+YouTube · single undated image     studio-graphic/1   thumbnail    1920x1080    thumbnail
+YAP · blog link preview            studio-graphic/1   yap          1200x630     yap
+Discord · server banner            studio-graphic/1   discord      1920x1080    discord
+Dated stream thumbnails            thumbnail-week/1   events       1920x1080    week.json
+X · named credits                  studio-post/1      thanks       1080x1350    posts/example.json
+X · other charts                   studio-post/1      report       1080x1350    posts/report.json
+
+For filenames in the last column, read the file under tools/thumbnail-generator/studio/
+instead of passing its name to --example. For other X announcements choose
+panel, stack, vertical, closeup, chopped or thirst in Post Studio. A vertical
+poster rotates text. A vertical chart draws columns inside layout report.
+
+Reports
+-------
+For the compact two-breakdown style start with --example comparison. Supply
+version "studio-post/1", layout "report", model "queen", palette "pink",
+seed, headline, subtitle and footer. Set report.style to "compact", set
+report.artwork to "queen", include report.kicker, report.date, report.badge
+and exactly two report.charts with type "comparison". Each chart needs title,
+previousLabel, currentLabel and ordered points with label, previous and value
+(nonnegative integer counts). Change is automatic. Reconcile each breakdown
+separately. Never add their totals together. Omit metrics, note, recipe,
+figure and lines. Keep the badge literal and check it against the baseline.
+
+For the standard report omit style. Use horizontal for categories, vertical
+for columns, line for trends and comparison for paired bars. See posts/report.json
+and posts/night.json. Never use a chart as a placeholder for instructions.
+
+Standalone graphics
+-------------------
+All four use version "studio-graphic/1", layout, integer seed (0–4294967295)
+and portrait. Available portraits are queen, bunny and bodycon. The guide
+instead accepts queen or seal. Optional caption and alt are separate strings.
+Omit alt for automatic text. Do not send model, recipe, revision, preset IDs
+from a private catalog, URLs for artwork or template dimensions.
+
+  thumbnail   Add series, headline, portraitSide ("left" or "right") and
+              preset (e.g. "corrupted"). No date. Use short copy.
+  yap         Add kicker, headline (one or two lines separated by \n)
+              and subtitle. Studio adds the handle.
+  discord     Supply only the common fields. No logo or headline.
+              The top stays clear for the server name.
+  guide       Add locale (en, ja-JP, ko-KR or es), kicker (include date),
+              headline, subtitle, summary (1–3 lines), steps (four objects),
+              note (1–2 lines), footer and source. Each step has title and
+              lines (1–2 lines). Studio numbers each step automatically.
+              Omit structural prefixes like "Step 1:" and "1." from title.
+              Step 3 can replace lines with code, an
+              array of 1–3 literal strings. Keep every space and backslash.
+              A line is a string or an array of adjacent strings and spans.
+              A span is {"style":"code","text":"literal command"}.
+              Also available: bold, choice (lavender) and accent (pink).
+              Include spaces at span boundaries. No Markdown parsing.
+
+For exact replay, supply literal copy in JSON strings. Keep punctuation
+and case inside each string. Never include the delimiter quotes or trailing
+sentence punctuation from the brief. Reuse the input file for future runs.
+
+Preview and replay
+------------------
+Use npm ci --include=dev in the site checkout. Install Chrome for reports
+and wide graphics, and run npx playwright install chromium for guides.
+Start from an example, replace its sample content and preview the new file.
+
+  npm run --silent studio:draft -- --preview ../private/draft.json ../private/new.png
+
+The offline preview writes a new PNG and prints dimensions, browser version,
+SHA-256 and alt text as JSON. It supports standalone graphics and new pink
+reports with model queen and built-in queen or seal artwork only. Use the
+authenticated editor for saved report revisions or library poses. Keep every
+revision intact. A preview is not an export receipt. Compare with the same
+browser build, OS, fonts and graphics backend. Investigate changed pixels.
+
+To detect pixel drift, keep matching name.json and name.png files together
+in a private folder. Use npm run studio:verify -- ../private/references.
+Each JSON must have a matching PNG. Any pixel difference fails the check.
+Review the reported counts and maximum channel difference before replacing
+a reference. The verifier never changes saved files.
+
+In Studio open Graphics (#graphics) for standalone drafts. Use Load JSON,
+edit fields or apply edited JSON, check Feed size, then export. Open Posts
+> Load draft for reports, or posts/#comparison for the compact example.
+For authenticated automation use api.renderDraft(input) from the Studio root
+or pass the draft and a new ZIP path to studio:draft. A standalone ZIP contains
+graphic.png, graphic.json, caption.txt, alt.txt and receipt.json. Verify
+receipt.state is needs_review and the PNG SHA-256 equals receipt.sha256.
+Reopen graphic.json in Graphics. Preview and export never post to a service.
+
+Without a session read https://whykusanagi.xyz/tools/docs/thumbnail-generator.md
+or use the files in the public repository. Hosted Studio links require login.
+Call api.postCapabilities() from the unlocked Studio root for deployed options.
 
 Studio     https://whykusanagi.xyz/tools/thumbnail-generator/studio/
 Schema     https://whykusanagi.xyz/tools/thumbnail-generator/studio/schema.json
@@ -27,7 +132,7 @@ password, or on HTTP 403. Do not retry automatically.
 
 Agent quick start
 -----------------
-Use the site checkout on Node 22 with Chrome installed. Run npm ci --include=dev
+For authenticated exports, use Node 22 with Chrome installed. Run npm ci --include=dev
 once. Supply THUMBNAIL_STUDIO_PASSWORD in the environment. Use a private
 working folder outside the checkout for inputs and outputs. Each command
 uses a fresh session and refuses to overwrite files.
@@ -53,7 +158,7 @@ Do not post, schedule, import calendar changes or pass credentials to other site
 
 Post drafts · studio-post/1
 ----------------------------
-Use posts/example.json as a sample, replacing every sample row. Each draft
+For named credits use posts/example.json, replacing every sample row. Each draft
 is a local JSON file. There is no remote write endpoint for drafts.
 
   {

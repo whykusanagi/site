@@ -1,13 +1,50 @@
 // Render against the production editor so CLI and manual drafts use identical assets.
-import { chromium } from 'playwright';
+import {
+  studioCapabilities,
+  examples,
+  comparisonExample,
+  graphicSchema,
+} from '../tools/thumbnail-generator/studio/graphic-contract.js';
 import { open, writeFile } from 'node:fs/promises';
 
-const [source, destination, ...files] = process.argv.slice(2);
-if (!source || !destination)
-  throw Error('Usage: npm run studio:draft -- <draft.json|--catalog> <new-output-file> [local portraits...]');
+const preview = process.argv[2] === '--preview';
+const [source, destination, ...files] = process.argv.slice(preview ? 3 : 2);
+const help = `From the site checkout, choose a layout before selecting artwork.
+  npm run --silent studio:draft -- --capabilities   Post layouts, charts and samples as JSON (offline)
+  npm run --silent studio:draft -- --example <comparison|guide|thumbnail|yap|discord>
+  npm run --silent studio:draft -- --graphic-schema
+  npm run studio:draft -- --preview <draft.json> <new.png>   Built-in art only (offline)
+  npm run studio:draft -- --catalog <new.json>      Private artwork and recipes (authenticated)
+  npm run studio:draft -- <draft.json> <new.zip> [local portraits for weeks only]
+Use layout report for charts, including paired bars. Recipes are optional.
+See tools/thumbnail-generator/studio/contract.txt for access, preview and review.`;
+if (source === '--help' || source === '-h' || !source) {
+  console.log(help);
+  process.exit(source ? 0 : 1);
+}
+if (source === '--example' || source === '--graphic-schema') {
+  const sample =
+    source === '--graphic-schema'
+      ? graphicSchema
+      : destination === 'comparison'
+        ? comparisonExample
+        : Object.hasOwn(examples, destination)
+          ? examples[destination]
+          : null;
+  if (!sample) throw Error(help);
+  console.log(JSON.stringify(sample, null, 2));
+  process.exit(0);
+}
+if (source === '--capabilities') {
+  console.log(JSON.stringify(studioCapabilities(), null, 2));
+  process.exit(0);
+}
+if (!destination) throw Error(help);
 const catalog = source === '--catalog';
 const password = process.env.THUMBNAIL_STUDIO_PASSWORD;
-if (!password) throw Error('Set THUMBNAIL_STUDIO_PASSWORD privately.');
+if (preview && (catalog || files.length)) throw Error(help);
+if (!preview && !password)
+  throw Error('Set THUMBNAIL_STUDIO_PASSWORD privately. For offline discovery use --capabilities.');
 delete process.env.THUMBNAIL_STUDIO_PASSWORD;
 let input;
 if (!catalog) {
@@ -28,7 +65,13 @@ if (!catalog) {
   if (input.version !== 'thumbnail-week/1' && files.length)
     throw Error('Loose images require a thumbnail week');
 }
+if (preview) {
+  const { previewFile } = await import('./studio-preview.mjs');
+  console.log(JSON.stringify(await previewFile(input, destination)));
+  process.exit(0);
+}
 const url = 'https://whykusanagi.xyz/tools/thumbnail-generator/studio/';
+const { chromium } = await import('playwright');
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
   const page = await browser.newPage();
@@ -60,6 +103,7 @@ try {
         const response = await fetch('./api/catalog');
         if (!response.ok) throw Error('Thumbnail catalog unavailable');
         const data = { posts: await api.postCatalog(), thumbnails: await response.json() };
+        if (api.postCapabilities) data.postCapabilities = api.postCapabilities();
         archive = new Blob([JSON.stringify(data)]);
         receipt = { state: 'catalog', revision: data.posts.revision };
       } else {

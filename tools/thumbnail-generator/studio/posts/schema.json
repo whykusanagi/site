@@ -111,6 +111,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "style": {
+          "enum": [
+            "compact"
+          ]
+        },
         "artwork": {
           "enum": [
             "seal",

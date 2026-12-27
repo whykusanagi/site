@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { schema, resolvePost, openDraft } from '../tools/thumbnail-generator/studio/posts/contract.js';
-import { renderDraft } from '../tools/thumbnail-generator/studio/api.js';
+import { postCapabilities, renderDraft } from '../tools/thumbnail-generator/studio/api.js';
 import { totals } from '../tools/thumbnail-generator/studio/posts/render.js';
 const read = (name) => JSON.parse(readFileSync('tools/thumbnail-generator/studio/posts/' + name + '.json'));
 const example = read('example');
@@ -118,6 +119,49 @@ const reportPack = dataCatalog.models.celeste_milltina;
 reportPack.palettes.pink = {};
 reportPack.handle = '@example';
 const resolveReport = (input) => resolvePost(input, dataCatalog);
+test('Post discovery needs no session and links every chart type to a usable example', () => {
+  const run = (flag) =>
+    execFileSync(process.execPath, ['scripts/studio-draft.mjs', flag], {
+      encoding: 'utf8',
+      env: {},
+    });
+  assert.match(run('--help'), /--capabilities/);
+  const info = JSON.parse(run('--capabilities'));
+  assert.deepEqual(info, postCapabilities());
+  const load = (file) => readFileSync(info.pathsRelativeTo + file, 'utf8');
+  assert.match(load(info.contract), /--capabilities/);
+  const spec = JSON.parse(load(info.schema));
+  assert.deepEqual(
+    info.layouts.map((l) => l.layout),
+    spec.properties.layout.enum,
+  );
+  assert.ok(info.layouts.every((l) => l.use && l.maxHeadlineLines > 0 && l.maxPanelLines >= 0));
+  assert.deepEqual(info.access, {
+    discovery: 'offline',
+    catalog: 'authenticated',
+    preview: 'authenticated',
+    export: 'authenticated',
+  });
+  const charts = spec.properties.report.properties.charts;
+  assert.deepEqual(
+    info.report.chartTypes.map((t) => t.type),
+    charts.items.properties.type.enum,
+  );
+  assert.equal(info.report.charts.min, charts.minItems);
+  assert.equal(info.report.charts.max, charts.maxItems);
+  for (const { type, use, example, minPoints } of info.report.chartTypes) {
+    assert.ok(use);
+    const draft = resolveReport(JSON.parse(load(example)));
+    assert.equal(draft.layout, 'report');
+    const chart = draft.report.charts.find((c) => c.type === type);
+    assert.ok(chart?.points.length >= minPoints, example + ' must demonstrate ' + type);
+    assert.ok(draft.alt.includes(chart.title));
+  }
+  assert.equal(resolve(JSON.parse(load(info.examples.thanks))).layout, 'thanks');
+  assert.deepEqual(info.graphics.guide.size, [1080, 1350]);
+  assert.match(info.offline.preview, /--preview/);
+  assert.throws(() => resolveReport({ ...report, report: { charts: [] } }), /post.report.charts/);
+});
 test('Report sample binds metrics, keeps chart order and describes every point on replay', async () => {
   const api = await import('../tools/thumbnail-generator/studio/api.js');
   assert.equal(api.postSchema, schema);
