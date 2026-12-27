@@ -22,7 +22,11 @@ export async function offlinePage(browser) {
       p = url.pathname;
     if (url.origin !== origin || route.request().method() !== 'GET') return route.abort();
     if (p === base)
-      return route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8">' });
+      return route.fulfill({
+        contentType: 'text/html',
+        headers: { 'Content-Security-Policy': "img-src 'self' data:" },
+        body: '<!doctype html><meta charset="utf-8">',
+      });
     if (!art.has(p) && !(p.startsWith(base) && /^(posts\/)?[a-z-]+\.js$/.test(p.slice(base.length))))
       return route.abort();
     return route.fulfill({ path: fileURLToPath(new URL('..' + p, import.meta.url)) });
