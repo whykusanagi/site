@@ -36,7 +36,7 @@ export async function previewPost(input) {
 // Automation always provides its own history. A browser's favorites and
 // recent selections must not affect an agent replay.
 export async function renderDraft(input, { recentIds = [], files = [] } = {}) {
-  if (input?.version === 'studio-graphic/1') return (await import('./graphics.js')).renderGraphic(input);
+  if (input?.version === 'studio-graphic/1') return (await import('./graphics.js')).renderGraphic(input, files);
   if (input?.version === 'studio-post/1') return (await import('./posts/api.js')).renderPost(input);
   if (input?.version === 'thumbnail-week/1') return renderWeek(await resolveWeek(input, recentIds), files);
   throw Error('Expected thumbnail-week/1, studio-post/1 or studio-graphic/1');

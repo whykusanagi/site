@@ -5,17 +5,27 @@ import {
   comparisonExample,
   graphicSchema,
 } from '../tools/thumbnail-generator/studio/graphic-contract.js';
+import { cardExamples } from '../tools/thumbnail-generator/studio/card-presets.js';
 import { open, writeFile } from 'node:fs/promises';
 
+// Wait for pipe consumers even when the full catalog of examples exceeds a pipe buffer.
+async function printJson(value) {
+  await new Promise((resolve, reject) =>
+    process.stdout.write(JSON.stringify(value, null, 2) + '\n', (error) =>
+      error ? reject(error) : resolve(),
+    ),
+  );
+}
 const preview = process.argv[2] === '--preview';
 const [source, destination, ...files] = process.argv.slice(preview ? 3 : 2);
 const help = `From the site checkout, choose a layout before selecting artwork.
   npm run --silent studio:draft -- --capabilities   Post layouts, charts and samples as JSON (offline)
-  npm run --silent studio:draft -- --example <comparison|guide|thumbnail|yap|discord>
+  npm run --silent studio:draft -- --example <comparison|guide|thumbnail|yap|discord|discord-card>
+  npm run --silent studio:draft -- --example discord-card [slot, e.g. live-2]
   npm run --silent studio:draft -- --graphic-schema
-  npm run studio:draft -- --preview <draft.json> <new.png>   Built-in art only (offline)
+  npm run studio:draft -- --preview <draft.json> <new.png>   [card headshot] (offline)
   npm run studio:draft -- --catalog <new.json>      Private artwork and recipes (authenticated)
-  npm run studio:draft -- <draft.json> <new.zip> [local portraits for weeks only]
+  npm run studio:draft -- <draft.json> <new.zip> [week portraits or one card headshot]
 Use layout report for charts, including paired bars. Recipes are optional.
 See tools/thumbnail-generator/studio/contract.txt for access, preview and review.`;
 if (source === '--help' || source === '-h' || !source) {
@@ -23,6 +33,12 @@ if (source === '--help' || source === '-h' || !source) {
   process.exit(source ? 0 : 1);
 }
 if (source === '--example' || source === '--graphic-schema') {
+  if (source === '--example' && destination === 'discord-card' && files.length) {
+    if (files.length !== 1 || !Object.hasOwn(cardExamples, files[0]))
+      throw Error('Choose a card: ' + Object.keys(cardExamples).join(', '));
+    await printJson(cardExamples[files[0]]);
+    process.exit(0);
+  }
   const sample =
     source === '--graphic-schema'
       ? graphicSchema
@@ -32,17 +48,17 @@ if (source === '--example' || source === '--graphic-schema') {
           ? examples[destination]
           : null;
   if (!sample) throw Error(help);
-  console.log(JSON.stringify(sample, null, 2));
+  await printJson(sample);
   process.exit(0);
 }
 if (source === '--capabilities') {
-  console.log(JSON.stringify(studioCapabilities(), null, 2));
+  await printJson(studioCapabilities());
   process.exit(0);
 }
 if (!destination) throw Error(help);
 const catalog = source === '--catalog';
 const password = process.env.THUMBNAIL_STUDIO_PASSWORD;
-if (preview && (catalog || files.length)) throw Error(help);
+if (catalog && (preview || files.length)) throw Error(help);
 if (!preview && !password)
   throw Error('Set THUMBNAIL_STUDIO_PASSWORD privately. For offline discovery use --capabilities.');
 delete process.env.THUMBNAIL_STUDIO_PASSWORD;
@@ -62,12 +78,18 @@ if (!catalog) {
   } finally {
     await file.close();
   }
-  if (input.version !== 'thumbnail-week/1' && files.length)
-    throw Error('Loose images require a thumbnail week');
+  if (
+    files.length &&
+    (preview || input.version !== 'thumbnail-week/1') &&
+    (input.version !== 'studio-graphic/1' || input.layout !== 'discord-card' || files.length !== 1)
+  )
+    throw Error(
+      'Only one headshot is supported for a Discord message card. Other loose artwork requires a hosted thumbnail week.',
+    );
 }
 if (preview) {
   const { previewFile } = await import('./studio-preview.mjs');
-  console.log(JSON.stringify(await previewFile(input, destination)));
+  console.log(JSON.stringify(await previewFile(input, destination, files)));
   process.exit(0);
 }
 const url = 'https://whykusanagi.xyz/tools/thumbnail-generator/studio/';

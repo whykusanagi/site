@@ -1,5 +1,7 @@
 import { draw } from './render.js';
-import { builtins, sha256 } from './heroes.js';
+import { drawCard } from './discord-card.js';
+import { hostedImage } from './hosted.js';
+import { builtins, sha256, digest, inspectArt } from './heroes.js';
 import { renderReport } from './posts/report.js';
 import { drawGuide } from './guide.js';
 import { resolveBuiltinReport } from './posts/contract.js';
@@ -116,7 +118,25 @@ async function landscape(d) {
   type('handle', handle, 568, 32, 27, 'Georgia', '#ff98c4');
   return { canvas, issues, alt: [d.kicker, ...lines, d.subtitle, handle].join('\n') };
 }
-export async function previewGraphic(input) {
+async function cardImage(d, files) {
+  if (!d.portrait.startsWith('art-')) {
+    if (files.length) throw Error('Choose a custom portrait ID before adding a headshot.');
+    return load('/assets/celeste/' + builtins[d.portrait] + '.webp');
+  }
+  if (files.length > 1) throw Error('Choose one headshot per message card.');
+  const file = files[0] || (await hostedImage(d.portrait));
+  if ((await digest(file)) !== d.portrait)
+    throw Error('Headshot ID mismatch. Select the original image for this card.');
+  const art = await inspectArt(file);
+  if (art.mode !== 'cutout') throw Error('Choose a headshot with a transparent background.');
+  const url = URL.createObjectURL(file);
+  try {
+    return await load(url);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+export async function previewGraphic(input, files = []) {
   await document.fonts.ready;
   if (input?.version === 'studio-post/1') {
     const post = resolveBuiltinReport(input);
@@ -124,7 +144,8 @@ export async function previewGraphic(input) {
   }
   const d = validateGraphic(input);
   let result;
-  if (d.layout === 'guide') result = await drawGuide(d, handle);
+  if (d.layout === 'discord-card') result = drawCard(d, await cardImage(d, files));
+  else if (d.layout === 'guide') result = await drawGuide(d, handle);
   else if (d.layout === 'thumbnail') {
     const canvas = await draw(d);
     result = {
@@ -136,10 +157,10 @@ export async function previewGraphic(input) {
   if (d.alt) result.alt = d.alt;
   return result;
 }
-export async function renderGraphic(input) {
+export async function renderGraphic(input, files = []) {
   await verifySession();
   validateGraphic(input);
-  const { canvas, issues, alt } = await previewGraphic(input);
+  const { canvas, issues, alt } = await previewGraphic(input, files);
   if (issues.length) throw Error(issues.join(' · '));
   const png = await new Promise((resolve) => canvas.toBlob(resolve));
   if (!png) throw Error('PNG export failed');
@@ -149,6 +170,7 @@ export async function renderGraphic(input) {
     state: 'needs_review',
     layout: input.layout,
     seed: input.seed,
+    ...(input.layout === 'discord-card' ? { card: input.card, portrait: input.portrait } : {}),
     width: canvas.width,
     height: canvas.height,
     sha256: await sha256(png),

@@ -1,3 +1,4 @@
+import { cardExamples } from './card-presets.js';
 import { presets } from './palette.js';
 import { validate, postCapabilities } from './posts/contract.js';
 
@@ -20,6 +21,7 @@ export const examples = {
     subtitle: 'Keeping chat readable on a busy stream',
   },
   discord: { ...base, layout: 'discord' },
+  'discord-card': cardExamples['nikke-1'],
   guide: {
     ...base,
     layout: 'guide',
@@ -117,6 +119,18 @@ const fields = {
     subtitle: text(95),
   },
   discord: {},
+  'discord-card': {
+    card: { enum: Object.keys(cardExamples) },
+    portrait: {
+      oneOf: [
+        { enum: ['queen', 'bunny', 'bodycon'] },
+        { type: 'string', maxLength: 68, pattern: '^art-[0-9a-f]{64}$' },
+      ],
+    },
+    kicker: text(26),
+    headline: text(32),
+    status: text(24),
+  },
   guide: {
     locale: { enum: ['en', 'ja-JP', 'ko-KR', 'es'] },
     kicker: text(45),
@@ -146,7 +160,20 @@ export const graphics = Object.fromEntries(
     layout,
     {
       version: graphicVersion,
-      size: layout === 'guide' ? [1080, 1350] : layout === 'yap' ? [1200, 630] : [1920, 1080],
+      ...(layout === 'discord-card'
+        ? {
+            cards: cardExamples,
+            purpose: 'Discord message header, reset, live alert or schedule. One card per slot.',
+          }
+        : {}),
+      size:
+        layout === 'discord-card'
+          ? [1080, 320]
+          : layout === 'guide'
+            ? [1080, 1350]
+            : layout === 'yap'
+              ? [1200, 630]
+              : [1920, 1080],
       required: graphicSchema.oneOf[i].required,
       example: '--example ' + layout,
     },
@@ -178,7 +205,7 @@ export function studioCapabilities() {
       preview: '--preview draft.json new.png',
       schema: '--graphic-schema',
       supported:
-        'New standalone graphics and pink Queen reports with built-in Queen or seal. No saved revisions, catalog art or private credentials.',
+        'Standalone graphics (provide the matching file for a custom card) and pink Queen reports with built-in Queen or seal. No saved revisions, catalog art or private credentials.',
     },
   };
 }

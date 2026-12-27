@@ -32,20 +32,35 @@ export async function offlinePage(browser) {
 }
 // Keep production exports and preview references on the same canvas backend.
 export function studioBrowserOptions(input) {
+  // Two legacy headshot slots were originally rasterized with installed Chrome.
+  if (input?.layout === 'discord-card') {
+    if (input.portrait?.startsWith('art-') && ['nikke-1', 'lostsword-1'].includes(input.card))
+      return { channel: 'chrome' };
+    return {};
+  }
   return input?.layout === 'guide' ? {} : { channel: 'chrome' };
 }
 
-export async function previewFile(input, destination) {
+export async function previewFile(input, destination, files = []) {
   if (!/\.png$/i.test(destination)) throw Error('Preview requires a new .png destination');
   const browser = await chromium.launch(studioBrowserOptions(input));
   try {
     const page = await offlinePage(browser);
-    const result = await page.evaluate(async (draft) => {
-      const { previewGraphic } = await import('./graphics.js');
-      const { canvas, issues, alt } = await previewGraphic(draft);
-      if (issues.length) throw Error(issues.join(' · '));
-      return { width: canvas.width, height: canvas.height, alt, data: canvas.toDataURL().split(',')[1] };
-    }, input);
+    const picker = await page.evaluateHandle(() =>
+      Object.assign(document.createElement('input'), { type: 'file' }),
+    );
+    if (files.length) await picker.asElement().setInputFiles(files);
+    const result = await page.evaluate(
+      async ({ draft, picker }) => {
+        if (draft.layout === 'discord-card' && draft.portrait?.startsWith('art-') && !picker.files.length)
+          throw Error('Supply the original headshot file for offline preview.');
+        const { previewGraphic } = await import('./graphics.js');
+        const { canvas, issues, alt } = await previewGraphic(draft, picker.files);
+        if (issues.length) throw Error(issues.join(' · '));
+        return { width: canvas.width, height: canvas.height, alt, data: canvas.toDataURL().split(',')[1] };
+      },
+      { draft: input, picker },
+    );
     const bytes = Buffer.from(result.data, 'base64');
     await writeFile(destination, bytes, { flag: 'wx', mode: 0o600 });
     const sha256 = createHash('sha256').update(bytes).digest('hex');

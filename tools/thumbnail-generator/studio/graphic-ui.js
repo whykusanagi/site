@@ -1,3 +1,5 @@
+import { cardExamples } from './card-presets.js';
+import { digest } from './heroes.js';
 import { examples, graphics, graphicSchema, validateGraphic } from './graphic-contract.js';
 import { previewGraphic, renderGraphic } from './graphics.js';
 
@@ -5,12 +7,19 @@ const $ = (id) => document.getElementById('graphic' + id);
 const tips = {
   thumbnail: 'Standalone image. The week editor adds a stream date.',
   yap: 'One or two headline lines. Check the article preview at feed size.',
+  'discord-card':
+    'Choose a rotation slot. Each keeps its own edits in this tab. Studio adds CELESTE / before the label. Use a transparent square headshot for a custom face.',
   discord: 'Text-free artwork with space at the top for the server name.',
   guide: 'Four numbered steps. Keep commands on separate lines. Edit draft JSON to change line styles.',
 };
 
 export function setupGraphics(save) {
   const drafts = structuredClone(examples);
+  const cards = structuredClone(cardExamples);
+  const portraits = new Map();
+  const filesFor = (d) =>
+    d.layout === 'discord-card' && portraits.has(d.portrait) ? [portraits.get(d.portrait)] : [];
+  const fileStem = (d) => d.card || d.layout;
   const format = $('Format'),
     json = $('Json'),
     preview = $('Preview');
@@ -35,7 +44,7 @@ export function setupGraphics(save) {
     $('Size').textContent = w + ' × ' + h;
     $('Status').textContent = 'Rendering…';
     try {
-      const { canvas, issues, alt } = await previewGraphic(data);
+      const { canvas, issues, alt } = await previewGraphic(data, filesFor(data));
       if (token !== revision) return;
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', alt);
@@ -68,6 +77,7 @@ export function setupGraphics(save) {
       };
       box.append(input);
       root.append(box);
+      return input;
     }
     function line(list, index, label) {
       const parts = list[index];
@@ -79,6 +89,42 @@ export function setupGraphics(save) {
             : add(part, 'text', label + ' · ' + part.style),
         );
     }
+    if (draft.layout === 'discord-card') {
+      cards[draft.card] = draft;
+      const slot = add(draft, 'card', 'Rotation slot', fields.card.enum);
+      slot.id = 'graphicCard';
+      slot.oninput = () => {
+        drafts['discord-card'] = cards[slot.value];
+        build();
+      };
+      const choices = [...fields.portrait.oneOf[0].enum];
+      if (draft.portrait.startsWith('art-')) choices.push(draft.portrait);
+      const face = add(draft, 'portrait', 'Portrait', choices);
+      if (choices.length > 3) face.options[3].text = 'Custom · ' + draft.portrait.slice(4, 12);
+      const label = document.createElement('label');
+      label.textContent = 'Local headshot · stays in this tab';
+      const file = document.createElement('input');
+      file.type = 'file';
+      file.id = 'graphicHeadshot';
+      file.accept = 'image/png,image/webp';
+      file.onchange = async () => {
+        const image = file.files[0];
+        if (!image) return;
+        const token = ++revision;
+        disable(true);
+        try {
+          const id = await digest(image);
+          if (token !== revision) return;
+          portraits.set(id, image);
+          draft.portrait = id;
+          build();
+        } catch (e) {
+          if (token === revision) fail(e.message);
+        }
+      };
+      label.append(file);
+      root.append(label);
+    }
     for (const [key, label] of Object.entries({
       portrait: 'Portrait',
       portraitSide: 'Side',
@@ -88,8 +134,9 @@ export function setupGraphics(save) {
       series: 'Series',
       headline: 'Headline',
       subtitle: 'Subtitle',
+      status: 'Status line',
     }))
-      if (key in fields)
+      if (key in fields && !(key === 'portrait' && draft.layout === 'discord-card'))
         add(draft, key, label, fields[key].enum, key === 'headline' && draft.layout === 'yap');
     if (draft.layout === 'guide') {
       draft.summary.forEach((_, i) => line(draft.summary, i, 'Summary ' + (i + 1)));
@@ -134,14 +181,15 @@ export function setupGraphics(save) {
     $('Zoom').textContent = small ? 'Full size' : 'Feed size';
   };
   $('Save').onclick = () =>
-    save(current().layout + '.json', new Blob([json.value], { type: 'application/json' }));
+    save(fileStem(current()) + '.json', new Blob([json.value], { type: 'application/json' }));
   for (const key of ['Png', 'Zip'])
     $(key).onclick = async () => {
       const token = revision,
         draft = structuredClone(current());
       try {
-        const { archive, png } = await renderGraphic(draft);
-        if (token === revision) save(draft.layout + '.' + key.toLowerCase(), key === 'Zip' ? archive : png);
+        const { archive, png } = await renderGraphic(draft, filesFor(draft));
+        if (token === revision)
+          save(fileStem(draft) + '.' + key.toLowerCase(), key === 'Zip' ? archive : png);
       } catch (e) {
         if (token === revision) fail(e.message);
       }

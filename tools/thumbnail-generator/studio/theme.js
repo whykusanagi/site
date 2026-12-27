@@ -75,7 +75,8 @@ function createFrameClock(options = {}) {
   };
 }
 export {
-  createFrameClock
+  createFrameClock,
+  seededRandom
 };
 export const grades = [
   {
