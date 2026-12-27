@@ -26,6 +26,7 @@ the PNG, editable JSON, caption, alt text and review receipt.
 | X guide | 1080 × 1350 with four automatically numbered steps and a literal code block in step 3 | `guide` |
 | YouTube thumbnail | 1920 × 1080 without a calendar date | `thumbnail` |
 | YAP article preview | 1200 × 630 with a two-line headline option | `yap` |
+| Discord message card | 1080 × 320 with a portrait, label, headline and status line | `discord-card` |
 | Discord server banner | 1920 × 1080 without text and with room for the server name | `discord` |
 | X comparison | 1080 × 1350 with a Queen header and two sets of paired bars | `comparison` |
 
@@ -44,7 +45,7 @@ npm run --silent studio:draft -- --example guide > ../private/guide.json
 ```
 
 Replace the sample copy. Install dependencies with `npm ci --include=dev`.
-For guide previews and hosted exports run `npx playwright install chromium`.
+For guides and Discord message cards run `npx playwright install chromium`.
 Other formats use Chrome. Compare each line to the approved copy, including
 the plain text on both sides of styled words.
 
@@ -69,6 +70,32 @@ Use `npm run studio:verify -- ../private/references` to replay a folder of
 matching JSON and PNG pairs in a fresh browser per image. It reports changed
 pixels and exits with an error on any difference. Save chosen references
 outside the public checkout and keep the browser and fonts consistent.
+
+## Discord message cards
+
+In **Graphics → Discord · Message card**, choose a rotation slot. Each slot
+keeps its own edits while the tab is open. Edit the series label, headline
+and status. Studio adds **CELESTE /** before the label. Check the face and
+copy at feed size, then save one PNG and draft ZIP per slot. The bot adds
+the message and buttons separately.
+
+Choose slots 1–3 for `nikke`, `bd2`, `lostsword`, `bluearchive`, `promilia`,
+`silverpalace` or `gacha`. Choose slots 1–2 for `live` and `schedule`.
+The browser API lists complete examples in
+`api.postCapabilities().graphics['discord-card'].cards`.
+
+```sh
+npm run --silent studio:draft -- --example discord-card live-1 > ../private/live.json
+npm run --silent studio:draft -- --preview ../private/live.json ../private/live.png
+npm run --silent studio:draft -- ../private/live.json ../private/live.zip
+```
+
+Examples use built-in portraits. For a specific face, choose **Local headshot**
+and select a transparent square PNG or WebP. The draft stores its SHA-256 ID.
+Keep the original privately and select it again when reopening the draft,
+or append its filename to the preview or export command. The CLI uses Chrome
+for custom portraits in `nikke-1` and `lostsword-1` to match those original
+exports. Other message cards use bundled Chromium.
 
 ## Open Studio
 

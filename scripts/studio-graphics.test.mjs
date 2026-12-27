@@ -78,3 +78,40 @@ test('Standalone graphics reject incompatible options and preserve literal code 
   copy.steps[2].code = [String.raw`C:\Program Files\example`, '  --flag value'];
   assert.deepEqual(validateGraphic(JSON.parse(JSON.stringify(copy))), copy);
 });
+
+test('Discord message slots are discoverable, reproducible and distinct from server art', () => {
+  const card = offline('--capabilities').graphics['discord-card'];
+  assert.deepEqual(card.size, [1080, 320]);
+  assert.deepEqual(graphics.discord.size, [1920, 1080]);
+  assert.deepEqual(offline('--example', 'discord-card'), card.cards['nikke-1']);
+  assert.deepEqual(offline('--example', 'discord-card', 'live-2'), card.cards['live-2']);
+  assert.equal(Object.keys(card.cards).length, 25);
+  for (const [id, draft] of Object.entries(card.cards)) {
+    assert.equal(draft.card, id);
+    assert.equal(validateGraphic(draft).layout, 'discord-card');
+    assert.deepEqual(studioBrowserOptions(draft), {});
+    const custom = { ...draft, portrait: 'art-' + 'a'.repeat(64) };
+    assert.equal(validateGraphic(custom).portrait, custom.portrait);
+    assert.deepEqual(
+      studioBrowserOptions(custom),
+      ['nikke-1', 'lostsword-1'].includes(id) ? { channel: 'chrome' } : {},
+    );
+  }
+  const d = card.cards['live-1'];
+  for (const patch of [
+    { card: 'live-3' },
+    { card: '../live-1' },
+    { status: ' ' },
+    { headline: 'a\nb' },
+    { kicker: 'x'.repeat(27) },
+    { portrait: 'art-123' },
+    { portrait: 'https://example.org/file.png' },
+    { layout: 'discord' },
+    { variant: 1 },
+    { status: undefined },
+  ]) {
+    assert.throws(() => validateGraphic({ ...d, ...patch }));
+  }
+  const { status, ...incomplete } = d;
+  assert.throws(() => validateGraphic(incomplete), /Missing graphic.status/);
+});

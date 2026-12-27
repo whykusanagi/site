@@ -1080,6 +1080,7 @@ select {
 #graphics summary {
   cursor: pointer;
 }
+#graphicHeadshot { max-width: 100%; }
 #graphicJson {
   font:
     13px/1.4 Menlo,

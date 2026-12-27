@@ -21,14 +21,6 @@ export async function digest(file) {
 
 export async function importArt(file, group = 'Queen', metadata) {
   if (file.size > 40 * 1024 * 1024) throw Error('Image exceeds 40 MiB');
-  const data = Array.from(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
-  const sig = String.fromCharCode(...data);
-  if (!(
-    sig.startsWith('\x89PNG\r\n\x1a\n') ||
-    sig.startsWith('\xff\xd8\xff') ||
-    (sig.startsWith('RIFF') && sig.endsWith('WEBP'))
-  ))
-    throw Error('Choose a PNG, JPEG or WebP still');
   const id = await digest(file);
   const known = library.get(id);
   if (known) {
@@ -38,6 +30,27 @@ export async function importArt(file, group = 'Queen', metadata) {
   }
   const [outfit, pose = '', expression = ''] = (file.name || 'Artwork').replace(/\.[^.]+$/, '').split('__');
   const meta = metadata ?? { group, outfit, pose, expression };
+  const { mode, preview } = await inspectArt(file);
+  const entry = {
+    id,
+    file,
+    head: file.head,
+    ...meta,
+    mode,
+    preview,
+  };
+  library.set(id, entry);
+  return entry;
+}
+export async function inspectArt(file) {
+  const data = Array.from(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
+  const sig = String.fromCharCode(...data);
+  if (!(
+    sig.startsWith('\x89PNG\r\n\x1a\n') ||
+    sig.startsWith('\xff\xd8\xff') ||
+    (sig.startsWith('RIFF') && sig.endsWith('WEBP'))
+  ))
+    throw Error('Choose a PNG, JPEG or WebP still');
   const img = await createImageBitmap(file);
   try {
     if (img.width * img.height > 50000000) throw Error('Choose an image under 50 megapixels');
@@ -57,16 +70,7 @@ export async function importArt(file, group = 'Queen', metadata) {
     }
     if (!visible) throw Error('This artwork appears empty');
     const mode = clear > visible * 0.03 ? 'cutout' : 'illustration';
-    const entry = {
-      id,
-      file,
-      head: file.head,
-      ...meta,
-      mode,
-      preview: c.toDataURL('image/webp', 0.9),
-    };
-    library.set(id, entry);
-    return entry;
+    return { mode, preview: c.toDataURL('image/webp', 0.9) };
   } finally {
     img.close();
   }
