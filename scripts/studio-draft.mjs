@@ -72,7 +72,8 @@ if (preview) {
 }
 const url = 'https://whykusanagi.xyz/tools/thumbnail-generator/studio/';
 const { chromium } = await import('playwright');
-const browser = await chromium.launch({ channel: 'chrome' });
+const { studioBrowserOptions } = await import('./studio-preview.mjs');
+const browser = await chromium.launch(studioBrowserOptions(input));
 try {
   const page = await browser.newPage();
   const response = await page.goto(url);

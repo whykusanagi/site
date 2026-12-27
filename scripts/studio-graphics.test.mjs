@@ -9,6 +9,13 @@ import {
   graphicSchema,
 } from '../tools/thumbnail-generator/studio/graphic-contract.js';
 import { resolvePost, resolveBuiltinReport } from '../tools/thumbnail-generator/studio/posts/contract.js';
+import { studioBrowserOptions } from './studio-preview.mjs';
+
+test('Guide replay uses bundled Chromium while catalog, reports and landscape exports use Chrome', () => {
+  assert.deepEqual(studioBrowserOptions(examples.guide), {});
+  for (const input of [undefined, comparisonExample, examples.thumbnail, examples.yap, examples.discord])
+    assert.deepEqual(studioBrowserOptions(input), { channel: 'chrome' });
+});
 
 function offline(...args) {
   return JSON.parse(

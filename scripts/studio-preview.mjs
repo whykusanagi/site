@@ -30,9 +30,14 @@ export async function offlinePage(browser) {
   await page.goto(origin + base);
   return page;
 }
+// Keep production exports and preview references on the same canvas backend.
+export function studioBrowserOptions(input) {
+  return input?.layout === 'guide' ? {} : { channel: 'chrome' };
+}
+
 export async function previewFile(input, destination) {
   if (!/\.png$/i.test(destination)) throw Error('Preview requires a new .png destination');
-  const browser = await chromium.launch(input?.layout === 'guide' ? {} : { channel: 'chrome' });
+  const browser = await chromium.launch(studioBrowserOptions(input));
   try {
     const page = await offlinePage(browser);
     const result = await page.evaluate(async (draft) => {
