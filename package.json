@@ -18,6 +18,7 @@
     "test:tap": "node --test --test-reporter=tap scripts/*.test.mjs",
     "thumbnail-sync": "node scripts/thumbnail-sync.mjs",
     "post-sync": "node scripts/post-sync.mjs",
+    "studio:verify": "node scripts/studio-verify.mjs",
     "studio:draft": "node scripts/studio-draft.mjs"
   },
   "keywords": [

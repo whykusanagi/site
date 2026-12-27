@@ -2,6 +2,17 @@ export const models = { queen: 'celeste_milltina', princess: 'princess_celeste_c
 export const thanksFigures = { [models.queen]: 'a30/shot_4', [models.princess]: 'p22/shot_6' };
 export const layouts = ['thanks', 'panel', 'stack', 'vertical', 'chopped', 'closeup', 'thirst', 'report'];
 export const sections = ['raids', 'gifts', 'bits'];
+const panelLimits = {
+  thanks: 0,
+  report: 0,
+  chopped: 0,
+  panel: 18,
+  vertical: 12,
+  stack: 6,
+  thirst: 8,
+  closeup: 15,
+};
+const headlineLimit = (layout) => ({ thanks: 2, report: 2, stack: 5 })[layout] ?? 1;
 const str = (maxLength) => ({ type: 'string', maxLength });
 const int = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
 const object = (properties, required = []) => ({
@@ -76,6 +87,7 @@ chart.allOf = [
 ];
 const report = object(
   {
+    style: { enum: ['compact'] },
     artwork: { enum: ['seal', 'queen', 'catalog'] },
     kicker: label(40),
     date: label(24),
@@ -162,10 +174,86 @@ schema.then = {
 };
 schema.else = { properties: { report: false } };
 
-function validate(v, s, path = 'post') {
-  const fail = () => {
-    throw Error('Invalid ' + path + '. Check posts/schema.json.');
+// Layouts exist independently of the optional recipes in each artwork collection.
+export function postCapabilities() {
+  const uses = {
+    thanks: 'Named supporter credits. Supply at least one raid, gift or bits row.',
+    panel: 'Character announcement with a side panel.',
+    stack: 'Character announcement with a stacked headline.',
+    vertical: 'Rotated poster typography. For columns use report with a vertical chart.',
+    chopped: 'Character poster without a text panel.',
+    closeup: 'Portrait poster with a narrow panel and vertical accent.',
+    thirst: 'Paired poster. Select a distinct second figure with back or a recipe.',
+    report: 'Metrics and charts. Supply headline and report.charts. Omit recipe and lines.',
   };
+  const types = {
+    horizontal: 'Category bars. Use nonnegative values.',
+    vertical: 'Columns. Use nonnegative values.',
+    line: 'Trend over at least two equally spaced observations. Signed values allowed.',
+    comparison:
+      'Paired bars and signed changes. Set distinct previousLabel and currentLabel. ' +
+      'Supply nonnegative integer previous and value on every point. Omit detail.',
+  };
+  const { charts, artwork } = report.properties;
+  const points = chart.properties.points;
+  return {
+    version: schema.properties.version.const,
+    required: [...schema.required],
+    models: Object.keys(models),
+    pathsRelativeTo: 'tools/thumbnail-generator/studio/',
+    contract: 'contract.txt',
+    schema: 'posts/schema.json',
+    layouts: layouts.map((layout) => ({
+      layout,
+      use: uses[layout],
+      maxHeadlineLines: headlineLimit(layout),
+      maxPanelLines: panelLimits[layout],
+    })),
+    report: {
+      required: [...schema.then.required],
+      requiredFields: [...report.required],
+      artwork: [...artwork.enum],
+      portrait: 'For the built-in Queen header set model and report.artwork to queen. Omit figure.',
+      charts: { min: charts.minItems, max: charts.maxItems, required: [...chart.required] },
+      points: { min: points.minItems, max: points.maxItems, required: [...points.items.required] },
+      chartTypes: chart.properties.type.enum.map((type) => ({
+        type,
+        use: types[type],
+        minPoints: type === 'line' ? chart.then.properties.points.minItems : points.minItems,
+        example: type === 'comparison' ? 'posts/night.json' : 'posts/report.json',
+      })),
+    },
+    examples: { thanks: 'posts/example.json', report: 'posts/report.json', comparison: 'posts/night.json' },
+    comparison: { style: 'compact', example: '--example comparison', size: [1080, 1350] },
+    access: {
+      discovery: 'offline',
+      catalog: 'authenticated',
+      preview: 'authenticated',
+      export: 'authenticated',
+    },
+  };
+}
+
+export function validate(v, s, path = 'post') {
+  const fail = () => {
+    throw Error(
+      'Invalid ' +
+        path +
+        (path.startsWith('graphic') ? '. Check the graphic schema.' : '. Check posts/schema.json.'),
+    );
+  };
+  if (s.oneOf) {
+    const matches = s.oneOf.filter((option) => {
+      try {
+        validate(v, option, path);
+        return true;
+      } catch {
+        return false;
+      }
+    });
+    if (matches.length !== 1) throw Error('Invalid ' + path + '. Check the example and field types.');
+    return;
+  }
   if (s.const && v !== s.const) fail();
   if (s.enum && !s.enum.includes(v)) throw Error(path + ' must be one of ' + s.enum.join(', ') + '.');
   if (path.endsWith('.name') && (typeof v !== 'string' || !v.trim()))
@@ -319,7 +407,28 @@ export function openDraft(input, catalog) {
   return { post, previous };
 }
 
-export function resolvePost(input, { revision, models: packages }, preview = false) {
+export function resolvePost(input, catalog, preview = false) {
+  return resolve(input, catalog, preview, false);
+}
+
+// Local previews never issue an artwork revision or open a saved catalog draft.
+export function resolveBuiltinReport(input) {
+  if (
+    input?.version !== 'studio-post/1' ||
+    input.layout !== 'report' ||
+    input.model !== 'queen' ||
+    input.revision !== undefined ||
+    input.report?.artwork === 'catalog' ||
+    (input.palette ?? 'pink') !== 'pink'
+  )
+    throw Error(
+      'Offline reports need a new pink Queen or seal draft. Open pinned or catalog drafts in Post Studio.',
+    );
+  const pack = { handle: '@whyKusanagi', palettes: { pink: {} } };
+  return resolve(input, { models: { [models.queen]: pack } }, false, true);
+}
+
+function resolve(input, { revision, models: packages }, preview, offline) {
   if (new Blob([JSON.stringify(input)]).size > 3000000) throw Error('Post exceeds 3 MB');
   validate(input, schema);
   if (input.revision !== undefined && input.revision !== revision)
@@ -332,6 +441,20 @@ export function resolvePost(input, { revision, models: packages }, preview = fal
     if (!data) throw Error('Add post.report with at least one chart.');
     if (data.badge && (!input.subtitle?.trim() || input.headline?.includes('\n')))
       throw Error('A report badge needs a one-line headline and a subtitle.');
+    if (data.style === 'compact') {
+      if (
+        data.artwork !== 'queen' ||
+        (input.palette ?? 'pink') !== 'pink' ||
+        !data.badge ||
+        data.metrics ||
+        data.note ||
+        data.charts.length !== 2 ||
+        data.charts.some((c) => c.type !== 'comparison')
+      )
+        throw Error(
+          'Compact needs the pink Queen header, a badge and two comparison charts without metrics or a note.',
+        );
+    }
     data.charts.forEach(({ type, points, previousLabel, currentLabel }, i) => {
       const path = 'post.report.charts[' + i + '].points';
       if (type === 'comparison') {
@@ -374,7 +497,8 @@ export function resolvePost(input, { revision, models: packages }, preview = fal
         (input.zoom !== undefined && input.zoom !== 100)
       )
         throw Error('Set report.artwork to catalog to select or frame artwork.');
-      const post = { ...defaults(null, t), palette: 'pink', ...input, revision };
+      const post = { ...defaults(null, t), palette: 'pink', ...input };
+      if (!offline) post.revision = revision;
       if (!Object.hasOwn(pack.palettes, post.palette)) throw Error('Unknown palette');
       post.alt ||= describe(post, pack);
       validate(post, schema);
@@ -438,12 +562,8 @@ export function resolvePost(input, { revision, models: packages }, preview = fal
     if (post.lines || post.extra) throw Error('Use supporter rows for the thanks layout');
   }
   if (!post.headline.trim()) throw Error('Supply a headline or a complete starting recipe');
-  if (post.headline.split('\n').length > (t === 'thanks' || t === 'report' ? 2 : t === 'stack' ? 5 : 1))
-    throw Error('Too many headline lines');
-  if (
-    post.lines.split('\n').filter(Boolean).length >
-    { thanks: 0, report: 0, chopped: 0, panel: 18, vertical: 12, stack: 6, thirst: 8, closeup: 15 }[t]
-  )
+  if (post.headline.split('\n').length > headlineLimit(t)) throw Error('Too many headline lines');
+  if (post.lines.split('\n').filter(Boolean).length > panelLimits[t])
     throw Error('Too many panel lines for this layout');
   if (t === 'closeup' && Array.from(post.extra).length > 12) throw Error('Shorten the vertical accent');
   if (post.extra && !['closeup', 'thirst'].includes(t)) throw Error('Accent requires closeup or thirst');

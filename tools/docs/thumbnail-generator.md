@@ -1,5 +1,66 @@
 # Thumbnail Studio
 
+## Choose a post layout
+
+For an X graphic, pick the layout before browsing character recipes. All
+four chart types use **Posts → Data report**. A collection can have zero
+report recipes and still support charts.
+
+| What the reader needs | Layout | Starting point |
+| --- | --- | --- |
+| Counts by category | `report` | `horizontal` bars in [report.json](https://github.com/whykusanagi/site/blob/main/tools/thumbnail-generator/studio/posts/report.json) |
+| Columns or a trend | `report` | `vertical` or `line` in the same example |
+| Two periods with signed changes | `report` | `comparison` in [night.json](https://github.com/whykusanagi/site/blob/main/tools/thumbnail-generator/studio/posts/night.json) |
+| Named credits | `thanks` | [example.json](https://github.com/whykusanagi/site/blob/main/tools/thumbnail-generator/studio/posts/example.json) |
+| Character announcement | `panel`, `stack`, `vertical`, `closeup`, `chopped`, `thirst` | Choose the composition first. The `vertical` poster rotates text. |
+
+## Single graphics
+
+Open [Graphics](https://whykusanagi.xyz/tools/thumbnail-generator/studio/#graphics)
+for a standalone draft. Choose a format, edit the example and use **Feed size**
+to check legibility. **Load JSON** reopens a saved graphic. **Draft ZIP** includes
+the PNG, editable JSON, caption, alt text and review receipt.
+
+| Format | Output | CLI example |
+| --- | --- | --- |
+| X guide | 1080 × 1350 with four automatically numbered steps and a literal code block in step 3 | `guide` |
+| YouTube thumbnail | 1920 × 1080 without a calendar date | `thumbnail` |
+| YAP article preview | 1200 × 630 with a two-line headline option | `yap` |
+| Discord server banner | 1920 × 1080 without text and with room for the server name | `discord` |
+| X comparison | 1080 × 1350 with a Queen header and two sets of paired bars | `comparison` |
+
+The comparison template opens in [Post Studio](https://whykusanagi.xyz/tools/thumbnail-generator/studio/posts/#comparison).
+Use **Load draft** there for `studio-post/1`. Use Graphics for `studio-graphic/1`.
+Keep each step title free of numbering. Preserve code literally and use one string per line.
+For a server banner, follow [Discord’s recommendations](https://support.discord.com/hc/en-us/articles/360028716472-Server-Banners).
+
+From the site checkout, use Node 22 or later to discover formats and save an
+example in a new file in your private working directory.
+
+```sh
+npm run --silent studio:draft -- --capabilities
+npm run --silent studio:draft -- --graphic-schema
+npm run --silent studio:draft -- --example guide > ../private/guide.json
+```
+
+Replace the sample copy. Install dependencies with `npm ci --include=dev`.
+For guides run `npx playwright install chromium`. Other previews use Chrome.
+
+```sh
+npm run --silent studio:draft -- --preview ../private/guide.json ../private/guide.png
+```
+
+Offline previews support built-in standalone artwork and fresh pink reports
+with Queen or seal artwork. The hosted catalog, pinned drafts and ZIP export
+require a session. See [Agent quick start](#agent-quick-start).
+
+Use `npm run studio:verify -- ../private/references` to replay a folder of
+matching JSON and PNG pairs in a fresh browser per image. It reports changed
+pixels and exits with an error on any difference. Save chosen references
+outside the public checkout and keep the browser and fonts consistent.
+
+## Open Studio
+
 [Open Thumbnail Studio](https://whykusanagi.xyz/tools/thumbnail-generator/studio/) and enter the shared password.
 
 The old generator links now open the studio without applying the old settings.
@@ -44,7 +105,7 @@ Any agent can prepare a draft using the [post schema](https://github.com/whykusa
 [chart example](https://github.com/whykusanagi/site/blob/main/tools/thumbnail-generator/studio/posts/report.json)
 and [stream example](https://github.com/whykusanagi/site/blob/main/tools/thumbnail-generator/studio/posts/night.json).
 The [full contract](https://github.com/whykusanagi/site/blob/main/tools/thumbnail-generator/studio/contract.txt)
-covers validation, rendering and review. Studio requires a session to render.
+covers validation, rendering and review. Hosted exports require a session.
 
 ```json
 {
@@ -85,6 +146,7 @@ with the draft object as `input`.
 
 ```js
 const api = await import('./api.js')
+const capabilities = api.postCapabilities()
 const draft = api.resolvePost(input, await api.postCatalog())
 const { canvas, issues, flags } = await api.previewPost(draft)
 if (issues.length) throw Error(issues.join(' · '))

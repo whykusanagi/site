@@ -28,7 +28,7 @@ export async function draw(e) {
   const [background, seal, mark] = await Promise.all(
     [
       '/assets/' + (id === 'sapphire' ? 'refresh/church' : 'celeste/abyss') + '.webp',
-      'seal.png',
+      new URL('seal.png', import.meta.url).href,
       '/assets/refresh/sigil.png',
     ].map(load),
   );
@@ -170,7 +170,7 @@ export async function draw(e) {
   x.font = 'bold 52px Arial';
   let label = e.series.toUpperCase();
   let labelSize = 52;
-  while (x.measureText(label).width > 845) x.font = 'bold ' + --labelSize + 'px Arial';
+  while (labelSize >= 39 && x.measureText(label).width > 845) x.font = 'bold ' + --labelSize + 'px Arial';
   if (labelSize < 39) throw Error(e.id + ' • Series too wide. Shorten the label.');
   let span = x.measureText(label).width + 82;
   x.beginPath();
@@ -206,7 +206,7 @@ export async function draw(e) {
   }
   let size = Math.floor(Math.min(249, (240 * 956) / Math.max(...rows.map(measure))));
   font(size);
-  while (Math.max(...rows.map(measure)) > 960) font(--size);
+  while (size >= 108 && Math.max(...rows.map(measure)) > 960) font(--size);
   if (size < 108) throw Error(e.id + ' • Headline too wide. Use a shorter hook.');
   rows.forEach((t, i) => {
     const y = 600 + size * 0.93 * (i - (rows.length - 1) / 2) + size * 0.36;
@@ -235,31 +235,33 @@ export async function draw(e) {
     }
   });
   x.restore();
-  // Use the calendar date even when a stream has no start time.
-  const month = new Date(e.date + 'T00:00Z').toLocaleDateString('en-US', {
-    month: 'short',
-    timeZone: 'UTC',
-  });
-  const weekday = day(e.date).toUpperCase();
-  const date = e.date.slice(-2) + ' ' + month.toUpperCase();
-  x.font = 'bold 68px Arial';
-  x.letterSpacing = '1px';
-  const separator = 76 + x.measureText(weekday).width + 42;
-  const end = separator + 42 + x.measureText(date).width;
-  const rule = x.createLinearGradient(76, 0, end, 0);
-  rule.addColorStop(0, gold + '88');
-  rule.addColorStop(1, gold);
-  x.save();
-  x.setLineDash([26, 12]);
-  line(rule, 77, 863, end - 41, 863, 5);
-  x.restore();
-  star(end - 14, 863, 23, gold);
-  x.shadowColor = base;
-  x.shadowBlur = 12;
-  x.fillStyle = white;
-  x.fillText(weekday, 76, 966);
-  line(accent, separator - 11, 967, separator + 11, 915, 8);
-  x.fillText(date, separator + 42, 966);
+  if (e.date) {
+    // Standalone thumbnails omit the date. Scheduled events keep the date even without a time.
+    const month = new Date(e.date + 'T00:00Z').toLocaleDateString('en-US', {
+      month: 'short',
+      timeZone: 'UTC',
+    });
+    const weekday = day(e.date).toUpperCase();
+    const date = e.date.slice(-2) + ' ' + month.toUpperCase();
+    x.font = 'bold 68px Arial';
+    x.letterSpacing = '1px';
+    const separator = 76 + x.measureText(weekday).width + 42;
+    const end = separator + 42 + x.measureText(date).width;
+    const rule = x.createLinearGradient(76, 0, end, 0);
+    rule.addColorStop(0, gold + '88');
+    rule.addColorStop(1, gold);
+    x.save();
+    x.setLineDash([26, 12]);
+    line(rule, 77, 863, end - 41, 863, 5);
+    x.restore();
+    star(end - 14, 863, 23, gold);
+    x.shadowColor = base;
+    x.shadowBlur = 12;
+    x.fillStyle = white;
+    x.fillText(weekday, 76, 966);
+    line(accent, separator - 11, 967, separator + 11, 915, 8);
+    x.fillText(date, separator + 42, 966);
+  }
   x.restore();
   const trim = x.createLinearGradient(left ? 1920 : 0, 0, left ? 0 : 1920, 0);
   trim.addColorStop(0, accent);

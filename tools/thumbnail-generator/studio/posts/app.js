@@ -1,3 +1,4 @@
+import { comparisonExample } from '../graphic-contract.js';
 import sampleNight from './night.json' with { type: 'json' };
 import sampleReport from './report.json' with { type: 'json' };
 import { reportEditor } from './report-editor.js';
@@ -21,7 +22,12 @@ if (packages[models.kuroki]?.figures.length) $('model').add(new Option('Kuroki',
 const canvas = document.querySelector('canvas'),
   out = canvas.getContext('2d');
 const editor = reportEditor(refresh);
-let reportCopy = location.hash === '#night' ? sampleNight : sampleReport;
+let reportCopy =
+  location.hash === '#comparison'
+    ? comparisonExample
+    : location.hash === '#night'
+      ? sampleNight
+      : sampleReport;
 editor.load(reportCopy.report);
 let lastLayout,
   thanksCopy,
@@ -278,9 +284,7 @@ function loadRecipe() {
   altCustom = !!copy?.altCustom;
   if (altCustom) set('alt', copy.alt);
   $('compare').hidden = !recipe;
-  const id = thanks
-    ? thanksFigures[value('model')]
-    : recipe?.figures.find((f) => f.role === 'front')?.figure;
+  const id = thanks ? thanksFigures[value('model')] : recipe?.figures.find((f) => f.role === 'front')?.figure;
   const f = getFig(id) || pack.figures.find((f) => f.review === 'usable' && !f.xrisk) || pack.figures[0];
   set('outfit', f.outfit);
   poses(f.id, recipe?.figures.find((f) => f.role === 'back')?.figure);
@@ -516,5 +520,5 @@ $('compare').onclick = () => {
 };
 groups = [[], [], []];
 credits();
-if (['#report', '#night'].includes(location.hash)) set('layout', 'report');
+if (['#report', '#night', '#comparison'].includes(location.hash)) set('layout', 'report');
 change();
