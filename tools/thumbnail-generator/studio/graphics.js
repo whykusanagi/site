@@ -118,10 +118,10 @@ async function landscape(d) {
   type('handle', handle, 568, 32, 27, 'Georgia', '#ff98c4');
   return { canvas, issues, alt: [d.kicker, ...lines, d.subtitle, handle].join('\n') };
 }
-async function cardImage(d, files) {
+async function messageCard(d, files) {
   if (!d.portrait.startsWith('art-')) {
     if (files.length) throw Error('Choose a custom portrait ID before adding a headshot.');
-    return load('/assets/celeste/' + builtins[d.portrait] + '.webp');
+    return drawCard(d, await load('/assets/celeste/' + builtins[d.portrait] + '.webp'));
   }
   if (files.length > 1) throw Error('Choose one headshot per message card.');
   const file = files[0] || (await hostedImage(d.portrait));
@@ -129,12 +129,14 @@ async function cardImage(d, files) {
     throw Error('Headshot ID mismatch. Select the original image for this card.');
   const art = await inspectArt(file);
   if (art.mode !== 'cutout') throw Error('Choose a headshot with a transparent background.');
-  const url = URL.createObjectURL(file);
-  try {
-    return await load(url);
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  // Use the same image decoder as the original cards. Studio permits data images.
+  const url = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+  return drawCard(d, await load(url));
 }
 export async function previewGraphic(input, files = []) {
   await document.fonts.ready;
@@ -144,7 +146,7 @@ export async function previewGraphic(input, files = []) {
   }
   const d = validateGraphic(input);
   let result;
-  if (d.layout === 'discord-card') result = drawCard(d, await cardImage(d, files));
+  if (d.layout === 'discord-card') result = await messageCard(d, files);
   else if (d.layout === 'guide') result = await drawGuide(d, handle);
   else if (d.layout === 'thumbnail') {
     const canvas = await draw(d);
