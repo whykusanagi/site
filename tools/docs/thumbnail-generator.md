@@ -44,10 +44,21 @@ npm run --silent studio:draft -- --example guide > ../private/guide.json
 ```
 
 Replace the sample copy. Install dependencies with `npm ci --include=dev`.
-For guides run `npx playwright install chromium`. Other previews use Chrome.
+For guide previews and hosted exports run `npx playwright install chromium`.
+Other formats use Chrome. Compare each line to the approved copy, including
+the plain text on both sides of styled words.
 
 ```sh
 npm run --silent studio:draft -- --preview ../private/guide.json ../private/guide.png
+```
+
+To test against the live website, supply `THUMBNAIL_STUDIO_PASSWORD` privately
+in the environment and run the command below from the checkout. It opens
+the production Studio in a fresh browser session. Unzip the result and verify
+the PNG against the SHA-256 in `receipt.json`. Keep the state `needs_review`.
+
+```sh
+npm run --silent studio:draft -- ../private/guide.json ../private/guide.zip
 ```
 
 Offline previews support built-in standalone artwork and fresh pink reports

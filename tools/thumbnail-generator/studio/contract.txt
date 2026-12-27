@@ -70,11 +70,15 @@ from a private catalog, URLs for artwork or template dimensions.
               A line is a string or an array of adjacent strings and spans.
               A span is {"style":"code","text":"literal command"}.
               Also available: bold, choice (lavender) and accent (pink).
-              Include spaces at span boundaries. No Markdown parsing.
+              A line may contain just one span in an array. Include spaces
+              at span boundaries. No Markdown parsing.
 
-For exact replay, supply literal copy in JSON strings. Keep punctuation
-and case inside each string. Never include the delimiter quotes or trailing
-sentence punctuation from the brief. Reuse the input file for future runs.
+For exact replay, keep all approved punctuation, spacing and case. Omit
+only the surrounding delimiters used to identify a field in the brief.
+Before export, join the text of each line's strings and spans with no
+separator. Compare it to the approved line without style tags. Check
+plain words before and after the spans, especially across line breaks.
+A valid draft can still omit words. Keep the input file for future runs.
 
 Preview and replay
 ------------------
@@ -132,8 +136,9 @@ password, or on HTTP 403. Do not retry automatically.
 
 Agent quick start
 -----------------
-For authenticated exports, use Node 22 with Chrome installed. Run npm ci --include=dev
-once. Supply THUMBNAIL_STUDIO_PASSWORD in the environment. Use a private
+For authenticated exports, use Node 22 or newer and run npm ci --include=dev
+once. For guides run npx playwright install chromium. Other formats and the
+catalog use Chrome. Supply THUMBNAIL_STUDIO_PASSWORD in the environment. Use a private
 working folder outside the checkout for inputs and outputs. Each command
 uses a fresh session and refuses to overwrite files.
 
