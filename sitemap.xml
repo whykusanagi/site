@@ -212,13 +212,13 @@
   </url>
   <url>
     <loc>https://whykusanagi.xyz/countdown</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whykusanagi.xyz/doujin</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -231,6 +231,12 @@
   <url>
     <loc>https://whykusanagi.xyz/links</loc>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whykusanagi.xyz/milk-and-mana</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
