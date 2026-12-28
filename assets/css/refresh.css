@@ -2001,10 +2001,10 @@ article.ct-article {
   }
 }
 /* Reading surface */
-:is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero) {
+:is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero, .p-milk-and-mana) {
   isolation: isolate;
 }
-:is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero)::before {
+:is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero, .p-milk-and-mana)::before {
   content: '';
   display: block;
   position: fixed;
@@ -2018,7 +2018,7 @@ article.ct-article {
 }
 /* Keep the spire in the visible margin outside the reading panel. */
 @media (min-width: 981px) and (min-aspect-ratio: 7/5) {
-  :is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero)::before {
+  :is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero, .p-milk-and-mana)::before {
     background-size: auto, max(125vw, 178vh) auto;
     background-position: center, left 12%;
   }
@@ -2161,7 +2161,7 @@ article.ct-article {
   margin-bottom: 0.5rem;
 }
 @media (max-width: 720px) {
-  :is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero)::before {
+  :is(.p-story, .p-blog, .p-doujin, .p-links, .p-fall-of-kirara, .p-bastard-hero, .p-milk-and-mana)::before {
     background-image: linear-gradient(#12092744, #09071099), var(--capital-scene);
   }
   .p-story .ct-article,
@@ -2337,6 +2337,35 @@ article.ct-article {
 }
 .info .action {
   font-size: 0.94rem;
+}
+.milk-and-mana .face {
+  background: linear-gradient(90deg, #140b21c4 1%, #bb73a42e 3%, #140b216b 5%, #7a0f2699 98%);
+}
+.launch {
+  margin: 0 0 21px;
+}
+.launch .clock {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.launch .clock span {
+  flex: 1;
+  max-width: 88px;
+  padding: 10px 4px 8px;
+  border: 1px solid #ffdaae4d;
+  border-radius: 6px;
+  background: #140b2199;
+  text-align: center;
+  color: #ffacd2;
+  font: 500 0.7rem var(--font-mono);
+  text-transform: uppercase;
+}
+.launch .clock b {
+  display: block;
+  color: var(--gold);
+  font: 600 1.7rem/1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
 }
 .policies {
   margin-top: 28px;

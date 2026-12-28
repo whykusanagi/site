@@ -184,7 +184,7 @@ class CelesteContextManager {
         if (path.includes('art')) return 'art';
         if (path.includes('celeste')) return 'celeste';
         if (path.includes('reference')) return 'references';
-        if (path.includes('kirara') || path.includes('bastard') || path.includes('doujin')) return 'doujin';
+        if (path.includes('kirara') || path.includes('bastard') || path.includes('milk-and-mana') || path.includes('doujin')) return 'doujin';
         if (path.includes('link')) return 'links';
         if (path.includes('tool') || path.includes('calc') || path.includes('countdown')) return 'tools';
         if (path.includes('privacy')) return 'privacy';

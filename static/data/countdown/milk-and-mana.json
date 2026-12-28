@@ -1,0 +1,37 @@
+{
+  "title": "Milk & Mana Launch Countdown:",
+  "eventDate": "2027-02-01T00:00:00-07:00",
+  "basicMessage": "Milk & Mana doujinshi launch",
+  "detailedMessage": "🥛✨ The curtain rises soon! <strong>Milk &amp; Mana</strong>, a 23-page dark fantasy doujinshi in English and Japanese, and the prelude to Abyssal Conquest. 💜<br><br>📖 <a href=\"https://whykusanagi.xyz/milk-and-mana\" target=\"_blank\" style=\"color:#fdf3f8; text-decoration: underline;\">Read the synopsis</a>",
+  "completedMessage": "Now Available! Get your copy today!",
+  "style": "compact",
+  "character": {
+    "image": "https://whykusanagi.xyz/assets/doujin/milk_and_mana_card.jpg",
+    "background": {
+      "type": "diamond",
+      "color": "radial-gradient(circle, rgba(139, 92, 246, 0.4) 10%, rgba(217, 79, 144, 0.6) 60%)",
+      "borderColor": "#3a2555",
+      "pattern": false
+    },
+    "overlay": {
+      "image": null,
+      "position": null,
+      "animation": null
+    }
+  },
+  "popup": {
+    "message": "🥛✨ The curtain rises soon!<br><strong>Milk &amp; Mana</strong><br>💜 Prelude to Abyssal Conquest<br>📖 <a href=\"https://whykusanagi.xyz/milk-and-mana\" target=\"_blank\" style=\"color:#e86ca8;\">whykusanagi.xyz/milk-and-mana</a>",
+    "frequency": 10000,
+    "duration": 5000,
+    "colors": {
+      "bg": null,
+      "border": null,
+      "text": null
+    }
+  },
+  "colors": {
+    "primary": null,
+    "accent": null,
+    "text": null
+  }
+}
