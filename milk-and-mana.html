@@ -133,7 +133,8 @@
  <span class="face"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C50 8 24 42 24 61A26 26 0 0 0 76 61C76 42 50 8 50 8ZM50 46L53 57L64 60L53 63L50 74L47 63L36 60L47 57Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>18+ · Reveal cover</span></span><span class="close-cover">Hide cover</span></summary></details><div class="info"><div class="kicker"><svg viewBox="0 0 24 24" class="gem" aria-hidden="true"><path d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0" fill="currentColor"/></svg>Vol. 03 &nbsp; / &nbsp; Adults only</div><h1>Milk &amp; Mana</h1><div class="subtitle">ミルク＆マナ · Prelude to Abyssal Conquest</div><p>A kind priestess, the party that spent her savings, and the stage that made her a goddess.</p><div class="warning"><strong>18+ · Explicit content</strong><p>Tentacles and monster sex, corruption, lactation, group and public scenes, impregnation themes.</p></div>
  <div class="specs"><span>23 story pages</span><span>Color covers</span><span>English · 日本語</span></div>
  <div class="launch" data-launch="2027-02-01T00:00:00-07:00"><div class="kicker"><svg viewBox="0 0 24 24" class="gem" aria-hidden="true"><path d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0" fill="currentColor"/></svg>Launches February 1, 2027</div><div class="clock" role="timer" aria-live="off"><span><b data-u="d">--</b>days</span><span><b data-u="h">--</b>hours</span><span><b data-u="m">--</b>min</span><span><b data-u="s">--</b>sec</span></div><p class="done" hidden>Out now.</p></div>
- <div class="buttons"><a class="action" href="https://whykusanagi.itch.io/milk-and-mana">Follow on itch.io <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a class="action alt" href="https://x.com/whykusanagi">Follow for launch news <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></div></div>
+ <div class="buttons" data-postlaunch style="display:none"><a class="action" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01814908.html">Buy on DLsite <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a class="action" href="https://whykusanagi.itch.io/milk-and-mana">Buy on itch.io <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div>
+ <div class="buttons" data-prelaunch><a class="action" href="https://whykusanagi.itch.io/milk-and-mana">Follow on itch.io <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a><a class="action alt" href="https://x.com/whykusanagi">Follow for launch news <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none"/></svg></a></div></div></div>
  <details class="story-notes glass-pane"><summary>Story &amp; content notes <small>18+ · Spoilers</small></summary>
         <p>Lunaria is the lowest-ranked member of her adventuring party: an Iron-rank priestess whose healing keeps them alive and whose savings keep them fed.</p>
         <p>What she doesn't know is that Leon and the others only pretend to care. While she lends them her last coins and quietly takes on extra work at a tavern to earn more, they hide their own quest money and save it for the tavern's tentacle show.</p>
@@ -151,7 +152,7 @@
 
         </details><div class="policies"><p>Digital downloads only. Store links go live at launch; each storefront will list its price and formats.</p></div></div></main>
 <script>
-// Launch countdown: ticks every second until data-launch, then swaps the clock for "Out now."
+// Launch countdown: ticks every second until data-launch, then swaps the clock for "Out now." and the follow buttons for buy buttons
 (() => {
   const box = document.querySelector('[data-launch]');
   const end = Date.parse(box.dataset.launch), cell = (u) => box.querySelector(`[data-u="${u}"]`);
@@ -159,7 +160,7 @@
     const left = Math.max(0, end - Date.now()), s = Math.floor(left / 1000);
     [['d', Math.floor(s / 86400)], ['h', Math.floor(s / 3600) % 24], ['m', Math.floor(s / 60) % 60], ['s', s % 60]]
       .forEach(([u, v]) => (cell(u).textContent = String(v).padStart(2, '0')));
-    if (!left) { box.querySelector('.clock').hidden = true; box.querySelector('.done').hidden = false; clearInterval(timer); }
+    if (!left) { box.querySelector('.clock').hidden = true; box.querySelector('.done').hidden = false; document.querySelector('[data-prelaunch]').style.display = 'none'; document.querySelector('[data-postlaunch]').style.display = ''; clearInterval(timer); }
   };
   const timer = setInterval(tick, 1000); tick();
 })();
