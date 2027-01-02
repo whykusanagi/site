@@ -28,7 +28,7 @@
   "author": "whykusanagi",
   "license": "MIT",
   "devDependencies": {
-    "@whykusanagi/corrupted-theme": "0.4.0",
+    "@whykusanagi/corrupted-theme": "0.4.1",
     "csv-parse": "7.0.3",
     "esbuild": "0.28.2",
     "playwright": "1.66.0",
